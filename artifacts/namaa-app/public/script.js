@@ -86,9 +86,6 @@ document.addEventListener("DOMContentLoaded", function () {
             document.querySelectorAll(".otp-input")
         );
 
-    const otpVerifyButton =
-        getElement("otpVerifyButton");
-
     const otpResendButton =
         getElement("otpResendButton");
 
@@ -100,6 +97,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const otpError =
         getElement("otpError");
+
+    const otpProgressDots =
+        Array.from(
+            document.querySelectorAll("#otpProgress span")
+        );
 
 
     const signupForm =
@@ -1154,6 +1156,45 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
+    /* تحديث نقاط التقدم */
+    function updateOtpProgress() {
+        const filled = otpInputs.filter(function (i) {
+            return !!i.value;
+        }).length;
+
+        otpProgressDots.forEach(function (dot, i) {
+            dot.classList.toggle("active", i < filled);
+        });
+    }
+
+
+    /* انتقال تلقائي عند اكتمال الرمز */
+    function triggerOtpSuccess() {
+
+        /* موجة تيل cascade على كل خانة بتأخير متسلسل */
+        otpInputs.forEach(function (input, i) {
+            window.setTimeout(function () {
+                input.classList.add("success");
+            }, i * 80);
+        });
+
+        /* انتقال للشاشة التالية بعد انتهاء الأنيميشن */
+        window.setTimeout(function () {
+
+            clearInterval(otpCountdownTimer);
+            resetOtpInputs();
+
+            openScreen(
+                verifyScreen,
+                loginScreen,
+                loginPassword
+            );
+
+        }, 820);
+
+    }
+
+
     otpInputs.forEach(function (input, index) {
 
         input.addEventListener("input", function () {
@@ -1161,6 +1202,20 @@ document.addEventListener("DOMContentLoaded", function () {
             const val = input.value.replace(/\D/g, "");
             input.value = val ? val[val.length - 1] : "";
             input.classList.toggle("filled", !!input.value);
+
+            updateOtpProgress();
+
+            /* انتقال تلقائي عند ملء آخر خانة */
+            if (input.value && index === otpInputs.length - 1) {
+                const allFilled = otpInputs.every(function (i) {
+                    return !!i.value;
+                });
+                if (allFilled) {
+                    input.blur();
+                    triggerOtpSuccess();
+                    return;
+                }
+            }
 
             if (input.value && index < otpInputs.length - 1) {
                 otpInputs[index + 1].focus();
@@ -1174,6 +1229,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 otpInputs[index - 1].focus();
                 otpInputs[index - 1].value = "";
                 otpInputs[index - 1].classList.remove("filled");
+                updateOtpProgress();
             }
 
         });
@@ -1193,45 +1249,17 @@ document.addEventListener("DOMContentLoaded", function () {
                 }
             });
 
-            const next = Math.min(pasted.length, otpInputs.length - 1);
-            otpInputs[next].focus();
+            updateOtpProgress();
+
+            if (pasted.length === 4) {
+                otpInputs[3].blur();
+                triggerOtpSuccess();
+            } else {
+                const next = Math.min(pasted.length, otpInputs.length - 1);
+                otpInputs[next].focus();
+            }
 
         });
-
-    });
-
-
-    otpVerifyButton.addEventListener("click", function () {
-
-        const code = otpInputs.map(function (i) {
-            return i.value;
-        }).join("");
-
-        if (code.length < 4) {
-            otpError.textContent =
-                translations[currentLanguage].otpIncomplete;
-            return;
-        }
-
-        otpError.textContent = "";
-        otpVerifyButton.classList.add("loading");
-        otpVerifyButton.disabled = true;
-
-        window.setTimeout(function () {
-
-            otpVerifyButton.classList.remove("loading");
-            otpVerifyButton.disabled = false;
-
-            clearInterval(otpCountdownTimer);
-            resetOtpInputs();
-
-            openScreen(
-                verifyScreen,
-                loginScreen,
-                loginPassword
-            );
-
-        }, 900);
 
     });
 
