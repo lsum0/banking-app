@@ -6667,18 +6667,50 @@ html.dark-mode .pred-tabs {
     margin-bottom: 20px;
 }
 
-/* ── بطاقة مشتركة — كلها داكنة كالمرجع ── */
+/* ── بطاقة مشتركة — نفس تدرج balance-card تماماً ── */
 .pred-card {
-    border-radius: 20px;
-    padding: 18px 16px 14px;
-    background: #2b3270;          /* indigo-navy متوسط */
-    border: 1px solid rgba(255,255,255,0.07);
-    box-shadow: 0 6px 24px rgba(0,0,20,0.35);
-    transition: background-color 300ms ease;
+    position: relative;
+    overflow: hidden;
+    border-radius: 23px;
+    padding: 20px 18px 16px;
+    background:
+        radial-gradient(
+            circle at 86% 14%,
+            rgba(105, 157, 227, 0.22),
+            transparent 40%
+        ),
+        linear-gradient(
+            135deg,
+            #173c7e,
+            #132d67 60%,
+            #0f275a
+        );
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    box-shadow: 0 14px 32px rgba(19, 47, 103, 0.28);
+    color: #ffffff;
     display: flex;
     flex-direction: column;
     gap: 6px;
-    color: #ffffff;
+    transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+/* طبقة لمعة علوية — نفس balance-card::before */
+.pred-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+        120deg,
+        rgba(255, 255, 255, 0.05),
+        transparent 45%
+    );
+}
+
+/* كل المحتوى المباشر يظهر فوق طبقة ::before */
+.pred-card > * {
+    position: relative;
+    z-index: 1;
 }
 
 .pred-card-label {
@@ -6689,7 +6721,7 @@ html.dark-mode .pred-tabs {
     margin: 0;
 }
 
-/* ── ① التصنيف المالي — نفس الخلفية الافتراضية، محتوى متمركز ── */
+/* ── ① التصنيف المالي ── */
 .pred-card-rating {
     align-items: center;
     text-align: center;
@@ -6760,15 +6792,9 @@ html.dark-mode .pred-tabs {
     overflow: visible;
 }
 
-/* ── ④ الرصيد المتوقع — أغمق قليلاً لتمييزه ── */
+/* ── ④ الرصيد المتوقع — نفس الكارد بدون override ── */
 .pred-card-balance {
-    background: #1a2547;
-    border-color: rgba(255,255,255,0.06);
     justify-content: space-between;
-}
-
-.pred-card-balance .pred-card-label {
-    color: rgba(200, 217, 236, 0.78);
 }
 
 .pred-balance-num {
