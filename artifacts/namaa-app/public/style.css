@@ -6657,71 +6657,120 @@ html.dark-mode .pred-tabs {
     color: var(--navy);
 }
 
-/* ─────────────────────────────────────────
-   شبكة البطاقات الأربع
-───────────────────────────────────────── */
+/* ═══════════════════════════════════════════
+   شبكة بطاقات التنبؤ — تصميم Fintech احترافي
+═══════════════════════════════════════════ */
 .pred-summary-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 14px;
-    margin-bottom: 20px;
+    gap: 16px;
+    margin-bottom: 24px;
 }
 
-/* ── بطاقة مشتركة — نفس تدرج balance-card تماماً ── */
+/* ── قاعدة مشتركة ── */
 .pred-card {
     position: relative;
     overflow: hidden;
-    border-radius: 23px;
-    padding: 20px 18px 16px;
-    background:
-        radial-gradient(
-            circle at 86% 14%,
-            rgba(105, 157, 227, 0.22),
-            transparent 40%
-        ),
-        linear-gradient(
-            135deg,
-            #173c7e,
-            #132d67 60%,
-            #0f275a
-        );
-    border: 1px solid rgba(255, 255, 255, 0.10);
-    box-shadow: 0 14px 32px rgba(19, 47, 103, 0.28);
+    border-radius: 22px;
+    padding: 22px 20px 18px;
+    min-height: 138px;
+
+    /* قاعدة داكنة عميقة */
+    background: linear-gradient(145deg, #0e1c3a 0%, #080f1e 100%);
+
+    /* حدود رقيقة مضيئة */
+    border: 1px solid rgba(255, 255, 255, 0.09);
+
+    /* ظل متعدد الطبقات للعمق */
+    box-shadow:
+        0 0 0 1px rgba(255,255,255,0.03) inset,
+        0 1px 0  rgba(255,255,255,0.12) inset,
+        0 24px 48px rgba(4, 8, 24, 0.60);
+
     color: #ffffff;
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    transition: transform 200ms ease, box-shadow 200ms ease;
+    gap: 0;
+
+    transition:
+        transform 260ms cubic-bezier(0.22,1,0.36,1),
+        box-shadow 260ms cubic-bezier(0.22,1,0.36,1);
 }
 
-/* طبقة لمعة علوية — نفس balance-card::before */
+.pred-card:hover {
+    transform: translateY(-5px);
+    box-shadow:
+        0 0 0 1px rgba(255,255,255,0.05) inset,
+        0 1px 0  rgba(255,255,255,0.15) inset,
+        0 32px 64px rgba(4, 8, 24, 0.72);
+}
+
+/* شريط ضوء علوي */
 .pred-card::before {
     content: "";
     position: absolute;
-    inset: 0;
-    pointer-events: none;
+    top: 0; left: 15%; right: 15%;
+    height: 1px;
     background: linear-gradient(
-        120deg,
-        rgba(255, 255, 255, 0.05),
-        transparent 45%
+        90deg,
+        transparent,
+        rgba(255,255,255,0.28) 50%,
+        transparent
     );
+    pointer-events: none;
+    z-index: 3;
 }
 
-/* كل المحتوى المباشر يظهر فوق طبقة ::before */
+/* هالة ضوء كروية في الزاوية */
+.pred-card::after {
+    content: "";
+    position: absolute;
+    top: -55px; right: -45px;
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.85;
+    transition: opacity 260ms ease;
+}
+.pred-card:hover::after { opacity: 1; }
+
+/* المحتوى فوق التأثيرات */
 .pred-card > * {
     position: relative;
     z-index: 1;
 }
 
-.pred-card-label {
-    font-size: 12px;
-    font-weight: 600;
-    color: rgba(190, 215, 245, 0.72);
-    line-height: 1.4;
-    margin: 0;
+/* ── هالة لكل بطاقة ── */
+.pred-card-rating::after {
+    background: radial-gradient(circle,
+        rgba(167, 139, 250, 0.38), transparent 65%);
+}
+.pred-card-goal::after {
+    background: radial-gradient(circle,
+        rgba(35, 184, 174, 0.34), transparent 65%);
+}
+.pred-card-saving::after {
+    background: radial-gradient(circle,
+        rgba(96, 165, 250, 0.34), transparent 65%);
+}
+.pred-card-balance::after {
+    background: radial-gradient(circle,
+        rgba(52, 211, 153, 0.30), transparent 65%);
 }
 
-/* ── ① التصنيف المالي ── */
+/* ── التسمية العلوية ── */
+.pred-card-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.35px;
+    color: rgba(175, 205, 240, 0.65);
+    line-height: 1.4;
+    margin: 0 0 10px;
+}
+
+
+/* ════ ① التصنيف المالي ════ */
 .pred-card-rating {
     align-items: center;
     text-align: center;
@@ -6730,19 +6779,32 @@ html.dark-mode .pred-tabs {
 }
 
 .pred-rating-value {
-    font-size: 32px;
+    font-size: 36px;
     font-weight: 900;
     color: #ffffff;
     line-height: 1;
+    letter-spacing: -1px;
 }
 
-.pred-rating-value.rating-excellent { text-shadow: 0 0 16px rgba(34,197,94,0.6); }
-.pred-rating-value.rating-very-good { text-shadow: 0 0 16px rgba(35,184,174,0.6); }
-.pred-rating-value.rating-good      { text-shadow: 0 0 16px rgba(96,165,250,0.5); }
-.pred-rating-value.rating-fair      { text-shadow: 0 0 14px rgba(234,179,8,0.5); }
-.pred-rating-value.rating-poor      { text-shadow: 0 0 14px rgba(248,113,113,0.5); }
+/* وهج خفي حسب الدرجة */
+.pred-rating-value.rating-excellent {
+    filter: drop-shadow(0 0 14px rgba(52,211,153,0.60));
+}
+.pred-rating-value.rating-very-good {
+    filter: drop-shadow(0 0 14px rgba(35,184,174,0.60));
+}
+.pred-rating-value.rating-good {
+    filter: drop-shadow(0 0 14px rgba(96,165,250,0.55));
+}
+.pred-rating-value.rating-fair {
+    filter: drop-shadow(0 0 12px rgba(251,191,36,0.55));
+}
+.pred-rating-value.rating-poor {
+    filter: drop-shadow(0 0 12px rgba(248,113,113,0.55));
+}
 
-/* ── ② تحقيق الهدف — رقم + أيقونة هدف ── */
+
+/* ════ ② تحقيق الهدف ════ */
 .pred-card-goal {
     justify-content: space-between;
 }
@@ -6752,78 +6814,98 @@ html.dark-mode .pred-tabs {
     align-items: center;
     gap: 10px;
     direction: rtl;
+    flex: 1;
+    align-items: center;
 }
 
 .pred-goal-pct-text {
-    font-size: 28px;
+    font-size: 34px;
     font-weight: 900;
     color: #ffffff;
     line-height: 1;
+    letter-spacing: -1px;
 }
 
 .pred-target-icon {
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
     flex-shrink: 0;
+    filter: drop-shadow(0 0 8px rgba(35,184,174,0.50));
 }
 
 .pred-goal-sub {
     font-size: 11px;
-    color: rgba(190, 215, 245, 0.65);
-    margin: 0;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    color: rgba(175, 205, 240, 0.60);
+    margin: 6px 0 0;
 }
 
-/* ── ③ متوسط الادخار ── */
+
+/* ════ ③ متوسط الادخار ════ */
 .pred-card-saving {
     justify-content: space-between;
 }
 
 .pred-saving-value {
-    font-size: 28px;
+    font-size: 34px;
     font-weight: 900;
     color: #ffffff;
-    line-height: 1.1;
+    line-height: 1;
+    letter-spacing: -1px;
+    flex: 1;
+    display: flex;
+    align-items: center;
 }
 
 .pred-trend-arrow {
-    width: 64px;
-    height: 28px;
+    width: 62px;
+    height: 26px;
     align-self: flex-end;
     overflow: visible;
+    filter: drop-shadow(0 0 6px rgba(96,165,250,0.45));
 }
 
-/* ── ④ الرصيد المتوقع — نفس الكارد بدون override ── */
+
+/* ════ ④ الرصيد المتوقع ════ */
 .pred-card-balance {
     justify-content: space-between;
 }
 
 .pred-balance-num {
-    font-size: 28px;
+    font-size: 34px;
     font-weight: 900;
     color: #ffffff;
-    line-height: 1.1;
+    line-height: 1;
+    letter-spacing: -1px;
     display: block;
+    flex: 1;
+    display: flex;
+    align-items: center;
 }
 
 .pred-balance-tag {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    padding: 4px 10px;
-    border-radius: 20px;
-    font-size: 12px;
+    gap: 5px;
+    padding: 5px 12px;
+    border-radius: 50px;
+    font-size: 11.5px;
     font-weight: 700;
+    letter-spacing: 0.15px;
     width: fit-content;
 }
 
 .pred-tag-up {
-    background: rgba(35, 184, 174, 0.28);
-    color: #5ee8e1;
+    background: rgba(52, 211, 153, 0.15);
+    color: #6ee7b7;
+    border: 1px solid rgba(52, 211, 153, 0.30);
 }
 
 .pred-tag-down {
-    background: rgba(248, 113, 113, 0.28);
+    background: rgba(248, 113, 113, 0.15);
     color: #fca5a5;
+    border: 1px solid rgba(248, 113, 113, 0.28);
 }
 
 .pred-balance-tag svg {
