@@ -640,50 +640,66 @@ html.dark-mode
     color: #ffffff;
     margin-top: 52px;
     margin-bottom: 0;
+    letter-spacing: -0.01em;
 }
 
 .otp-wrap > p {
     font-size: clamp(15px, 1.8vw, 20px);
-    color: rgba(255, 255, 255, 0.72);
-    margin-top: 14px;
+    color: rgba(255, 255, 255, 0.65);
+    margin-top: 16px;
+    font-weight: 400;
+    line-height: 1.7;
 }
 
 /* ── خانات الرمز ── */
 .otp-inputs {
     display: flex;
     flex-direction: row;
-    gap: 16px;
+    gap: 18px;
     margin-top: 52px;
 }
 
 .otp-input {
     width: clamp(72px, 12vw, 110px);
     height: clamp(72px, 12vw, 110px);
-    border-radius: 22px;
-    border: 2px solid rgba(255, 255, 255, 0.20);
-    background: rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    border: 1.5px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.06);
     color: #ffffff;
     font-size: clamp(30px, 4vw, 46px);
     font-weight: 700;
+    letter-spacing: 0.04em;
     text-align: center;
     outline: none;
     caret-color: transparent;
-    backdrop-filter: blur(6px);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.10),
+        0 2px 8px rgba(0, 0, 0, 0.12);
     transition:
-        border-color 180ms ease,
-        background 180ms ease,
-        transform 180ms ease;
+        border-color 200ms ease-out,
+        background 200ms ease-out,
+        box-shadow 200ms ease-out,
+        transform 200ms ease-out;
 }
 
 .otp-input:focus {
-    border-color: rgba(255, 255, 255, 0.65);
-    background: rgba(255, 255, 255, 0.15);
-    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.55);
+    background: rgba(255, 255, 255, 0.13);
+    transform: translateY(-3px);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        0 0 0 4px rgba(255, 255, 255, 0.08),
+        0 8px 24px rgba(0, 0, 0, 0.18);
 }
 
 .otp-input.filled {
-    border-color: rgba(35, 184, 174, 0.80);
-    background: rgba(35, 184, 174, 0.14);
+    border-color: rgba(35, 200, 190, 0.70);
+    background: rgba(35, 184, 174, 0.12);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        0 2px 8px rgba(35, 184, 174, 0.15);
 }
 
 /* ── نجاح — cascade تيل ── */
@@ -719,22 +735,27 @@ html.dark-mode
 /* ── مؤشر التقدم (نقاط) ── */
 .otp-progress {
     display: flex;
-    gap: 10px;
-    margin-top: 32px;
+    gap: 8px;
+    margin-top: 36px;
     justify-content: center;
+    align-items: center;
 }
 
 .otp-progress span {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.22);
-    transition: background 220ms ease, transform 220ms ease;
+    width: 28px;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+    transition:
+        background 220ms ease-out,
+        width 220ms ease-out,
+        box-shadow 220ms ease-out;
 }
 
 .otp-progress span.active {
+    width: 36px;
     background: #23b8ae;
-    transform: scale(1.3);
+    box-shadow: 0 0 10px rgba(35, 184, 174, 0.50);
 }
 
 /* ── إعادة الإرسال ── */
@@ -781,79 +802,92 @@ html.dark-mode
 .reg-label {
     display: block;
     text-align: right;
-    font-size: 25px;
-    font-weight: 500;
-    color: var(--navy);
-    margin: 28px 0 13px;
+    font-size: 24px;
+    font-weight: 600;
+    color: #1a2f5a;
+    margin: 30px 0 12px;
+    letter-spacing: 0.01em;
 }
 
 html.dark-mode .reg-label {
     color: var(--navy);
 }
 
-/* حقل إدخال مستدير — خلفية رمادية فاتحة بدون حدود */
 /* ── حقول الإدخال المشتركة بين الشاشتين 2 و3 ── */
 .reg-input {
     width: 100%;
     min-height: 100px;
-    border: none;
+    border: 1.5px solid rgba(18, 44, 99, 0.09);
     outline: none;
-    border-radius: 24px;
-    background: #f7f7f7;
-    color: #111111;
+    border-radius: 20px;
+    background: #f8f8fa;
+    color: #111827;
     font-family: inherit;
     font-size: 28px;
     font-weight: 500;
     direction: ltr;
     text-align: left;
     padding: 0 36px;
-    box-shadow: none;
+    letter-spacing: 0.01em;
+    box-shadow: 0 1px 3px rgba(18, 44, 99, 0.04);
     transition:
-        background-color 180ms ease,
-        box-shadow 180ms ease;
+        background-color 200ms ease-out,
+        border-color 200ms ease-out,
+        box-shadow 200ms ease-out;
 }
 
 html.dark-mode .reg-input {
     background: var(--surface-2);
     color: var(--navy);
+    border-color: rgba(255, 255, 255, 0.08);
 }
 
 .reg-input::placeholder {
-    color: #8a8a8a;
+    color: #9ca3b0;
     font-weight: 400;
+    letter-spacing: 0;
 }
 
 .reg-input:focus {
-    background: #efefef;
-    box-shadow: 0 0 0 3px rgba(24, 44, 99, 0.11);
+    background: #ffffff;
+    border-color: rgba(24, 44, 99, 0.30);
+    box-shadow:
+        0 0 0 4px rgba(24, 44, 99, 0.08),
+        0 2px 8px rgba(18, 44, 99, 0.06);
 }
 
 html.dark-mode .reg-input:focus {
     background: var(--surface);
+    border-color: rgba(255, 255, 255, 0.20);
 }
 
 /* phone-box — نفس reg-input */
 .reg-phone-box {
-    background: #f7f7f7 !important;
-    border: none !important;
-    border-radius: 24px !important;
+    background: #f8f8fa !important;
+    border: 1.5px solid rgba(18, 44, 99, 0.09) !important;
+    border-radius: 20px !important;
     min-height: 100px !important;
-    box-shadow: none !important;
-    transition: background-color 180ms ease, box-shadow 180ms ease !important;
+    box-shadow: 0 1px 3px rgba(18, 44, 99, 0.04) !important;
+    transition: background-color 200ms ease-out, border-color 200ms ease-out, box-shadow 200ms ease-out !important;
 }
 
 .reg-phone-box:focus-within {
-    background: #efefef !important;
-    box-shadow: 0 0 0 3px rgba(24, 44, 99, 0.11) !important;
+    background: #ffffff !important;
+    border-color: rgba(24, 44, 99, 0.30) !important;
+    box-shadow:
+        0 0 0 4px rgba(24, 44, 99, 0.08),
+        0 2px 8px rgba(18, 44, 99, 0.06) !important;
 }
 
 /* ── بطاقة الشروط — مطابقة للصورة المرجعية ── */
 .reg-terms {
     margin-top: 36px !important;
     background: #ffffff !important;
-    border: 1px solid rgba(0, 0, 0, 0.08) !important;
-    border-radius: 20px !important;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.10) !important;
+    border: 1px solid rgba(18, 44, 99, 0.10) !important;
+    border-radius: 18px !important;
+    box-shadow:
+        0 2px 8px rgba(18, 44, 99, 0.06),
+        0 8px 24px rgba(0, 0, 0, 0.07) !important;
 }
 
 html.dark-mode .reg-terms {
@@ -864,13 +898,14 @@ html.dark-mode .reg-terms {
 /* زر إنشاء الحساب */
 .reg-submit {
     margin-top: 32px;
-    border-radius: 22px !important;
+    border-radius: 18px !important;
     min-height: 100px !important;
-    font-size: 30px !important;
-    background: linear-gradient(180deg, #182c63, #152660) !important;
+    font-size: 29px !important;
+    letter-spacing: 0.03em !important;
+    background: linear-gradient(175deg, #1e3470, #152660) !important;
     box-shadow:
-        0 8px 0 #10204a,
-        0 16px 28px rgba(18, 38, 96, 0.22) !important;
+        0 6px 0 #0f1e4a,
+        0 14px 32px rgba(18, 38, 96, 0.26) !important;
 }
 
 
@@ -984,6 +1019,8 @@ html.dark-mode .reg-terms {
     font-weight: 700;
 
     line-height: 1;
+
+    letter-spacing: -0.01em;
 }
 
 
@@ -991,11 +1028,13 @@ html.dark-mode .reg-terms {
     margin-top: 8px;
 
     color:
-        var(--text);
+        var(--muted);
 
     font-size: 17px;
 
-    font-weight: 700;
+    font-weight: 500;
+
+    letter-spacing: 0.01em;
 }
 
 
@@ -1028,12 +1067,14 @@ html.dark-mode .reg-terms {
 
     font-weight: 700;
 
-    line-height: 1.25;
+    line-height: 1.28;
+
+    letter-spacing: -0.01em;
 }
 
 
 .page-heading p {
-    margin-top: 14px;
+    margin-top: 16px;
 
     color:
         var(--muted);
@@ -1042,10 +1083,12 @@ html.dark-mode .reg-terms {
         clamp(
             20px,
             2vw,
-            28px
+            26px
         );
 
-    line-height: 1.7;
+    line-height: 1.75;
+
+    font-weight: 400;
 }
 /* =========================================
    الحقول والنماذج
@@ -1055,14 +1098,16 @@ html.dark-mode .reg-terms {
     display: block;
 
     margin:
-        28px 0 13px;
+        30px 0 12px;
 
     color:
-        var(--navy);
+        #1a2f5a;
 
-    font-size: 25px;
+    font-size: 24px;
 
-    font-weight: 500;
+    font-weight: 600;
+
+    letter-spacing: 0.01em;
 
     text-align: right;
 }
@@ -1076,10 +1121,10 @@ html.dark-mode .reg-terms {
     min-height: 100px;
 
     border:
-        1px solid
-        transparent;
+        1.5px solid
+        rgba(18, 44, 99, 0.09);
 
-    border-radius: 24px;
+    border-radius: 20px;
 
     background:
         var(--surface);
@@ -1087,12 +1132,14 @@ html.dark-mode .reg-terms {
     color:
         var(--navy);
 
+    box-shadow:
+        0 1px 3px rgba(18, 44, 99, 0.04);
+
     transition:
-        border-color 200ms ease,
-        box-shadow 200ms ease,
-        transform 200ms ease,
-        background-color 300ms ease,
-        color 300ms ease;
+        border-color 200ms ease-out,
+        box-shadow 200ms ease-out,
+        background-color 250ms ease-out,
+        color 250ms ease-out;
 }
 
 
@@ -1118,7 +1165,9 @@ html.dark-mode .reg-terms {
     color:
         var(--navy);
 
-    opacity: 0.75;
+    opacity: 0.45;
+
+    font-weight: 400;
 }
 
 
@@ -1175,17 +1224,12 @@ html.dark-mode .reg-terms {
     background:
         var(--surface-2);
 
-    transform:
-        translateY(-1px);
+    border-color:
+        rgba(18, 44, 99, 0.16);
 
     box-shadow:
-        0 9px 22px
-        rgba(
-            12,
-            43,
-            79,
-            0.05
-        );
+        0 2px 8px
+        rgba(12, 43, 79, 0.06);
 }
 
 
@@ -1193,34 +1237,14 @@ html.dark-mode .reg-terms {
 .phone-box:focus-within,
 .password-box:focus-within {
     border-color:
-        rgba(
-            48,
-            104,
-            170,
-            0.55
-        );
+        rgba(24, 44, 99, 0.32);
 
     background:
-        var(--surface-2);
-
-    transform:
-        translateY(-1px);
+        var(--bg);
 
     box-shadow:
-        0 0 0 4px
-        rgba(
-            48,
-            104,
-            170,
-            0.10
-        ),
-        0 14px 28px
-        rgba(
-            12,
-            43,
-            79,
-            0.07
-        );
+        0 0 0 4px rgba(24, 44, 99, 0.09),
+        0 2px 10px rgba(12, 43, 79, 0.07);
 }
 
 
@@ -1239,13 +1263,15 @@ html.dark-mode .reg-terms {
 .field-error {
     min-height: 22px;
 
-    margin-top: 7px;
+    margin-top: 8px;
 
-    color: #d04f4f;
+    color: #c84040;
 
-    font-size: 14px;
+    font-size: 15px;
 
-    font-weight: 600;
+    font-weight: 500;
+
+    letter-spacing: 0.01em;
 
     text-align: right;
 }
@@ -1280,27 +1306,27 @@ html.dark-mode .reg-terms {
     margin-top: 28px;
 
     padding:
-        20px 24px;
+        22px 26px;
 
     border:
         1px solid
-        var(--border);
+        rgba(18, 44, 99, 0.10);
 
-    border-radius: 20px;
+    border-radius: 18px;
 
     background:
         var(--bg);
 
     box-shadow:
-        0 10px 25px
-        var(--shadow);
+        0 2px 8px rgba(18, 44, 99, 0.05),
+        0 8px 24px rgba(0, 0, 0, 0.06);
 
     cursor: pointer;
 
     transition:
-        background-color 300ms ease,
-        border-color 300ms ease,
-        box-shadow 300ms ease;
+        background-color 200ms ease-out,
+        border-color 200ms ease-out,
+        box-shadow 200ms ease-out;
 }
 
 
@@ -1376,7 +1402,9 @@ html.dark-mode .reg-terms {
 
     font-size: 19px;
 
-    line-height: 1.8;
+    line-height: 1.85;
+
+    font-weight: 400;
 
     text-align: right;
 }
@@ -1474,7 +1502,7 @@ html.dark-mode .reg-terms {
 ========================================= */
 
 .login-links {
-    margin-top: 82px;
+    margin-top: 72px;
 
     text-align: center;
 }
@@ -1485,9 +1513,11 @@ html.dark-mode .reg-terms {
     color:
         var(--muted);
 
-    font-size: 24px;
+    font-size: 22px;
 
-    line-height: 1.9;
+    line-height: 2.1;
+
+    font-weight: 400;
 }
 
 
@@ -1502,7 +1532,17 @@ html.dark-mode .reg-terms {
 
 
 .login-links p a {
-    color: #6d85ff;
+    color: #5b7aee;
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1.5px solid rgba(91, 122, 238, 0.35);
+    padding-bottom: 1px;
+    transition: border-color 200ms ease-out, color 200ms ease-out;
+}
+
+.login-links p a:hover {
+    color: #4a6add;
+    border-color: rgba(74, 106, 221, 0.60);
 }
 
 
@@ -1525,36 +1565,38 @@ html.dark-mode .reg-terms {
 
     border: 0;
 
-    border-radius: 24px;
+    border-radius: 18px;
 
     background:
         linear-gradient(
-            180deg,
-            #172f68,
+            175deg,
+            #1e3470,
             #14295e
         );
 
     color: #ffffff;
 
-    font-size: 31px;
+    font-size: 30px;
 
     font-weight: 700;
 
+    letter-spacing: 0.03em;
+
     box-shadow:
-        0 8px 0
-        #232f68,
-        0 17px 30px
+        0 6px 0
+        #0f1e4a,
+        0 16px 36px
         rgba(
             18,
             42,
             94,
-            0.18
+            0.24
         );
 
     transition:
-        transform 180ms ease,
-        box-shadow 180ms ease,
-        filter 180ms ease;
+        transform 200ms ease-out,
+        box-shadow 200ms ease-out,
+        filter 200ms ease-out;
 }
 
 
@@ -1582,26 +1624,37 @@ html.dark-mode
 
 .primary-button:hover {
     filter:
-        brightness(1.06);
+        brightness(1.07);
 
     transform:
-        translateY(-1px);
+        translateY(-2px);
+
+    box-shadow:
+        0 8px 0
+        #0f1e4a,
+        0 20px 40px
+        rgba(
+            18,
+            42,
+            94,
+            0.30
+        );
 }
 
 
 .primary-button:active {
     transform:
-        translateY(4px);
+        translateY(3px);
 
     box-shadow:
-        0 4px 0
-        #232f68,
-        0 10px 20px
+        0 3px 0
+        #0f1e4a,
+        0 8px 18px
         rgba(
             18,
             42,
             94,
-            0.15
+            0.18
         );
 }
 
