@@ -6672,8 +6672,8 @@ html.dark-mode .pred-tabs {
     position: relative;
     overflow: hidden;
     border-radius: 40px;
-    padding: 28px 26px 24px;
-    min-height: 150px;
+    padding: 22px 22px 20px;
+    aspect-ratio: 1 / 1;
 
     /* قاعدة داكنة عميقة */
     background: linear-gradient(145deg, #0e1c3a 0%, #080f1e 100%);
