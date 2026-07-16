@@ -205,104 +205,152 @@
 
 
         <section
-            class="screen blue-screen"
+            class="screen light-screen"
             id="otpScreen"
             aria-hidden="true"
         >
 
-            <div class="otp-wrap">
+            <div class="form-page">
 
-                <h2 data-i18n="otpTitle">
-                    كلمة المرور لمرة واحدة
-                </h2>
+                <header class="small-brand">
 
-                <p data-i18n="otpDescription">
-                    أدخل الرمز المكوّن من أربعة أرقام
-                </p>
+                    <div class="small-brand-icon">
+                        <span></span>
+                    </div>
 
-                <form
-                    id="otpForm"
-                    novalidate
-                >
+                    <div>
 
-                    <div
-                        class="otp-inputs"
-                        dir="ltr"
-                    >
+                        <h2 data-i18n="brandName">
+                            نماء
+                        </h2>
 
-                        <input
-                            class="otp-input"
-                            id="otp1"
-                            name="otp1"
-                            type="text"
-                            maxlength="1"
-                            inputmode="numeric"
-                            autocomplete="one-time-code"
-                            aria-label="الرقم الأول"
-                        >
-
-                        <input
-                            class="otp-input"
-                            id="otp2"
-                            name="otp2"
-                            type="text"
-                            maxlength="1"
-                            inputmode="numeric"
-                            aria-label="الرقم الثاني"
-                        >
-
-                        <input
-                            class="otp-input"
-                            id="otp3"
-                            name="otp3"
-                            type="text"
-                            maxlength="1"
-                            inputmode="numeric"
-                            aria-label="الرقم الثالث"
-                        >
-
-                        <input
-                            class="otp-input"
-                            id="otp4"
-                            name="otp4"
-                            type="text"
-                            maxlength="1"
-                            inputmode="numeric"
-                            aria-label="الرقم الرابع"
-                        >
+                        <p data-i18n="brandTagline">
+                            قراراتك اليوم... نماءٌ لغدك
+                        </p>
 
                     </div>
 
+                </header>
+
+                <div class="page-heading">
+
+                    <h1>إنشاء حساب</h1>
+
+                    <p>ابدأ رحلتك نحو قرارات مالية أكثر ذكاءً.</p>
+
+                </div>
+
+                <form id="registerForm" novalidate>
+
+                    <label class="reg-label" for="commercialRegInput">
+                        رقم السجل التجاري
+                    </label>
+
+                    <input
+                        class="reg-input"
+                        id="commercialRegInput"
+                        name="commercialReg"
+                        type="text"
+                        inputmode="numeric"
+                        placeholder="13xxxxxxxx"
+                        autocomplete="off"
+                    >
+
+                    <label class="reg-label" for="businessNameInput">
+                        الاسم التجاري
+                    </label>
+
+                    <input
+                        class="reg-input"
+                        id="businessNameInput"
+                        name="businessName"
+                        type="text"
+                        placeholder="Namma..."
+                    >
+
+                    <label class="reg-label" for="taxNumberInput">
+                        الرقم الضريبي
+                    </label>
+
+                    <input
+                        class="reg-input"
+                        id="taxNumberInput"
+                        name="taxNumber"
+                        type="text"
+                        inputmode="numeric"
+                        placeholder="310123456700003"
+                    >
+
+                    <label class="reg-label" for="regEmailInput">
+                        البريد الإلكتروني
+                    </label>
+
+                    <input
+                        class="reg-input"
+                        id="regEmailInput"
+                        name="email"
+                        type="email"
+                        placeholder="linasaud@......"
+                        autocomplete="email"
+                    >
+
+                    <label class="check-card">
+
+                        <input
+                            id="registerTermsCheck"
+                            type="checkbox"
+                        >
+
+                        <span class="check-ui">✓</span>
+
+                        <span>
+                            أوافق على
+                            <a href="#">الشروط والأحكام</a>،
+                            كما أؤكد قراءة وفهم
+                            <a href="#">إشعار الخصوصية</a>،
+                            وأيضاً شروط برنامج أكثر.
+                        </span>
+
+                    </label>
+
                     <p
-                        class="status-message"
-                        id="otpMessage"
+                        class="field-error"
+                        id="registerError"
                         aria-live="polite"
                     ></p>
+
+                    <button
+                        class="primary-button"
+                        id="registerButton"
+                        type="submit"
+                    >
+                        إنشاء حساب
+                    </button>
 
                 </form>
 
             </div>
 
             <svg
-                class="waves dark-waves"
-                viewBox="0 0 1440 280"
+                class="waves light-waves"
+                viewBox="0 0 1440 300"
                 preserveAspectRatio="none"
                 aria-hidden="true"
             >
                 <path
-                    d="M-100 38 C100 0 220 232 430 232 C640 232 760 42 980 74 C1180 102 1300 220 1540 145"
+                    d="M-100 175 C120 45 260 290 500 275 C730 260 830 72 1050 110 C1240 143 1370 285 1540 190"
                 />
 
                 <path
-                    d="M-100 51 C100 13 220 245 430 245 C640 245 760 55 980 87 C1180 115 1300 233 1540 158"
+                    d="M-100 188 C120 58 260 303 500 288 C730 273 830 85 1050 123 C1240 156 1370 298 1540 203"
                 />
 
                 <path
-                    d="M-100 64 C100 26 220 258 430 258 C640 258 760 68 980 100 C1180 128 1300 246 1540 171"
+                    d="M-100 201 C120 71 260 316 500 301 C730 286 830 98 1050 136 C1240 169 1370 311 1540 216"
                 />
 
                 <path
-                    d="M-100 77 C100 39 220 271 430 271 C640 271 760 81 980 113 C1180 141 1300 259 1540 184"
+                    d="M-100 214 C120 84 260 329 500 314 C730 299 830 111 1050 149 C1240 182 1370 324 1540 229"
                 />
             </svg>
 

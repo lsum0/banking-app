@@ -55,19 +55,23 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* =========================================
-       عناصر OTP
+       عناصر التسجيل
     ========================================= */
 
-    const otpForm =
-        getElement("otpForm");
+    const registerForm =
+        getElement("registerForm");
 
-    const otpMessage =
-        getElement("otpMessage");
+    const commercialRegInput =
+        getElement("commercialRegInput");
 
-    const otpInputs =
-        Array.from(
-            document.querySelectorAll(".otp-input")
-        );
+    const registerTermsCheck =
+        getElement("registerTermsCheck");
+
+    const registerButton =
+        getElement("registerButton");
+
+    const registerError =
+        getElement("registerError");
 
 
     /* =========================================
@@ -1034,231 +1038,51 @@ document.addEventListener("DOMContentLoaded", function () {
         openScreen(
             splashScreen,
             otpScreen,
-            otpInputs[0]
+            commercialRegInput
         );
 
     }, 4200);
 
 
     /* =========================================
-       OTP
+       نموذج التسجيل
     ========================================= */
 
-    function getOtpCode() {
-
-        return otpInputs
-            .map(function (input) {
-
-                return input.value;
-
-            })
-            .join("");
-
-    }
-
-
-    function completeOtp() {
-
-        if (otpCompleted) {
-            return;
-        }
-
-
-        const code =
-            getOtpCode();
-
-
-        if (code.length !== 4) {
-
-            otpMessage.textContent =
-                translations[
-                    currentLanguage
-                ].otpIncomplete;
-
-
-            otpMessage.className =
-                "status-message error";
-
-
-            return;
-
-        }
-
-
-        otpCompleted =
-            true;
-
-
-        otpMessage.textContent =
-            translations[
-                currentLanguage
-            ].otpSuccess;
-
-
-        otpMessage.className =
-            "status-message success";
-
-
-        otpInputs.forEach(function (input) {
-
-            input.disabled =
-                true;
-
-        });
-
-
-        window.setTimeout(function () {
-
-            openScreen(
-                otpScreen,
-                signupScreen,
-                identityInput
-            );
-
-        }, 700);
-
-    }
-
-
-    otpInputs.forEach(function (
-        input,
-        index
-    ) {
-
-        input.addEventListener(
-            "input",
-            function () {
-
-                otpMessage.textContent =
-                    "";
-
-
-                otpMessage.className =
-                    "status-message";
-
-
-                input.value =
-                    normalizeNumber(
-                        input.value
-                    ).slice(-1);
-
-
-                if (
-                    input.value &&
-                    index < otpInputs.length - 1
-                ) {
-
-                    otpInputs[
-                        index + 1
-                    ].focus();
-
-                }
-
-
-                if (
-                    getOtpCode().length === 4
-                ) {
-
-                    window.setTimeout(
-                        completeOtp,
-                        180
-                    );
-
-                }
-
-            }
-        );
-
-
-        input.addEventListener(
-            "keydown",
-            function (event) {
-
-                if (
-                    event.key === "Backspace" &&
-                    !input.value &&
-                    index > 0
-                ) {
-
-                    otpInputs[
-                        index - 1
-                    ].value = "";
-
-
-                    otpInputs[
-                        index - 1
-                    ].focus();
-
-                }
-
-            }
-        );
-
-
-        input.addEventListener(
-            "paste",
-            function (event) {
-
-                const pasted =
-                    normalizeNumber(
-                        event.clipboardData
-                            .getData("text")
-                    ).slice(0, 4);
-
-
-                if (!pasted) {
-                    return;
-                }
-
-
-                event.preventDefault();
-
-
-                pasted
-                    .split("")
-                    .forEach(function (
-                        digit,
-                        digitIndex
-                    ) {
-
-                        if (
-                            otpInputs[digitIndex]
-                        ) {
-
-                            otpInputs[
-                                digitIndex
-                            ].value = digit;
-
-                        }
-
-                    });
-
-
-                if (pasted.length === 4) {
-
-                    completeOtp();
-
-                } else {
-
-                    otpInputs[
-                        pasted.length
-                    ].focus();
-
-                }
-
-            }
-        );
-
-    });
-
-
-    otpForm.addEventListener(
+    registerForm.addEventListener(
         "submit",
         function (event) {
 
             event.preventDefault();
 
-            completeOtp();
+            registerError.textContent = "";
+
+
+            if (!registerTermsCheck.checked) {
+
+                registerError.textContent =
+                    "يرجى الموافقة على الشروط والأحكام أولاً";
+
+                return;
+
+            }
+
+
+            registerButton.classList.add("loading");
+            registerButton.disabled = true;
+
+
+            window.setTimeout(function () {
+
+                registerButton.classList.remove("loading");
+                registerButton.disabled = false;
+
+                openScreen(
+                    otpScreen,
+                    signupScreen,
+                    identityInput
+                );
+
+            }, 900);
 
         }
     );

@@ -615,180 +615,50 @@ html.dark-mode
 
 
 /* =========================================
-   واجهة OTP
+   نموذج التسجيل (شاشة إنشاء الحساب)
 ========================================= */
 
-.otp-wrap {
-    position: relative;
-
-    z-index: 2;
-
-    width:
-        min(
-            100%,
-            760px
-        );
-
-    margin:
-        0 auto;
-
-    padding:
-        26vh
-        24px
-        160px;
-
-    text-align: center;
+.reg-label {
+    display: block;
+    text-align: right;
+    font-size: 25px;
+    font-weight: 500;
+    color: var(--navy);
+    margin: 34px 0 10px;
+    opacity: 0.88;
 }
 
 
-.otp-wrap h2 {
-    color: #ffffff;
-
-    font-size:
-        clamp(
-            34px,
-            4vw,
-            58px
-        );
-
-    font-weight: 700;
-
-    opacity: 0;
-
-    transform:
-        translateY(18px);
-}
-
-
-.otp-wrap > p {
-    margin-top: 72px;
-
-    color:
-        rgba(
-            255,
-            255,
-            255,
-            0.86
-        );
-
-    font-size:
-        clamp(
-            16px,
-            2vw,
-            22px
-        );
-
-    font-weight: 600;
-
-    opacity: 0;
-
-    transform:
-        translateY(16px);
-}
-
-
-.otp-inputs {
-    display: flex;
-
-    justify-content: center;
-
-    gap: 22px;
-
-    margin-top: 28px;
-
-    opacity: 0;
-
-    transform:
-        translateY(22px);
-}
-
-
-.otp-input {
-    width:
-        clamp(
-            78px,
-            9vw,
-            116px
-        );
-
-    height:
-        clamp(
-            78px,
-            9vw,
-            116px
-        );
-
-    border:
-        1px solid
-        rgba(
-            10,
-            32,
-            58,
-            0.13
-        );
-
-    border-radius: 24px;
-
+.reg-input {
+    width: 100%;
+    height: 68px;
+    border: none;
+    border-bottom: 2px solid rgba(17, 47, 87, 0.18);
+    border-radius: 0;
+    background: transparent;
+    color: var(--navy);
+    font-size: 26px;
+    font-weight: 500;
+    direction: ltr;
+    text-align: left;
     outline: none;
-
-    background:
-        var(--bg);
-
-    color:
-        var(--navy);
-
-    text-align: center;
-
-    font-size: 42px;
-
-    font-weight: 700;
-
-    box-shadow:
-        0 16px 34px
-        rgba(
-            1,
-            16,
-            38,
-            0.18
-        );
-
+    padding: 0 6px;
     transition:
-        transform 180ms ease,
-        border-color 180ms ease,
-        box-shadow 180ms ease,
+        border-color 200ms ease,
         background-color 300ms ease,
         color 300ms ease;
 }
 
 
-.otp-input:focus {
-    border-color:
-        rgba(
-            128,
-            171,
-            224,
-            0.92
-        );
+.reg-input:focus {
+    border-bottom-color: var(--navy);
+    background: rgba(17, 47, 87, 0.04);
+}
 
-    transform:
-        translateY(-3px)
-        scale(1.02);
 
-    box-shadow:
-        0 0 0 4px
-        rgba(
-            124,
-            164,
-            215,
-            0.14
-        ),
-        0 20px 42px
-        rgba(
-            1,
-            16,
-            38,
-            0.20
-        );
+.reg-input::placeholder {
+    color: rgba(17, 47, 87, 0.38);
+    font-weight: 400;
 }
 
 
@@ -2760,53 +2630,38 @@ html.dark-mode
 
 
 /* =========================================
-   حركات واجهة OTP
+   حركات شاشة التسجيل (otpScreen)
 ========================================= */
 
 #otpScreen.loaded
-.otp-wrap h2 {
+.small-brand {
     animation:
         enter-up
         820ms
-        cubic-bezier(
-            0.22,
-            1,
-            0.36,
-            1
-        )
+        cubic-bezier(0.22, 1, 0.36, 1)
         forwards;
 }
 
-
 #otpScreen.loaded
-.otp-wrap > p {
+.page-heading {
     animation:
         enter-up
         820ms
-        cubic-bezier(
-            0.22,
-            1,
-            0.36,
-            1
-        )
-        250ms
+        cubic-bezier(0.22, 1, 0.36, 1)
+        150ms
         forwards;
 }
 
-
 #otpScreen.loaded
-.otp-inputs {
+#registerForm {
     animation:
         enter-up
         820ms
-        cubic-bezier(
-            0.22,
-            1,
-            0.36,
-            1
-        )
-        500ms
+        cubic-bezier(0.22, 1, 0.36, 1)
+        300ms
         forwards;
+    opacity: 0;
+    transform: translateY(22px);
 }
 
 
