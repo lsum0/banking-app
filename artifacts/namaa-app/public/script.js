@@ -1367,60 +1367,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
             event.preventDefault();
 
-            termsError.textContent = "";
-
-            let valid = true;
-
-            /* رقم الهوية */
-            if (!signupIdNumber.value.trim()) {
-                signupIdNumber.classList.add("invalid");
-                valid = false;
-            } else {
-                signupIdNumber.classList.remove("invalid");
-            }
-
-            /* المنصب الوظيفي */
-            if (!signupJobTitle.value.trim()) {
-                signupJobTitle.classList.add("invalid");
-                valid = false;
-            } else {
-                signupJobTitle.classList.remove("invalid");
-            }
-
-            /* كلمة المرور */
-            const pwWrap  = signupPassword.closest(".reg-pass-wrap");
-            const cpwWrap = signupConfirmPassword.closest(".reg-pass-wrap");
-
-            if (!signupPassword.value) {
-                pwWrap.classList.add("invalid");
-                valid = false;
-            } else {
-                pwWrap.classList.remove("invalid");
-            }
-
-            if (!signupConfirmPassword.value) {
-                cpwWrap.classList.add("invalid");
-                valid = false;
-            } else if (signupConfirmPassword.value !== signupPassword.value) {
-                cpwWrap.classList.add("invalid");
-                termsError.textContent = "كلمتا المرور غير متطابقتين";
-                valid = false;
-            } else {
-                cpwWrap.classList.remove("invalid");
-            }
-
-            if (!termsCheckbox.checked) {
-                if (!termsError.textContent) {
-                    termsError.textContent =
-                        translations[currentLanguage].termsError;
-                }
-                valid = false;
-            }
-
-            if (!valid) {
-                return;
-            }
-
             signupButton.classList.add("loading");
             signupButton.disabled = true;
 
@@ -1429,16 +1375,13 @@ document.addEventListener("DOMContentLoaded", function () {
                 signupButton.classList.remove("loading");
                 signupButton.disabled = false;
 
-                resetOtpInputs();
-                startOtpCountdown();
-
                 openScreen(
                     signupScreen,
                     loginEntryScreen,
                     leCommercialReg
                 );
 
-            }, 1000);
+            }, 800);
 
         }
     );
