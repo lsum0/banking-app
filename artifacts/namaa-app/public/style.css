@@ -6554,8 +6554,7 @@ html[dir="ltr"]
 .prediction-screen .pred-tabs,
 .prediction-screen .pred-summary-grid,
 .prediction-screen .pred-chart-card,
-.prediction-screen .pred-cta-button,
-.prediction-screen .pred-upload-section {
+.prediction-screen .pred-cta-button {
     opacity: 0;
     transform: translateY(24px);
     filter: blur(4px);
@@ -7192,9 +7191,6 @@ html[dir="ltr"] .pred-custom-money {
 }
 .prediction-screen.loaded .pred-cta-button {
     animation: enter-up 720ms cubic-bezier(0.22,1,0.36,1) 580ms forwards;
-}
-.prediction-screen.loaded .pred-upload-section {
-    animation: enter-up 720ms cubic-bezier(0.22,1,0.36,1) 700ms forwards;
 }
 
 /* ─────────────────────────────────────────
