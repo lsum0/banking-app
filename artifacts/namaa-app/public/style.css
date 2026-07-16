@@ -633,76 +633,73 @@ html.dark-mode .reg-label {
 }
 
 /* حقل إدخال مستدير — خلفية رمادية فاتحة بدون حدود */
+/* ── حقول الإدخال المشتركة بين الشاشتين 2 و3 ── */
 .reg-input {
     width: 100%;
     min-height: 100px;
     border: none;
+    outline: none;
     border-radius: 24px;
     background: #f7f7f7;
-    color: var(--navy);
+    color: #111111;
     font-family: inherit;
     font-size: 28px;
     font-weight: 500;
     direction: ltr;
     text-align: left;
-    outline: none;
     padding: 0 36px;
+    box-shadow: none;
     transition:
-        box-shadow 200ms ease,
-        background-color 200ms ease,
-        transform 200ms ease;
+        background-color 180ms ease,
+        box-shadow 180ms ease;
 }
 
 html.dark-mode .reg-input {
-    background: var(--surface);
+    background: var(--surface-2);
     color: var(--navy);
 }
 
 .reg-input::placeholder {
-    color: var(--navy);
-    opacity: 0.55;
+    color: #8a8a8a;
     font-weight: 400;
 }
 
 .reg-input:focus {
-    background: #f0f0f0;
-    box-shadow:
-        0 0 0 3px rgba(24, 44, 99, 0.12),
-        0 4px 16px rgba(24, 44, 99, 0.08);
-    transform: translateY(-1px);
+    background: #efefef;
+    box-shadow: 0 0 0 3px rgba(24, 44, 99, 0.11);
 }
 
 html.dark-mode .reg-input:focus {
-    background: var(--surface-2);
+    background: var(--surface);
 }
 
-/* phone-box بأسلوب reg-input */
+/* phone-box — نفس reg-input */
 .reg-phone-box {
     background: #f7f7f7 !important;
     border: none !important;
     border-radius: 24px !important;
     min-height: 100px !important;
     box-shadow: none !important;
+    transition: background-color 180ms ease, box-shadow 180ms ease !important;
 }
 
 .reg-phone-box:focus-within {
-    background: #f0f0f0 !important;
-    box-shadow:
-        0 0 0 3px rgba(24, 44, 99, 0.12),
-        0 4px 16px rgba(24, 44, 99, 0.08) !important;
+    background: #efefef !important;
+    box-shadow: 0 0 0 3px rgba(24, 44, 99, 0.11) !important;
 }
 
-/* بطاقة الشروط */
+/* ── بطاقة الشروط — مطابقة للصورة المرجعية ── */
 .reg-terms {
-    margin-top: 32px !important;
+    margin-top: 36px !important;
     background: #ffffff !important;
-    border: 1px solid rgba(10, 43, 79, 0.09) !important;
+    border: 1px solid rgba(0, 0, 0, 0.08) !important;
     border-radius: 20px !important;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08) !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.10) !important;
 }
 
 html.dark-mode .reg-terms {
     background: var(--surface) !important;
+    border-color: var(--border) !important;
 }
 
 /* زر إنشاء الحساب */
