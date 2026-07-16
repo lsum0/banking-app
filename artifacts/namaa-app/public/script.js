@@ -2157,6 +2157,15 @@ document.addEventListener("DOMContentLoaded", function () {
         currentLanguage
     );
 
+
+    /*
+        نكشف openScreen على window حتى يتمكن
+        DOMContentLoaded الثاني من استدعائها
+    */
+
+    window.openScreen =
+        openScreen;
+
 });
 /* =========================================
    الواجهة السادسة: لوحة التحليل المالي
