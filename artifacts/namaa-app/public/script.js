@@ -3813,6 +3813,195 @@ document.addEventListener("DOMContentLoaded", function () {
        فتح الواجهة السادسة
     ========================================= */
 
+    /* =========================================
+       Dashboard v2 — بيانات التوقع المالي
+    ========================================= */
+
+    const DB_FORECAST = {
+        6: {
+            labels: ["يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],
+            income:   [85000, 87000, 86000, 89000, 91000, 93000],
+            expenses: [60000, 62000, 58000, 63000, 65000, 61000],
+            net:      [25000, 25000, 28000, 26000, 26000, 32000]
+        },
+        12: {
+            labels: ["يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر",
+                     "يناير","فبراير","مارس","أبريل","مايو","يونيو"],
+            income:   [85000,87000,86000,89000,91000,93000,88000,90000,92000,94000,96000,98000],
+            expenses: [60000,62000,58000,63000,65000,61000,59000,64000,62000,60000,63000,66000],
+            net:      [25000,25000,28000,26000,26000,32000,29000,26000,30000,34000,33000,32000]
+        }
+    };
+
+    let dbForecastChartInstance = null;
+
+    function buildForecastChart(months) {
+
+        const canvas = document.getElementById("dbForecastChart");
+        if (!canvas) { return; }
+
+        if (dbForecastChartInstance) {
+            dbForecastChartInstance.destroy();
+        }
+
+        const data = DB_FORECAST[months] || DB_FORECAST[12];
+
+        dbForecastChartInstance = new Chart(canvas, {
+            type: "line",
+            data: {
+                labels: data.labels,
+                datasets: [
+                    {
+                        label: "الدخل المتوقع",
+                        data: data.income,
+                        borderColor: "#4B7BE5",
+                        backgroundColor: "rgba(75,123,229,0.07)",
+                        borderWidth: 2.2,
+                        pointRadius: 3,
+                        pointBackgroundColor: "#4B7BE5",
+                        tension: 0.4,
+                        fill: false
+                    },
+                    {
+                        label: "المصروفات المتوقعة",
+                        data: data.expenses,
+                        borderColor: "#EF4444",
+                        backgroundColor: "rgba(239,68,68,0.05)",
+                        borderWidth: 2.2,
+                        pointRadius: 3,
+                        pointBackgroundColor: "#EF4444",
+                        tension: 0.4,
+                        fill: false
+                    },
+                    {
+                        label: "صافي التدفق النقدي",
+                        data: data.net,
+                        borderColor: "#22C55E",
+                        backgroundColor: "rgba(34,197,94,0.07)",
+                        borderWidth: 2.2,
+                        pointRadius: 3,
+                        pointBackgroundColor: "#22C55E",
+                        tension: 0.4,
+                        fill: false
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                animation: { duration: 900, easing: "easeInOutQuart" },
+                interaction: { mode: "index", intersect: false },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        rtl: true,
+                        bodyFont: { family: "Bahij, sans-serif", size: 12 },
+                        titleFont: { family: "Bahij, sans-serif", size: 12 },
+                        callbacks: {
+                            label: function(ctx) {
+                                return " " + ctx.dataset.label + ": " +
+                                    Number(ctx.raw).toLocaleString("ar-SA") + " SAR";
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: { display: false },
+                        ticks: {
+                            font: { family: "Bahij, sans-serif", size: 10 },
+                            color: "#94A3B8",
+                            maxRotation: 0
+                        },
+                        border: { display: false }
+                    },
+                    y: {
+                        grid: { color: "rgba(0,0,0,0.05)" },
+                        ticks: {
+                            font: { family: "Bahij, sans-serif", size: 10 },
+                            color: "#94A3B8",
+                            callback: function(v) {
+                                return (v / 1000).toFixed(0) + "K SAR";
+                            }
+                        },
+                        border: { display: false }
+                    }
+                }
+            }
+        });
+
+    }
+
+
+    function animateHealthCircle() {
+
+        const circle = document.getElementById("dbCircleFill");
+        if (!circle) { return; }
+
+        const score = 87;
+        const radius = 50;
+        const circumference = 2 * Math.PI * radius;
+        const offset = circumference - (score / 100) * circumference;
+
+        circle.style.strokeDasharray = circumference;
+        circle.style.strokeDashoffset = circumference;
+
+        requestAnimationFrame(function() {
+            requestAnimationFrame(function() {
+                circle.style.strokeDashoffset = offset;
+            });
+        });
+
+    }
+
+
+    function animateHealthBars() {
+
+        const bars = document.querySelectorAll(".db-bar-fill");
+        bars.forEach(function(bar, i) {
+            const pct = bar.getAttribute("data-pct") || "0";
+            window.setTimeout(function() {
+                bar.style.width = pct + "%";
+            }, i * 120 + 300);
+        });
+
+    }
+
+
+    function initDashboardV2() {
+
+        animateHealthCircle();
+        animateHealthBars();
+        buildForecastChart(12);
+
+        /* Period tabs */
+        const periodTabs = document.querySelectorAll(".db-period-tab");
+        periodTabs.forEach(function(tab) {
+            tab.addEventListener("click", function() {
+                periodTabs.forEach(function(t) {
+                    t.classList.remove("active");
+                    t.setAttribute("aria-selected", "false");
+                });
+                tab.classList.add("active");
+                tab.setAttribute("aria-selected", "true");
+            });
+        });
+
+        /* Forecast select */
+        const forecastSelect = document.getElementById("dbForecastSelect");
+        if (forecastSelect) {
+            forecastSelect.addEventListener("change", function() {
+                buildForecastChart(Number(forecastSelect.value));
+            });
+        }
+
+    }
+
+
+    /* =========================================
+       فتح شاشة الداشبورد
+    ========================================= */
+
     function openDashboardScreen(
         profile
     ) {
@@ -3870,9 +4059,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
                                 /*
-                                    نعيد ضبط حجم الرسومات بعد
-                                    ظهور الشاشة لضمان العرض الصحيح.
+                                    تهيئة الداشبورد v2 بعد ظهور الشاشة
                                 */
+                                initDashboardV2();
 
                                 if (
                                     balanceLineChart

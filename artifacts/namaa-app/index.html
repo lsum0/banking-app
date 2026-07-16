@@ -1401,674 +1401,429 @@
 ========================================== -->
 
 <section
-    class="screen light-screen dashboard-screen"
+    class="screen light-screen dashboard-screen db-screen"
     id="dashboardScreen"
     aria-hidden="true"
 >
 
-    <div class="dashboard-page">
+    <div class="db-page">
 
-        <!-- الشريط العلوي -->
+        <!-- ===== HEADER ===== -->
+        <div class="db-header">
 
-        <header class="dashboard-topbar">
+            <div class="db-header-copy">
 
-            <div class="dashboard-actions">
+                <p class="db-greeting" id="dashboardWelcome">👋 أهلاً لينا</p>
 
-                <button
-                    class="dashboard-icon-button"
-                    id="dashboardMenuButton"
-                    type="button"
-                    aria-label="فتح القائمة"
-                >
+                <h1 class="db-title">نظرة على وضعك المالي</h1>
 
-                    <svg
-                        viewBox="0 0 24 24"
-                        aria-hidden="true"
-                    >
-                        <path d="M4 6h16"></path>
-                        <path d="M4 12h16"></path>
-                        <path d="M4 18h16"></path>
-                    </svg>
-
-                </button>
-
-
-                <button
-                    class="dashboard-icon-button notification-button"
-                    id="dashboardNotificationButton"
-                    type="button"
-                    aria-label="الإشعارات"
-                >
-
-                    <span class="notification-dot"></span>
-
-                    <svg
-                        viewBox="0 0 24 24"
-                        aria-hidden="true"
-                    >
-                        <path
-                            d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"
-                        ></path>
-
-                        <path d="M10 21h4"></path>
-                    </svg>
-
-                </button>
+                <p class="db-subtitle">رؤية ذكية مبنية على بياناتك تساعدك على اتخاذ قرارات مالية أفضل</p>
 
             </div>
 
-        </header>
-
-
-        <!-- مقدمة لوحة التحليل -->
-
-        <section class="dashboard-hero">
-
-            <div class="dashboard-hero-copy">
-
-                <p
-                    class="dashboard-welcome"
-                    id="dashboardWelcome"
-                >
-                    👋 أهلًا لينا
-                </p>
-
-                <h1>
-                    نظرة على وضعك المالي
-                </h1>
-
-                <p>
-                    رؤى ذكية مبنية على بياناتك تساعدك على اتخاذ قرارات مالية أفضل.
-                </p>
-
+            <div class="db-header-art" aria-hidden="true">
+                <svg viewBox="0 0 160 140" xmlns="http://www.w3.org/2000/svg" fill="none">
+                    <!-- Receipt/document -->
+                    <rect x="8" y="55" width="85" height="75" rx="10" fill="#E8F0FB"/>
+                    <rect x="8" y="45" width="85" height="18" rx="9" fill="#C9D9F0"/>
+                    <rect x="18" y="70" width="65" height="6" rx="3" fill="#4B7BE5" opacity="0.5"/>
+                    <rect x="18" y="82" width="50" height="5" rx="2.5" fill="#4B7BE5" opacity="0.35"/>
+                    <rect x="18" y="93" width="38" height="5" rx="2.5" fill="#4B7BE5" opacity="0.25"/>
+                    <rect x="18" y="104" width="28" height="4" rx="2" fill="#4B7BE5" opacity="0.18"/>
+                    <!-- Large gold coin -->
+                    <circle cx="118" cy="52" r="34" fill="#FDE68A"/>
+                    <circle cx="118" cy="52" r="27" fill="#FCD34D"/>
+                    <circle cx="118" cy="52" r="20" fill="#FBBF24"/>
+                    <circle cx="118" cy="52" r="14" fill="#F59E0B" opacity="0.7"/>
+                    <text x="111" y="58" font-size="16" font-weight="900" fill="#92400E" font-family="Georgia,serif">$</text>
+                    <!-- Small gold coin -->
+                    <circle cx="84" cy="78" r="19" fill="#FDE68A"/>
+                    <circle cx="84" cy="78" r="14" fill="#FCD34D"/>
+                    <circle cx="84" cy="78" r="10" fill="#FBBF24"/>
+                    <circle cx="84" cy="78" r="7" fill="#F59E0B" opacity="0.7"/>
+                    <!-- Shadow -->
+                    <ellipse cx="100" cy="133" rx="45" ry="8" fill="#0D2B73" opacity="0.07"/>
+                </svg>
             </div>
 
-
-            <div class="dashboard-hero-art">
-
-                <img
-                    src="./assets/images/dashboard-hero.png"
-                    alt="رسم توضيحي للتحليل المالي"
-                    id="dashboardHeroImage"
-                >
-
-            </div>
-
-        </section>
+        </div>
 
 
-        <!-- البطاقات المالية المختصرة -->
+        <!-- ===== PERIOD SELECTOR ===== -->
+        <div class="db-period-tabs" id="dbPeriodTabs" role="tablist">
 
-        <section class="summary-grid">
+            <button
+                class="db-period-tab active"
+                data-period="1"
+                role="tab"
+                aria-selected="true"
+                type="button"
+            >1 شهر</button>
 
-            <!-- الدخل الشهري -->
+            <button
+                class="db-period-tab"
+                data-period="6"
+                role="tab"
+                aria-selected="false"
+                type="button"
+            >6 أشهر</button>
 
-            <article class="summary-card">
+            <button
+                class="db-period-tab"
+                data-period="12"
+                role="tab"
+                aria-selected="false"
+                type="button"
+            >12 شهر</button>
 
-                <div class="summary-card-icon income-summary-icon">
-
-                    <img
-                        src="./assets/icon/income.png"
-                        alt=""
-                        aria-hidden="true"
-                    >
-
-                </div>
-
-                <p class="summary-label">
-                    الدخل الشهري
-                </p>
-
-                <div class="summary-value-row">
-
-                    <strong id="dashboardIncome">
-                        0
-                    </strong>
-
-                    <span>
-                        SAR
-                    </span>
-
-                </div>
-
-                <p
-                    class="summary-note"
-                    id="dashboardIncomeNote"
-                >
-                    لا تغيير عن الشهر الماضي
-                </p>
-
-            </article>
+        </div>
 
 
-            <!-- المصروفات الشهرية -->
+        <!-- ===== SUMMARY CARDS (3) ===== -->
+        <div class="db-summary-row">
 
-            <article class="summary-card">
+            <!-- الإيرادات -->
+            <article class="db-sum-card">
 
-                <div class="summary-card-icon expense-summary-icon">
-
-                    <img
-                        src="./assets/icon/expenses.png"
-                        alt=""
-                        aria-hidden="true"
-                    >
-
-                </div>
-
-                <p class="summary-label">
-                    المصروفات الشهرية
-                </p>
-
-                <div class="summary-value-row">
-
-                    <strong id="dashboardExpenses">
-                        0
-                    </strong>
-
-                    <span>
-                        SAR
-                    </span>
-
-                </div>
-
-                <p
-                    class="summary-note danger-note"
-                    id="expensesComparison"
-                >
-                    مقارنة بالشهر الماضي
-                </p>
-
-            </article>
-
-
-            <!-- معدل الادخار -->
-
-            <article class="summary-card">
-
-                <div class="summary-card-icon saving-summary-icon">
-
-                    <svg
-                        viewBox="0 0 24 24"
-                        aria-hidden="true"
-                    >
-                        <path d="M5 19L19 5"></path>
-                        <path d="M11 5h8v8"></path>
+                <div class="db-sum-icon-wrap db-icon-revenues" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/>
                     </svg>
-
                 </div>
 
-                <p class="summary-label">
-                    معدل الادخار
-                </p>
+                <p class="db-sum-label">الإيرادات</p>
 
-                <div class="summary-value-row">
-
-                    <strong id="dashboardSavingRate">
-                        0
-                    </strong>
-
-                    <span>
-                        %
-                    </span>
-
+                <div class="db-sum-val-row">
+                    <strong id="dbRevenuesValue">85,000</strong>
+                    <span class="db-sum-currency">SAR</span>
                 </div>
 
-                <p class="summary-note">
-                    من دخلك الشهري
+                <p class="db-sum-change db-change-up">
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 12V4M4 8l4-4 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    8% عن الشهر الماضي
                 </p>
 
             </article>
 
 
-            <!-- التقدم نحو الهدف -->
+            <!-- المصروفات -->
+            <article class="db-sum-card">
 
-            <article class="summary-card">
-
-                <div class="summary-card-icon goal-summary-icon">
-
-                    <svg
-                        viewBox="0 0 24 24"
-                        aria-hidden="true"
-                    >
-                        <circle
-                            cx="12"
-                            cy="12"
-                            r="8"
-                        ></circle>
-
-                        <circle
-                            cx="12"
-                            cy="12"
-                            r="4"
-                        ></circle>
-
-                        <path d="M12 12L19 5"></path>
+                <div class="db-sum-icon-wrap db-icon-expenses" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-4 0v2"/><line x1="12" y1="12" x2="12" y2="16"/>
                     </svg>
-
                 </div>
 
-                <p class="summary-label">
-                    التقدم نحو الهدف
-                </p>
+                <p class="db-sum-label">المصروفات</p>
 
-                <div class="summary-value-row">
-
-                    <strong id="dashboardGoalProgress">
-                        0
-                    </strong>
-
-                    <span>
-                        %
-                    </span>
-
+                <div class="db-sum-val-row">
+                    <strong id="dbExpensesValue">60,000</strong>
+                    <span class="db-sum-currency">SAR</span>
                 </div>
 
-                <div class="summary-progress">
-
-                    <span id="goalProgressBar"></span>
-
-                </div>
-
-                <p
-                    class="summary-note"
-                    id="dashboardGoalAmount"
-                >
-                    0 SAR
+                <p class="db-sum-change db-change-down">
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 4v8M12 8l-4 4-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    12%- عن الشهر الماضي
                 </p>
 
             </article>
 
-        </section>
+
+            <!-- العجز الحالي -->
+            <article class="db-sum-card">
+
+                <div class="db-sum-icon-wrap db-icon-deficit" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/>
+                    </svg>
+                </div>
+
+                <p class="db-sum-label">العجز الحالي</p>
+
+                <div class="db-sum-val-row">
+                    <strong id="dbDeficitValue">0</strong>
+                    <span class="db-sum-currency">SAR</span>
+                </div>
+
+                <p class="db-sum-change db-change-info">
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.8"/><line x1="8" y1="7" x2="8" y2="11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="8" cy="5.5" r="0.8" fill="currentColor"/></svg>
+                    0% من الدخل الشهري
+                </p>
+
+            </article>
+
+        </div>
 
 
-        <!-- بطاقة الرصيد المتاح -->
+        <!-- ===== FINANCIAL HEALTH CARD ===== -->
+        <section class="db-health-card">
 
-        <section class="balance-card">
+            <header class="db-health-header">
 
-            <div class="balance-card-content">
+                <div>
+                    <h2 class="db-health-title">
+                        الصحة المالية
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="db-health-title-icon"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                    </h2>
 
-                <div class="balance-details">
-
-                    <p class="balance-label">
-
-                        الرصيد المتاح
-
-                        <svg
-                            viewBox="0 0 24 24"
-                            aria-hidden="true"
-                        >
-                            <path
-                                d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"
-                            ></path>
-
-                            <circle
-                                cx="12"
-                                cy="12"
-                                r="3"
-                            ></circle>
-                        </svg>
-
+                    <p class="db-health-subtitle">
+                        احتمال العجز خلال 30 يوماً:
+                        <strong>8%</strong>
+                        <span class="db-health-badge-low">(منخفض)</span>
                     </p>
+                </div>
 
-                    <div class="balance-value-row">
+            </header>
 
-                        <strong id="availableBalance">
-                            0
-                        </strong>
+            <div class="db-health-body">
 
-                        <span>
-                            SAR
-                        </span>
+                <!-- الدائرة -->
+                <div class="db-health-score-wrap">
 
+                    <div class="db-circle-container">
+                        <svg class="db-circle-svg" viewBox="0 0 120 120" aria-hidden="true">
+                            <circle class="db-circle-track" cx="60" cy="60" r="50"/>
+                            <circle class="db-circle-fill" id="dbCircleFill" cx="60" cy="60" r="50"/>
+                        </svg>
+                        <div class="db-circle-inner">
+                            <strong class="db-circle-score" id="dbScoreValue">87</strong>
+                            <span class="db-circle-of">من 100</span>
+                        </div>
                     </div>
 
-                    <p
-                        class="balance-change"
-                        id="balanceChange"
-                    >
-                        جاري تحليل وضعك المالي
-                    </p>
+                    <div class="db-score-stars" aria-label="تقييم 5 من 5 نجوم">★★★★★</div>
+                    <p class="db-score-label">ممتاز</p>
 
                 </div>
 
+                <!-- أشرطة التقدم -->
+                <div class="db-health-bars">
 
-                <label class="period-select-wrapper">
+                    <div class="db-bar-item">
+                        <div class="db-bar-header">
+                            <span>الاستقرار المالي</span>
+                            <span>92%</span>
+                        </div>
+                        <div class="db-bar-track">
+                            <div class="db-bar-fill" data-pct="92"></div>
+                        </div>
+                    </div>
 
-                    <select
-                        id="dashboardPeriodSelect"
-                        aria-label="اختيار فترة الرسم"
-                    >
+                    <div class="db-bar-item">
+                        <div class="db-bar-header">
+                            <span>معدل الادخار</span>
+                            <span>81%</span>
+                        </div>
+                        <div class="db-bar-track">
+                            <div class="db-bar-fill" data-pct="81"></div>
+                        </div>
+                    </div>
 
-                        <option value="1">
-                            هذا الشهر
-                        </option>
+                    <div class="db-bar-item">
+                        <div class="db-bar-header">
+                            <span>السيولة</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="db-bar-track">
+                            <div class="db-bar-fill" data-pct="90"></div>
+                        </div>
+                    </div>
 
-                        <option value="6">
-                            آخر 6 أشهر
-                        </option>
+                    <div class="db-bar-item">
+                        <div class="db-bar-header">
+                            <span>إدارة الالتزامات</span>
+                            <span>65%</span>
+                        </div>
+                        <div class="db-bar-track">
+                            <div class="db-bar-fill" data-pct="65"></div>
+                        </div>
+                    </div>
 
-                        <option
-                            value="12"
-                            selected
-                        >
-                            هذا العام
-                        </option>
+                </div>
 
-                    </select>
+            </div>
 
-                    <svg
-                        viewBox="0 0 24 24"
-                        aria-hidden="true"
-                    >
-                        <path d="M7 10l5 5 5-5"></path>
+        </section>
+
+
+        <!-- ===== SMART INSIGHT CARD ===== -->
+        <section class="db-insight-card">
+
+            <div class="db-insight-content">
+
+                <div class="db-insight-left">
+
+                    <div class="db-insight-title-row">
+                        <h2 class="db-insight-title">الرؤية الذكية</h2>
+                        <span class="db-ai-badge">AI</span>
+                    </div>
+
+                    <p class="db-insight-heading">أنت تسير بمعدل ممتاز لتحقيق أهدافك المالية.</p>
+
+                    <p class="db-insight-body">
+                        استمرار نمط إنفاقك الحالي مع زيادة الادخار يمكن أن يحقق هدفك خلال
+                        <strong>31 شهراً</strong>
+                    </p>
+
+                    <button class="db-insight-cta" type="button">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                        عرض التفاصيل
+                    </button>
+
+                </div>
+
+                <div class="db-insight-art" aria-hidden="true">
+                    <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" fill="none">
+                        <!-- Outer glow ring -->
+                        <circle cx="60" cy="60" r="55" fill="#1E3A8A" opacity="0.18"/>
+                        <!-- Target rings -->
+                        <circle cx="60" cy="60" r="46" stroke="#3B82F6" stroke-width="2" opacity="0.5"/>
+                        <circle cx="60" cy="60" r="34" stroke="#60A5FA" stroke-width="2" opacity="0.6"/>
+                        <circle cx="60" cy="60" r="22" stroke="#93C5FD" stroke-width="2" opacity="0.7"/>
+                        <!-- Center dot -->
+                        <circle cx="60" cy="60" r="9" fill="#FACC15"/>
+                        <circle cx="60" cy="60" r="5" fill="#F59E0B"/>
+                        <!-- Arrow shaft -->
+                        <line x1="95" y1="25" x2="66" y2="57" stroke="#FACC15" stroke-width="3.5" stroke-linecap="round"/>
+                        <!-- Arrow head -->
+                        <polygon points="95,18 105,38 85,32" fill="#FACC15"/>
+                        <!-- Purple glow behind -->
+                        <circle cx="60" cy="60" r="58" fill="url(#insightGrad)" opacity="0.12"/>
+                        <defs>
+                            <radialGradient id="insightGrad" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#818CF8"/>
+                                <stop offset="100%" stop-color="#0D2B73" stop-opacity="0"/>
+                            </radialGradient>
+                        </defs>
                     </svg>
+                </div>
 
+            </div>
+
+        </section>
+
+
+        <!-- ===== FORECAST SECTION ===== -->
+        <section class="db-forecast-section">
+
+            <div class="db-forecast-header">
+
+                <h2 class="db-forecast-title">التوقع المالي للأشهر القادمة</h2>
+
+                <label class="db-forecast-select-wrap">
+                    <select id="dbForecastSelect" aria-label="اختر الفترة الزمنية">
+                        <option value="6">6 شهر</option>
+                        <option value="12" selected>12 شهر</option>
+                    </select>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>
                 </label>
 
             </div>
 
+            <div class="db-forecast-legend">
+                <span class="db-leg-item">
+                    <span class="db-leg-dot" style="background:#4B7BE5"></span>
+                    الدخل المتوقع
+                </span>
+                <span class="db-leg-item">
+                    <span class="db-leg-dot" style="background:#EF4444"></span>
+                    المصروفات المتوقعة
+                </span>
+                <span class="db-leg-item">
+                    <span class="db-leg-dot" style="background:#22C55E"></span>
+                    صافي التدفق النقدي
+                </span>
+            </div>
 
-            <div class="balance-chart-wrapper">
-
-                <canvas
-                    id="balanceLineChart"
-                    role="img"
-                    aria-label="رسم تفاعلي للرصيد المالي"
-                ></canvas>
-
+            <div class="db-forecast-chart-wrap">
+                <canvas id="dbForecastChart" role="img" aria-label="رسم بياني للتوقع المالي"></canvas>
             </div>
 
         </section>
 
 
-        <!-- تحليل نمط الإنفاق -->
+        <!-- ===== TIMELINE ===== -->
+        <section class="db-timeline-section">
 
-        <section class="spending-analysis-card">
+            <h2 class="db-timeline-title">محطاتك القادمة</h2>
 
-            <header class="analysis-card-heading">
+            <div class="db-timeline-scroll">
+                <div class="db-timeline-track">
 
-                <h2>
-                    تحليل نمط الإنفاق
-                </h2>
+                    <div class="db-timeline-line" aria-hidden="true"></div>
 
-                <svg
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                >
-                    <path d="M4 18V9"></path>
-                    <path d="M10 18V5"></path>
-                    <path d="M16 18v-7"></path>
-                    <path d="M22 18V3"></path>
-                </svg>
-
-            </header>
-
-
-            <div class="spending-analysis-layout">
-
-                <!-- الرسم الدائري -->
-
-                <div class="donut-chart-wrapper">
-
-                    <canvas
-                        id="spendingDonutChart"
-                        role="img"
-                        aria-label="رسم دائري تفاعلي لتحليل المصروفات"
-                    ></canvas>
-
-                    <div class="donut-center">
-
-                        <strong id="donutTotal">
-                            0
-                        </strong>
-
-                        <span>
-                            SAR
-                        </span>
-
-                    </div>
-
-                </div>
-
-
-                <!-- تصنيفات الإنفاق -->
-
-                <div class="category-analysis-grid">
-
-                    <!-- الاحتياجات الأساسية -->
-
-                    <article class="category-analysis-card needs-category">
-
-                        <div class="category-title-row">
-
-                            <span class="category-icon">
-
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    aria-hidden="true"
-                                >
-                                    <path d="M4 6h16l-2 10H6z"></path>
-
-                                    <circle
-                                        cx="8"
-                                        cy="20"
-                                        r="1"
-                                    ></circle>
-
-                                    <circle
-                                        cx="17"
-                                        cy="20"
-                                        r="1"
-                                    ></circle>
-                                </svg>
-
-                            </span>
-
-                            <div>
-
-                                <h3>
-                                    الاحتياجات الأساسية
-                                </h3>
-
-                                <strong id="needsPercentage">
-                                    0%
-                                </strong>
-
-                            </div>
-
+                    <!-- صرف الرواتب -->
+                    <article class="db-milestone">
+                        <div class="db-milestone-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
                         </div>
-
-                        <ul>
-                            <li>الغذاء</li>
-                            <li>المواصلات</li>
-                            <li>الصحة</li>
-                            <li>السكن</li>
-                        </ul>
-
+                        <div class="db-milestone-dot" aria-hidden="true"></div>
+                        <p class="db-milestone-when">بعد 3 أيام</p>
+                        <p class="db-milestone-label">صرف الرواتب</p>
                     </article>
 
-
-                    <!-- الكماليات -->
-
-                    <article class="category-analysis-card luxury-category">
-
-                        <div class="category-title-row">
-
-                            <span class="category-icon">
-
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    aria-hidden="true"
-                                >
-                                    <path d="M6 8h12l1 12H5z"></path>
-
-                                    <path
-                                        d="M9 8a3 3 0 0 1 6 0"
-                                    ></path>
-                                </svg>
-
-                            </span>
-
-                            <div>
-
-                                <h3>
-                                    كماليات
-                                </h3>
-
-                                <strong id="luxuryPercentage">
-                                    0%
-                                </strong>
-
-                            </div>
-
+                    <!-- سداد مستحقات الموردين -->
+                    <article class="db-milestone">
+                        <div class="db-milestone-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 2H8a2 2 0 0 0-2 2v16l6-3 6 3V4a2 2 0 0 0-2-2z"/></svg>
                         </div>
-
-                        <ul>
-                            <li>المطاعم</li>
-                            <li>التسوق</li>
-                            <li>الترفيه</li>
-                            <li>الهدايا</li>
-                        </ul>
-
+                        <div class="db-milestone-dot" aria-hidden="true"></div>
+                        <p class="db-milestone-when">بعد أسبوع</p>
+                        <p class="db-milestone-label">سداد مستحقات الموردين</p>
                     </article>
 
-
-                    <!-- الالتزامات المالية -->
-
-                    <article class="category-analysis-card commitment-category">
-
-                        <div class="category-title-row">
-
-                            <span class="category-icon">
-
-                                <img
-                                    src="./assets/icon/commitments.png"
-                                    alt=""
-                                    aria-hidden="true"
-                                >
-
-                            </span>
-
-                            <div>
-
-                                <h3>
-                                    التزامات مالية
-                                </h3>
-
-                                <strong id="commitmentPercentage">
-                                    0%
-                                </strong>
-
-                            </div>
-
+                    <!-- إطلاق حملة تسويقية -->
+                    <article class="db-milestone">
+                        <div class="db-milestone-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
                         </div>
-
-                        <ul>
-                            <li>الإيجار</li>
-                            <li>القروض</li>
-                            <li>الفواتير</li>
-                            <li>الأقساط</li>
-                        </ul>
-
+                        <div class="db-milestone-dot" aria-hidden="true"></div>
+                        <p class="db-milestone-when">بعد أسبوعين</p>
+                        <p class="db-milestone-label">إطلاق حملة تسويقية</p>
                     </article>
 
-
-                    <!-- النمو والعطاء -->
-
-                    <article class="category-analysis-card growth-category">
-
-                        <div class="category-title-row">
-
-                            <span class="category-icon">
-
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    aria-hidden="true"
-                                >
-                                    <path
-                                        d="M12 21c4-3 7-7 7-12-5 0-8 2-9 6"
-                                    ></path>
-
-                                    <path
-                                        d="M12 21c-4-2-7-5-7-10 5 0 8 2 9 6"
-                                    ></path>
-                                </svg>
-
-                            </span>
-
-                            <div>
-
-                                <h3>
-                                    نمو وعطاء
-                                </h3>
-
-                                <strong id="growthPercentage">
-                                    0%
-                                </strong>
-
-                            </div>
-
+                    <!-- سداد الإيجار الشهري -->
+                    <article class="db-milestone">
+                        <div class="db-milestone-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
                         </div>
-
-                        <ul>
-                            <li>التبرعات</li>
-                            <li>الأوقاف</li>
-                            <li>التعليم</li>
-                            <li>التطوير</li>
-                        </ul>
-
+                        <div class="db-milestone-dot" aria-hidden="true"></div>
+                        <p class="db-milestone-when">بعد شهر</p>
+                        <p class="db-milestone-label">سداد الإيجار الشهري</p>
                     </article>
 
                 </div>
-
             </div>
 
         </section>
 
 
-        <!-- زر تحليل السلوك -->
-
+        <!-- ===== BOTTOM CTA ===== -->
         <button
-            class="primary-button behavior-analysis-button"
+            class="db-cta-btn"
             id="behaviorAnalysisButton"
             type="button"
         >
-
-            <span>
-                تحليل السلوك المالي
+            <span class="db-cta-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
             </span>
-
+            <span class="db-cta-text">استعراض تحليلك المالي</span>
+            <span class="db-cta-art" aria-hidden="true">
+                <svg viewBox="0 0 80 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="5" y="15" width="50" height="38" rx="6" fill="#1E3A8A" opacity="0.5"/>
+                    <rect x="5" y="8" width="50" height="12" rx="6" fill="#1E3A8A" opacity="0.35"/>
+                    <rect x="13" y="28" width="34" height="4" rx="2" fill="#60A5FA" opacity="0.6"/>
+                    <rect x="13" y="36" width="24" height="3" rx="1.5" fill="#60A5FA" opacity="0.4"/>
+                    <circle cx="62" cy="20" r="15" fill="#FDE68A"/>
+                    <circle cx="62" cy="20" r="11" fill="#FCD34D"/>
+                    <circle cx="62" cy="20" r="7" fill="#F59E0B" opacity="0.8"/>
+                </svg>
+            </span>
         </button>
 
+
     </div>
-
-
-    <!-- موجات أسفل الواجهة -->
-
-    <svg
-        class="waves light-waves dashboard-waves"
-        viewBox="0 0 1440 300"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-    >
-
-        <path
-            d="M-100 175 C120 45 260 290 500 275 C730 260 830 72 1050 110 C1240 143 1370 285 1540 190"
-        ></path>
-
-        <path
-            d="M-100 188 C120 58 260 303 500 288 C730 273 830 85 1050 123 C1240 156 1370 298 1540 203"
-        ></path>
-
-        <path
-            d="M-100 201 C120 71 260 316 500 301 C730 286 830 98 1050 136 C1240 169 1370 311 1540 216"
-        ></path>
-
-        <path
-            d="M-100 214 C120 84 260 329 500 314 C730 299 830 111 1050 149 C1240 182 1370 324 1540 229"
-        ></path>
-
-    </svg>
 
 </section>
 

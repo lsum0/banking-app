@@ -1,0 +1,315 @@
+Build a premium banking dashboard screen exactly matching the attached design.
+
+IMPORTANT:
+Do NOT redesign it.
+Do NOT change the layout.
+Keep the exact spacing, hierarchy, colors and proportions.
+Only remove all decorative wave backgrounds from the design.
+
+General Requirements
+
+• Mobile-first responsive design (390px width reference).
+• Arabic RTL.
+• Modern premium banking / fintech style.
+• White background.
+• Deep navy primary color (#0D2B73 approximately).
+• Soft shadows.
+• Large rounded corners (20–28px).
+• Clean typography.
+• Smooth hover and transition animations.
+• Professional banking UI.
+• No glassmorphism.
+• No gradients except where already used.
+• Remove ALL wave decorations from the background.
+
+========================================
+
+HEADER
+
+Greeting
+
+👋 أهلاً لينا
+
+Large title
+
+نظرة على وضعك المالي
+
+Subtitle
+
+رؤية ذكية مبنية على بياناتك تساعدك على اتخاذ قرارات مالية أفضل
+
+On the right place a financial illustration (coins + receipt image exactly like design).
+
+========================================
+
+PERIOD SELECTOR
+
+Three segmented buttons
+
+1 شهر (selected)
+
+6 أشهر
+
+12 شهر
+
+Selected button:
+Dark navy background
+White text
+Rounded pill.
+
+========================================
+
+SUMMARY CARDS
+
+Three cards in one row.
+
+Card 1
+
+الإيرادات
+
+85,000 SAR
+
+8% عن الشهر الماضي
+
+Green upward arrow.
+
+Card 2
+
+المصروفات
+
+60,000 SAR
+
+-12% عن الشهر الماضي
+
+Red downward arrow.
+
+Card 3
+
+العجز الحالي
+
+0 SAR
+
+0% من الدخل الشهري
+
+Info icon.
+
+Dark blue cards with subtle gradients.
+
+Rounded 18px.
+
+========================================
+
+FINANCIAL HEALTH CARD
+
+Large dark card.
+
+Title
+
+الصحة المالية
+
+Small subtitle under title
+
+احتمال العجز خلال 30 يوماً:
+8%
+(منخفض)
+
+Left side:
+
+Large circular progress indicator
+
+Score
+
+87
+
+من 100
+
+★★★★★
+
+ممتاز
+
+Right side:
+
+Animated progress bars
+
+الاستقرار المالي
+
+92%
+
+معدل الادخار
+
+81%
+
+السيولة
+
+90%
+
+إدارة الالتزامات
+
+65%
+
+Do NOT include the legend dots
+(ممتاز / جيد / متوسط / يحتاج تحسين)
+
+Remove them completely.
+
+========================================
+
+SMART INSIGHT CARD
+
+Dark premium card.
+
+Title
+
+الرؤية الذكية
+
+Small AI badge.
+
+Left text
+
+أنت تسير بمعدل ممتاز لتحقيق أهدافك المالية.
+
+استمرار نمط إنفاقك الحالي مع زيادة الادخار يمكن أن يحقق هدفك خلال
+
+31 شهراً
+
+Large CTA
+
+عرض التفاصيل
+
+Right side
+
+Premium 3D target illustration.
+
+========================================
+
+FORECAST SECTION
+
+Title
+
+التوقع المالي للأشهر القادمة
+
+Top left dropdown
+
+12 شهر
+
+Interactive line chart.
+
+Three datasets
+
+الدخل المتوقع
+
+المصروفات المتوقعة
+
+صافي التدفق النقدي
+
+Chart must be generated dynamically using Chart.js.
+
+Data should come from JavaScript variables, not hardcoded.
+
+========================================
+
+TIMELINE
+
+Title
+
+محطاتك القادمة
+
+Four timeline cards connected with a horizontal line.
+
+Card 1
+
+📅 بعد 3 أيام
+
+صرف الرواتب
+
+Card 2
+
+📅 بعد أسبوع
+
+سداد مستحقات الموردين
+
+Card 3
+
+📅 بعد أسبوعين
+
+إطلاق حملة تسويقية
+
+Card 4
+
+📅 بعد شهر
+
+سداد الإيجار الشهري
+
+Use professional banking icons.
+
+No emojis.
+
+No decorative illustrations.
+
+========================================
+
+BOTTOM CTA
+
+Large navy button.
+
+Only include
+
+Icon
+
+استعراض تحليلك المالي
+
+Do NOT include:
+
+التوقعات
+
+الخطة
+
+التوصيات
+
+الرسوم البيانية
+
+Remove all extra content.
+
+========================================
+
+ANIMATIONS
+
+Animate cards on load.
+
+Animate progress bars.
+
+Animate circular score.
+
+Animate chart drawing.
+
+Smooth hover.
+
+Smooth transitions.
+
+========================================
+
+TECHNICAL
+
+Use:
+
+HTML
+
+CSS
+
+Vanilla JavaScript
+
+Chart.js
+
+Do not use React.
+
+Do not use Tailwind.
+
+Keep the code modular and clean.
+
+Use semantic HTML.
+
+Separate CSS and JS files.
+
+All displayed values must be easy to replace dynamically later with AI-generated financial analysis.
+
+The dashboard should look like a real premium banking application suitable for Alinma Bank, STC Bank, or Saudi fintech products.
