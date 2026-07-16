@@ -391,66 +391,57 @@
                     novalidate
                 >
 
-                    <label
-                        class="reg-label"
-                        for="identityInput"
-                        data-i18n="identityLabel"
-                    >
-                        اسم المستخدم أو رقم الهوية
+                    <label class="reg-label" for="signupCommercialReg">
+                        رقم السجل التجاري
                     </label>
 
                     <input
                         class="reg-input"
-                        id="identityInput"
-                        name="identity"
+                        id="signupCommercialReg"
+                        name="commercialReg"
                         type="text"
-                        autocomplete="username"
-                        placeholder="11xxxxxxxx"
+                        inputmode="numeric"
+                        placeholder="13xxxxxxxx"
+                        autocomplete="off"
                     >
 
-                    <p
-                        class="field-error"
-                        id="identityError"
-                        aria-live="polite"
-                    ></p>
-
-                    <label
-                        class="reg-label"
-                        for="phoneInput"
-                        data-i18n="phoneLabel"
-                    >
-                        رقم الجوال
+                    <label class="reg-label" for="signupBusinessName">
+                        الاسم التجاري
                     </label>
 
-                    <div
-                        class="phone-box reg-phone-box"
-                        id="phoneBox"
+                    <input
+                        class="reg-input"
+                        id="signupBusinessName"
+                        name="businessName"
+                        type="text"
+                        placeholder="Namma..."
                     >
-                        <span>+966</span>
 
-                        <input
-                            id="phoneInput"
-                            name="phone"
-                            type="tel"
-                            inputmode="numeric"
-                            maxlength="9"
-                            autocomplete="tel"
-                            placeholder="5xxxxxxxx"
-                        >
-                    </div>
+                    <label class="reg-label" for="signupTaxNumber">
+                        الرقم الضريبي
+                    </label>
 
-                    <p
-                        class="field-hint"
-                        data-i18n="phoneHint"
+                    <input
+                        class="reg-input"
+                        id="signupTaxNumber"
+                        name="taxNumber"
+                        type="text"
+                        inputmode="numeric"
+                        placeholder="310123456700003"
                     >
-                        أدخل رقم الجوال المرتبط بأبشر
-                    </p>
 
-                    <p
-                        class="field-error"
-                        id="phoneError"
-                        aria-live="polite"
-                    ></p>
+                    <label class="reg-label" for="signupEmail">
+                        البريد الإلكتروني للشركة
+                    </label>
+
+                    <input
+                        class="reg-input"
+                        id="signupEmail"
+                        name="email"
+                        type="email"
+                        placeholder="info@company.com"
+                        autocomplete="email"
+                    >
 
                     <label class="check-card reg-terms">
 

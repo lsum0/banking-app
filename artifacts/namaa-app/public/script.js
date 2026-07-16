@@ -75,32 +75,29 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* =========================================
-       عناصر إنشاء الحساب
+       عناصر إنشاء الحساب (الشاشة الثالثة)
     ========================================= */
 
     const signupForm =
         getElement("signupForm");
 
-    const identityInput =
-        getElement("identityInput");
+    const signupCommercialReg =
+        getElement("signupCommercialReg");
 
-    const phoneInput =
-        getElement("phoneInput");
+    const signupBusinessName =
+        getElement("signupBusinessName");
 
-    const phoneBox =
-        getElement("phoneBox");
+    const signupTaxNumber =
+        getElement("signupTaxNumber");
+
+    const signupEmail =
+        getElement("signupEmail");
 
     const termsCheckbox =
         getElement("termsCheckbox");
 
     const signupButton =
         getElement("signupButton");
-
-    const identityError =
-        getElement("identityError");
-
-    const phoneError =
-        getElement("phoneError");
 
     const termsError =
         getElement("termsError");
@@ -1079,7 +1076,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 openScreen(
                     otpScreen,
                     signupScreen,
-                    identityInput
+                    signupCommercialReg
                 );
 
             }, 900);
@@ -1091,19 +1088,6 @@ document.addEventListener("DOMContentLoaded", function () {
     /* =========================================
        إنشاء الحساب
     ========================================= */
-
-    phoneInput.addEventListener(
-        "input",
-        function () {
-
-            phoneInput.value =
-                normalizeNumber(
-                    phoneInput.value
-                ).slice(0, 9);
-
-        }
-    );
-
 
     document
         .querySelectorAll(".check-card a")
@@ -1127,123 +1111,55 @@ document.addEventListener("DOMContentLoaded", function () {
 
             event.preventDefault();
 
+            termsError.textContent = "";
 
-            identityError.textContent =
-                "";
+            let valid = true;
 
-            phoneError.textContent =
-                "";
-
-            termsError.textContent =
-                "";
-
-
-            identityInput.classList.remove(
-                "invalid"
-            );
-
-            phoneBox.classList.remove(
-                "invalid"
-            );
-
-
-            const identity =
-                identityInput.value.trim();
-
-
-            const phone =
-                normalizeNumber(
-                    phoneInput.value
-                );
-
-
-            let valid =
-                true;
-
-
-            if (identity.length < 4) {
-
-                identityInput.classList.add(
-                    "invalid"
-                );
-
-
-                identityError.textContent =
-                    translations[
-                        currentLanguage
-                    ].identityError;
-
-
-                valid =
-                    false;
-
+            if (!signupCommercialReg.value.trim()) {
+                signupCommercialReg.classList.add("invalid");
+                valid = false;
+            } else {
+                signupCommercialReg.classList.remove("invalid");
             }
 
-
-            if (
-                phone.length !== 9 ||
-                !phone.startsWith("5")
-            ) {
-
-                phoneBox.classList.add(
-                    "invalid"
-                );
-
-
-                phoneError.textContent =
-                    translations[
-                        currentLanguage
-                    ].phoneError;
-
-
-                valid =
-                    false;
-
+            if (!signupBusinessName.value.trim()) {
+                signupBusinessName.classList.add("invalid");
+                valid = false;
+            } else {
+                signupBusinessName.classList.remove("invalid");
             }
 
+            if (!signupTaxNumber.value.trim()) {
+                signupTaxNumber.classList.add("invalid");
+                valid = false;
+            } else {
+                signupTaxNumber.classList.remove("invalid");
+            }
+
+            if (!signupEmail.value.trim()) {
+                signupEmail.classList.add("invalid");
+                valid = false;
+            } else {
+                signupEmail.classList.remove("invalid");
+            }
 
             if (!termsCheckbox.checked) {
-
                 termsError.textContent =
-                    translations[
-                        currentLanguage
-                    ].termsError;
-
-
-                valid =
-                    false;
-
+                    translations[currentLanguage].termsError;
+                valid = false;
             }
-
 
             if (!valid) {
                 return;
             }
 
-
-            signupButton.classList.add(
-                "loading"
-            );
-
-
-            signupButton.disabled =
-                true;
-
+            signupButton.classList.add("loading");
+            signupButton.disabled = true;
 
             window.setTimeout(function () {
 
-                signupButton.classList.remove(
-                    "loading"
-                );
-
-
-                signupButton.disabled =
-                    false;
-
-
-                loginIdentity.value =
-                    identity;
-
+                signupButton.classList.remove("loading");
+                signupButton.disabled = false;
 
                 openScreen(
                     signupScreen,
@@ -1317,7 +1233,7 @@ document.addEventListener("DOMContentLoaded", function () {
             openScreen(
                 loginScreen,
                 signupScreen,
-                identityInput
+                signupCommercialReg
             );
 
         }
