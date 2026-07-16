@@ -1,0 +1,7262 @@
+@font-face {
+    font-family: "Bahij";
+
+    src:
+        local("Bahij TheSansArabic"),
+        local("BahijTheSansArabic");
+
+    font-display: swap;
+}
+
+
+/* =========================================
+   متغيرات الوضع العادي
+========================================= */
+
+:root {
+    --bg: #ffffff;
+
+    --surface: #fafafa;
+
+    --surface-2: #f5f7fa;
+
+    --text: #0a0a0a;
+
+    --muted: #8f9298;
+
+    --navy: #0a2b4f;
+
+    --primary: #172f68;
+
+    --border:
+        rgba(10, 43, 79, 0.10);
+
+    --shadow:
+        rgba(8, 27, 49, 0.20);
+
+    --teal: #23b8ae;
+
+    --teal-soft: #e9f9f7;
+
+    --wave:
+        rgba(52, 82, 135, 0.17);
+
+    --tool-bg:
+        rgba(255, 255, 255, 0.96);
+}
+
+
+/* =========================================
+   متغيرات الوضع الداكن
+========================================= */
+
+html.dark-mode {
+    --bg: #071525;
+
+    --surface: #0c1d30;
+
+    --surface-2: #10243a;
+
+    --text: #f4f7fb;
+
+    --muted: #aab4c1;
+
+    --navy: #e4edf7;
+
+    --border:
+        rgba(165, 190, 222, 0.16);
+
+    --shadow:
+        rgba(0, 0, 0, 0.36);
+
+    --teal-soft:
+        rgba(35, 184, 174, 0.14);
+
+    --wave:
+        rgba(110, 154, 210, 0.24);
+
+    --tool-bg:
+        rgba(13, 30, 49, 0.97);
+}
+
+
+/* =========================================
+   الإعدادات العامة
+========================================= */
+
+* {
+    box-sizing: border-box;
+
+    margin: 0;
+
+    padding: 0;
+}
+
+
+html,
+body {
+    width: 100%;
+
+    height: 100%;
+}
+
+
+html {
+    background: #112f57;
+}
+
+
+body {
+    overflow: hidden;
+
+    background: #112f57;
+
+    font-family:
+        "Bahij",
+        Tahoma,
+        Arial,
+        sans-serif;
+
+    -webkit-font-smoothing:
+        antialiased;
+
+    text-rendering:
+        optimizeLegibility;
+}
+
+
+button,
+input {
+    font: inherit;
+}
+
+
+button {
+    cursor: pointer;
+}
+
+
+a {
+    color: inherit;
+}
+
+
+button,
+input,
+a,
+label {
+    -webkit-tap-highlight-color:
+        transparent;
+}
+
+
+.app {
+    position: relative;
+
+    width: 100%;
+
+    height: 100vh;
+
+    height: 100svh;
+
+    overflow: hidden;
+}
+
+
+/* =========================================
+   الأدوات العلوية
+========================================= */
+
+.global-tools {
+    position: fixed;
+
+    top:
+        max(
+            24px,
+            env(safe-area-inset-top)
+        );
+
+    left:
+        max(
+            24px,
+            env(safe-area-inset-left)
+        );
+
+    z-index: 1000;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    direction: ltr;
+}
+
+
+.tool-button {
+    min-width: 52px;
+
+    height: 52px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    padding:
+        0 13px;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius: 10px;
+
+    background:
+        var(--tool-bg);
+
+    color:
+        var(--navy);
+
+    box-shadow:
+        0 8px 18px
+        var(--shadow);
+
+    font-size: 17px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        transform 200ms ease,
+        border-color 200ms ease,
+        box-shadow 200ms ease,
+        background-color 300ms ease,
+        color 300ms ease;
+}
+
+
+.tool-button:hover {
+    transform:
+        translateY(-2px);
+
+    border-color:
+        rgba(70, 119, 176, 0.28);
+
+    box-shadow:
+        0 12px 24px
+        var(--shadow);
+}
+
+
+.tool-button:active {
+    transform:
+        translateY(1px);
+}
+
+
+.tool-button svg {
+    width: 25px;
+
+    height: 25px;
+
+    fill: none;
+
+    stroke:
+        currentColor;
+
+    stroke-width: 1.8;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+}
+
+
+.sun-icon {
+    display: none;
+}
+
+
+html.dark-mode
+.moon-icon {
+    display: none;
+}
+
+
+html.dark-mode
+.sun-icon {
+    display: block;
+}
+
+
+/* =========================================
+   نظام الشاشات
+========================================= */
+
+.screen {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    visibility: hidden;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    overflow: hidden;
+
+    isolation: isolate;
+
+    transition:
+        opacity 550ms ease,
+        visibility 550ms ease,
+        transform 550ms
+        cubic-bezier(
+            0.22,
+            1,
+            0.36,
+            1
+        ),
+        filter 550ms ease;
+}
+
+
+.screen.active {
+    visibility: visible;
+
+    opacity: 1;
+
+    pointer-events: auto;
+}
+
+
+.screen.leaving {
+    opacity: 0;
+
+    filter:
+        blur(4px);
+
+    transform:
+        scale(1.01);
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   الخلفيات الزرقاء
+========================================= */
+
+.blue-screen {
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 50% 46%,
+            rgba(
+                102,
+                124,
+                194,
+                0.16
+            ),
+            transparent 50%
+        ),
+        linear-gradient(
+            180deg,
+            #112f57 0%,
+            #1a3767 42%,
+            #445b99 100%
+        );
+}
+
+
+html.dark-mode
+.blue-screen {
+    background:
+        radial-gradient(
+            circle at 50% 46%,
+            rgba(
+                80,
+                110,
+                166,
+                0.13
+            ),
+            transparent 48%
+        ),
+        linear-gradient(
+            180deg,
+            #04101e 0%,
+            #07192c 45%,
+            #102d4d 100%
+        );
+}
+
+
+/* =========================================
+   الواجهة الأولى
+========================================= */
+
+.center-content {
+    width: 100%;
+
+    height: 100%;
+
+    display: grid;
+
+    place-items: center;
+
+    padding: 24px;
+}
+
+
+.brand {
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    white-space: nowrap;
+}
+
+
+.brand-icon,
+.small-brand-icon {
+    display: grid;
+
+    place-items: center;
+
+    flex-shrink: 0;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            145deg,
+            #0c325b,
+            #072540
+        );
+}
+
+
+.brand-icon {
+    width: 96px;
+
+    height: 96px;
+
+    border:
+        1px solid
+        rgba(
+            255,
+            255,
+            255,
+            0.06
+        );
+
+    border-radius: 28px;
+
+    box-shadow:
+        0 20px 45px
+        rgba(
+            3,
+            16,
+            34,
+            0.22
+        );
+
+    opacity: 0;
+
+    transform:
+        translateY(18px);
+}
+
+
+.brand-icon span,
+.small-brand-icon span {
+    display: block;
+
+    width: 24px;
+
+    height: 62px;
+
+    background: #ffffff;
+
+    clip-path:
+        polygon(
+            0 8%,
+            100% 0,
+            100% 92%,
+            0 100%
+        );
+
+    box-shadow:
+        3px 2px 0
+        rgba(
+            0,
+            0,
+            0,
+            0.18
+        );
+}
+
+
+.brand-copy {
+    color: #ffffff;
+
+    text-align: right;
+}
+
+
+.brand-copy h1 {
+    font-size:
+        clamp(
+            38px,
+            4vw,
+            54px
+        );
+
+    font-weight: 700;
+
+    line-height: 1.05;
+
+    opacity: 0;
+
+    transform:
+        translateY(15px);
+}
+
+
+.brand-copy p {
+    margin-top: 6px;
+
+    color:
+        rgba(
+            255,
+            255,
+            255,
+            0.92
+        );
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    opacity: 0;
+
+    transform:
+        translateY(12px);
+}
+
+
+/* =========================================
+   الموجات
+========================================= */
+
+.waves {
+    position: absolute;
+
+    left: -4%;
+
+    bottom: -18px;
+
+    width: 108%;
+
+    height:
+        clamp(
+            190px,
+            28vh,
+            330px
+        );
+
+    pointer-events: none;
+
+    opacity: 0;
+}
+
+
+.waves path {
+    fill: none;
+
+    stroke-width: 1.2;
+
+    stroke-linecap: round;
+
+    vector-effect:
+        non-scaling-stroke;
+}
+
+
+.dark-waves path {
+    stroke:
+        rgba(
+            255,
+            255,
+            255,
+            0.42
+        );
+}
+
+
+.light-waves path {
+    stroke:
+        var(--wave);
+}
+
+
+/* =========================================
+   واجهة OTP
+========================================= */
+
+.otp-wrap {
+    position: relative;
+
+    z-index: 2;
+
+    width:
+        min(
+            100%,
+            760px
+        );
+
+    margin:
+        0 auto;
+
+    padding:
+        26vh
+        24px
+        160px;
+
+    text-align: center;
+}
+
+
+.otp-wrap h2 {
+    color: #ffffff;
+
+    font-size:
+        clamp(
+            34px,
+            4vw,
+            58px
+        );
+
+    font-weight: 700;
+
+    opacity: 0;
+
+    transform:
+        translateY(18px);
+}
+
+
+.otp-wrap > p {
+    margin-top: 72px;
+
+    color:
+        rgba(
+            255,
+            255,
+            255,
+            0.86
+        );
+
+    font-size:
+        clamp(
+            16px,
+            2vw,
+            22px
+        );
+
+    font-weight: 600;
+
+    opacity: 0;
+
+    transform:
+        translateY(16px);
+}
+
+
+.otp-inputs {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 22px;
+
+    margin-top: 28px;
+
+    opacity: 0;
+
+    transform:
+        translateY(22px);
+}
+
+
+.otp-input {
+    width:
+        clamp(
+            78px,
+            9vw,
+            116px
+        );
+
+    height:
+        clamp(
+            78px,
+            9vw,
+            116px
+        );
+
+    border:
+        1px solid
+        rgba(
+            10,
+            32,
+            58,
+            0.13
+        );
+
+    border-radius: 24px;
+
+    outline: none;
+
+    background:
+        var(--bg);
+
+    color:
+        var(--navy);
+
+    text-align: center;
+
+    font-size: 42px;
+
+    font-weight: 700;
+
+    box-shadow:
+        0 16px 34px
+        rgba(
+            1,
+            16,
+            38,
+            0.18
+        );
+
+    transition:
+        transform 180ms ease,
+        border-color 180ms ease,
+        box-shadow 180ms ease,
+        background-color 300ms ease,
+        color 300ms ease;
+}
+
+
+.otp-input:focus {
+    border-color:
+        rgba(
+            128,
+            171,
+            224,
+            0.92
+        );
+
+    transform:
+        translateY(-3px)
+        scale(1.02);
+
+    box-shadow:
+        0 0 0 4px
+        rgba(
+            124,
+            164,
+            215,
+            0.14
+        ),
+        0 20px 42px
+        rgba(
+            1,
+            16,
+            38,
+            0.20
+        );
+}
+
+
+.status-message {
+    min-height: 26px;
+
+    margin-top: 18px;
+
+    color: #ffffff;
+
+    font-size: 14px;
+
+    font-weight: 600;
+}
+
+
+/* =========================================
+   الصفحات الفاتحة والداكنة
+========================================= */
+
+.light-screen {
+    overflow-y: auto;
+
+    overflow-x: hidden;
+
+    background:
+        var(--bg);
+
+    color:
+        var(--text);
+
+    transition:
+        background-color 300ms ease,
+        color 300ms ease;
+}
+
+
+.form-page {
+    position: relative;
+
+    z-index: 2;
+
+    width:
+        min(
+            100%,
+            720px
+        );
+
+    min-height: 100%;
+
+    margin:
+        0 auto;
+
+    padding:
+        92px
+        24px
+        230px;
+}
+
+
+/* =========================================
+   شعار الصفحات الداخلية
+========================================= */
+
+.small-brand {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 16px;
+
+    margin-bottom: 74px;
+
+    opacity: 0;
+
+    transform:
+        translateY(18px);
+}
+
+
+.small-brand-icon {
+    width: 108px;
+
+    height: 108px;
+
+    border:
+        1px solid
+        rgba(
+            90,
+            128,
+            173,
+            0.18
+        );
+
+    border-radius: 33px;
+
+    box-shadow:
+        0 13px 28px
+        var(--shadow);
+}
+
+
+.small-brand h2 {
+    color:
+        var(--text);
+
+    font-size: 50px;
+
+    font-weight: 700;
+
+    line-height: 1;
+}
+
+
+.small-brand p {
+    margin-top: 8px;
+
+    color:
+        var(--text);
+
+    font-size: 17px;
+
+    font-weight: 700;
+}
+
+
+/* =========================================
+   عناوين الصفحات
+========================================= */
+
+.page-heading {
+    margin-bottom: 62px;
+
+    text-align: right;
+
+    opacity: 0;
+
+    transform:
+        translateY(18px);
+}
+
+
+.page-heading h1 {
+    color:
+        var(--text);
+
+    font-size:
+        clamp(
+            44px,
+            5vw,
+            64px
+        );
+
+    font-weight: 700;
+
+    line-height: 1.25;
+}
+
+
+.page-heading p {
+    margin-top: 14px;
+
+    color:
+        var(--muted);
+
+    font-size:
+        clamp(
+            20px,
+            2vw,
+            28px
+        );
+
+    line-height: 1.7;
+}
+/* =========================================
+   الحقول والنماذج
+========================================= */
+
+.field-label {
+    display: block;
+
+    margin:
+        28px 0 13px;
+
+    color:
+        var(--navy);
+
+    font-size: 25px;
+
+    font-weight: 500;
+
+    text-align: right;
+}
+
+
+.field-input,
+.phone-box,
+.password-box {
+    width: 100%;
+
+    min-height: 100px;
+
+    border:
+        1px solid
+        transparent;
+
+    border-radius: 24px;
+
+    background:
+        var(--surface);
+
+    color:
+        var(--navy);
+
+    transition:
+        border-color 200ms ease,
+        box-shadow 200ms ease,
+        transform 200ms ease,
+        background-color 300ms ease,
+        color 300ms ease;
+}
+
+
+.field-input {
+    padding:
+        0 38px;
+
+    outline: none;
+
+    font-size: 28px;
+
+    font-weight: 500;
+
+    direction: ltr;
+
+    text-align: left;
+}
+
+
+.field-input::placeholder,
+.phone-box input::placeholder,
+.password-box input::placeholder {
+    color:
+        var(--navy);
+
+    opacity: 0.75;
+}
+
+
+.phone-box,
+.password-box {
+    display: flex;
+
+    align-items: center;
+
+    padding:
+        0 32px;
+
+    direction: ltr;
+}
+
+
+.phone-box input,
+.password-box input {
+    width: 100%;
+
+    height: 100%;
+
+    border: 0;
+
+    outline: 0;
+
+    background:
+        transparent;
+
+    color:
+        var(--navy);
+
+    font-size: 27px;
+
+    direction: ltr;
+
+    text-align: left;
+}
+
+
+.phone-box span {
+    color:
+        var(--navy);
+
+    font-size: 27px;
+
+    font-weight: 500;
+}
+
+
+.field-input:hover,
+.phone-box:hover,
+.password-box:hover {
+    background:
+        var(--surface-2);
+
+    transform:
+        translateY(-1px);
+
+    box-shadow:
+        0 9px 22px
+        rgba(
+            12,
+            43,
+            79,
+            0.05
+        );
+}
+
+
+.field-input:focus,
+.phone-box:focus-within,
+.password-box:focus-within {
+    border-color:
+        rgba(
+            48,
+            104,
+            170,
+            0.55
+        );
+
+    background:
+        var(--surface-2);
+
+    transform:
+        translateY(-1px);
+
+    box-shadow:
+        0 0 0 4px
+        rgba(
+            48,
+            104,
+            170,
+            0.10
+        ),
+        0 14px 28px
+        rgba(
+            12,
+            43,
+            79,
+            0.07
+        );
+}
+
+
+.field-hint {
+    margin-top: 13px;
+
+    color:
+        var(--muted);
+
+    font-size: 20px;
+
+    text-align: right;
+}
+
+
+.field-error {
+    min-height: 22px;
+
+    margin-top: 7px;
+
+    color: #d04f4f;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    text-align: right;
+}
+
+
+.invalid {
+    border-color:
+        #d04f4f !important;
+
+    box-shadow:
+        0 0 0 4px
+        rgba(
+            208,
+            79,
+            79,
+            0.10
+        ) !important;
+}
+
+
+/* =========================================
+   بطاقة الشروط
+========================================= */
+
+.check-card {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 13px;
+
+    margin-top: 28px;
+
+    padding:
+        20px 24px;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius: 20px;
+
+    background:
+        var(--bg);
+
+    box-shadow:
+        0 10px 25px
+        var(--shadow);
+
+    cursor: pointer;
+
+    transition:
+        background-color 300ms ease,
+        border-color 300ms ease,
+        box-shadow 300ms ease;
+}
+
+
+.check-card input,
+.remember-row input {
+    position: absolute;
+
+    width: 1px;
+
+    height: 1px;
+
+    opacity: 0;
+
+    pointer-events: none;
+}
+
+
+.check-ui {
+    width: 24px;
+
+    height: 24px;
+
+    display: grid;
+
+    place-items: center;
+
+    flex-shrink: 0;
+
+    border:
+        2px solid
+        #294f80;
+
+    border-radius: 4px;
+
+    background:
+        var(--bg);
+
+    color:
+        transparent;
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    transition:
+        background-color 180ms ease,
+        color 180ms ease,
+        transform 180ms ease;
+}
+
+
+.check-card input:checked
++
+.check-ui,
+
+.remember-row input:checked
++
+.check-ui {
+    background:
+        #294f80;
+
+    color:
+        #ffffff;
+
+    transform:
+        scale(1.03);
+}
+
+
+.check-card span:last-child {
+    color:
+        var(--text);
+
+    font-size: 19px;
+
+    line-height: 1.8;
+
+    text-align: right;
+}
+
+
+.check-card a {
+    color:
+        var(--text);
+
+    font-weight: 600;
+
+    text-decoration:
+        underline;
+
+    text-underline-offset:
+        4px;
+}
+
+
+/* =========================================
+   تذكرني
+========================================= */
+
+.remember-row {
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    width:
+        fit-content;
+
+    margin:
+        14px 0 0 auto;
+
+    color:
+        var(--muted);
+
+    cursor: pointer;
+}
+
+
+/* =========================================
+   حقل كلمة المرور
+========================================= */
+
+.password-box button {
+    width: 48px;
+
+    height: 48px;
+
+    display: grid;
+
+    place-items: center;
+
+    flex-shrink: 0;
+
+    border: 0;
+
+    background:
+        transparent;
+
+    color:
+        var(--muted);
+}
+
+
+.password-box button:hover {
+    color:
+        var(--navy);
+}
+
+
+.password-box svg {
+    width: 36px;
+
+    height: 36px;
+
+    fill: none;
+
+    stroke:
+        currentColor;
+
+    stroke-width: 1.8;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+}
+
+
+/* =========================================
+   روابط تسجيل الدخول
+========================================= */
+
+.login-links {
+    margin-top: 82px;
+
+    text-align: center;
+}
+
+
+.login-links a,
+.login-links p {
+    color:
+        var(--muted);
+
+    font-size: 24px;
+
+    line-height: 1.9;
+}
+
+
+.login-links a {
+    text-decoration: none;
+}
+
+
+.login-links > a {
+    display: block;
+}
+
+
+.login-links p a {
+    color: #6d85ff;
+}
+
+
+/* =========================================
+   الأزرار الرئيسية
+========================================= */
+
+.primary-button {
+    width: 100%;
+
+    min-height: 100px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    margin-top: 66px;
+
+    border: 0;
+
+    border-radius: 24px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #172f68,
+            #14295e
+        );
+
+    color: #ffffff;
+
+    font-size: 31px;
+
+    font-weight: 700;
+
+    box-shadow:
+        0 8px 0
+        #232f68,
+        0 17px 30px
+        rgba(
+            18,
+            42,
+            94,
+            0.18
+        );
+
+    transition:
+        transform 180ms ease,
+        box-shadow 180ms ease,
+        filter 180ms ease;
+}
+
+
+html.dark-mode
+.primary-button {
+    background:
+        linear-gradient(
+            180deg,
+            #315a91,
+            #234978
+        );
+
+    box-shadow:
+        0 8px 0
+        #17385e,
+        0 17px 30px
+        rgba(
+            0,
+            0,
+            0,
+            0.30
+        );
+}
+
+
+.primary-button:hover {
+    filter:
+        brightness(1.06);
+
+    transform:
+        translateY(-1px);
+}
+
+
+.primary-button:active {
+    transform:
+        translateY(4px);
+
+    box-shadow:
+        0 4px 0
+        #232f68,
+        0 10px 20px
+        rgba(
+            18,
+            42,
+            94,
+            0.15
+        );
+}
+
+
+/* =========================================
+   بداية الواجهة الخامسة
+========================================= */
+
+.financial-screen {
+    background:
+        var(--bg);
+
+    color:
+        var(--text);
+}
+
+
+.financial-page {
+    position: relative;
+
+    z-index: 2;
+
+    width:
+        min(
+            100%,
+            820px
+        );
+
+    min-height: 100%;
+
+    margin:
+        0 auto;
+
+    padding:
+        150px
+        34px
+        280px;
+}
+
+
+/* =========================================
+   رأس الواجهة الخامسة
+========================================= */
+
+.financial-hero {
+    display: grid;
+
+    grid-template-columns:
+        1fr
+        320px;
+
+    align-items: center;
+
+    gap: 52px;
+
+    margin-bottom: 64px;
+}
+
+
+.financial-copy {
+    text-align: right;
+
+    opacity: 0;
+
+    transform:
+        translateY(18px);
+}
+
+
+.financial-copy h1 {
+    color:
+        var(--text);
+
+    font-size:
+        clamp(
+            50px,
+            5.6vw,
+            74px
+        );
+
+    font-weight: 700;
+
+    line-height: 1.2;
+
+    letter-spacing:
+        -0.8px;
+}
+
+
+.accent-line {
+    display: block;
+
+    width: 78px;
+
+    height: 5px;
+
+    margin:
+        12px
+        0
+        18px
+        auto;
+
+    border-radius: 10px;
+
+    background:
+        #57cfc5;
+}
+
+
+.financial-copy p {
+    color:
+        var(--muted);
+
+    font-size:
+        clamp(
+            20px,
+            2.1vw,
+            28px
+        );
+
+    line-height: 1.85;
+}
+
+
+.financial-art {
+    opacity: 0;
+
+    transform:
+        translateX(-22px)
+        scale(0.96);
+}
+
+
+.financial-art img {
+    display: block;
+
+    width: 100%;
+
+    max-width: 320px;
+
+    margin:
+        0 auto;
+
+    object-fit: contain;
+
+    filter:
+        drop-shadow(
+            0
+            18px
+            24px
+            rgba(
+                18,
+                53,
+                85,
+                0.12
+            )
+        );
+}
+
+
+/* =========================================
+   بطاقات البيانات المالية
+========================================= */
+
+.financial-card {
+    display: flex;
+
+    align-items: center;
+
+    justify-content:
+        space-between;
+
+    gap: 26px;
+
+    min-height: 126px;
+
+    margin-bottom: 30px;
+
+    padding:
+        22px 32px;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius: 25px;
+
+    background:
+        var(--bg);
+
+    box-shadow:
+        0 10px 0
+        rgba(
+            8,
+            26,
+            49,
+            0.04
+        ),
+        0 18px 32px
+        var(--shadow);
+
+    opacity: 0;
+
+    transform:
+        translateY(22px);
+
+    transition:
+        background-color 300ms ease,
+        border-color 300ms ease,
+        box-shadow 300ms ease,
+        transform 200ms ease;
+}
+
+
+.financial-card:hover {
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+        0 12px 0
+        rgba(
+            8,
+            26,
+            49,
+            0.035
+        ),
+        0 22px 38px
+        var(--shadow);
+}
+
+
+.financial-info {
+    display: flex;
+
+    align-items: center;
+
+    gap: 16px;
+}
+
+
+.financial-info h2 {
+    color:
+        var(--text);
+
+    font-size: 25px;
+
+    font-weight: 700;
+}
+
+
+.financial-info p {
+    margin-top: 4px;
+
+    color:
+        var(--muted);
+
+    font-size: 13px;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   أيقونات بطاقات البيانات
+========================================= */
+
+.card-icon {
+    width: 58px;
+
+    height: 58px;
+
+    display: grid;
+
+    place-items: center;
+
+    flex-shrink: 0;
+
+    border-radius: 13px;
+}
+
+
+.card-icon svg {
+    width: 31px;
+
+    height: 31px;
+
+    fill: none;
+
+    stroke:
+        currentColor;
+
+    stroke-width: 1.7;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+}
+
+
+.card-icon.teal {
+    background:
+        #e5f7f7;
+
+    color:
+        #18a9a4;
+}
+
+
+.card-icon.blue {
+    background:
+        #eef5ff;
+
+    color:
+        #5074ae;
+}
+
+
+.card-icon.purple {
+    background:
+        #efefff;
+
+    color:
+        #4a58ba;
+}
+
+
+html.dark-mode
+.card-icon.teal {
+    background:
+        rgba(
+            24,
+            169,
+            164,
+            0.14
+        );
+}
+
+
+html.dark-mode
+.card-icon.blue {
+    background:
+        rgba(
+            80,
+            116,
+            174,
+            0.15
+        );
+}
+
+
+html.dark-mode
+.card-icon.purple {
+    background:
+        rgba(
+            74,
+            88,
+            186,
+            0.16
+        );
+}
+
+
+/* =========================================
+   حقول المبالغ
+========================================= */
+
+.money-box {
+    width: 330px;
+
+    min-height: 78px;
+
+    display: flex;
+
+    align-items: center;
+
+    direction: ltr;
+
+    overflow: hidden;
+
+    border:
+        2px solid
+        var(--border);
+
+    border-radius: 22px;
+
+    background:
+        var(--surface);
+
+    transition:
+        border-color 200ms ease,
+        box-shadow 200ms ease,
+        background-color 300ms ease;
+}
+
+
+.money-box:focus-within {
+    border-color:
+        rgba(
+            35,
+            184,
+            174,
+            0.65
+        );
+
+    box-shadow:
+        0 0 0 4px
+        rgba(
+            35,
+            184,
+            174,
+            0.10
+        );
+}
+
+
+.money-box span {
+    width: 88px;
+
+    align-self: stretch;
+
+    display: grid;
+
+    place-items: center;
+
+    border-right:
+        1px solid
+        var(--border);
+
+    color:
+        var(--muted);
+
+    font-size: 21px;
+
+    font-weight: 700;
+}
+
+
+.money-box input {
+    width: 100%;
+
+    height: 76px;
+
+    padding:
+        0 24px;
+
+    border: 0;
+
+    outline: 0;
+
+    background:
+        transparent;
+
+    color:
+        var(--text);
+
+    font-size: 27px;
+
+    font-weight: 500;
+
+    direction: ltr;
+
+    text-align: left;
+}
+/* =========================================
+   بطاقة الهدف المالي
+========================================= */
+
+.goal-card {
+    margin-top: 34px;
+
+    padding: 34px;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius: 31px;
+
+    background:
+        var(--bg);
+
+    box-shadow:
+        0 20px 38px
+        var(--shadow);
+
+    opacity: 0;
+
+    transform:
+        translateY(22px);
+
+    transition:
+        background-color 300ms ease,
+        border-color 300ms ease,
+        box-shadow 300ms ease;
+}
+
+
+/* =========================================
+   رأس بطاقة الهدف
+========================================= */
+
+.goal-header {
+    display: flex;
+
+    align-items: center;
+
+    justify-content:
+        space-between;
+
+    gap: 20px;
+
+    margin-bottom: 36px;
+}
+
+
+.goal-header h2 {
+    color:
+        var(--text);
+
+    font-size: 29px;
+
+    font-weight: 700;
+}
+
+
+.goal-header p {
+    margin-top: 5px;
+
+    color:
+        var(--muted);
+
+    font-size: 18px;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   خيارات الأهداف
+========================================= */
+
+.goal-options {
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            4,
+            1fr
+        );
+
+    gap: 20px;
+}
+
+
+.goal-option {
+    position: relative;
+
+    min-height: 136px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 13px;
+
+    border:
+        2px solid
+        var(--border);
+
+    border-radius: 20px;
+
+    background:
+        var(--bg);
+
+    color:
+        var(--navy);
+
+    font-size: 21px;
+
+    font-weight: 700;
+
+    box-shadow:
+        0 10px 18px
+        var(--shadow);
+
+    transition:
+        transform 200ms ease,
+        border-color 200ms ease,
+        background-color 200ms ease,
+        color 200ms ease,
+        box-shadow 200ms ease;
+}
+
+
+.goal-option:hover {
+    transform:
+        translateY(-4px);
+
+    box-shadow:
+        0 15px 24px
+        var(--shadow);
+}
+
+
+.goal-option:active {
+    transform:
+        translateY(-1px);
+}
+
+
+.goal-option svg {
+    width: 42px;
+
+    height: 42px;
+
+    fill: none;
+
+    stroke:
+        #173c65;
+
+    stroke-width: 1.8;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+
+    transition:
+        stroke 200ms ease,
+        transform 200ms ease;
+}
+
+
+html.dark-mode
+.goal-option svg {
+    stroke:
+        #c8d9ec;
+}
+
+
+.goal-option:hover svg {
+    transform:
+        scale(1.05);
+}
+
+
+/* =========================================
+   الخيار المحدد
+========================================= */
+
+.goal-option.selected {
+    border-color:
+        var(--teal);
+
+    background:
+        var(--teal-soft);
+
+    color:
+        #169f98;
+
+    box-shadow:
+        0 12px 25px
+        rgba(
+            35,
+            184,
+            174,
+            0.16
+        );
+}
+
+
+.goal-option.selected svg {
+    stroke:
+        #1aaca4;
+}
+
+
+.goal-check {
+    position: absolute;
+
+    right: -9px;
+
+    bottom: -9px;
+
+    width: 30px;
+
+    height: 30px;
+
+    display: none;
+
+    place-items: center;
+
+    border-radius: 50%;
+
+    background:
+        var(--teal);
+
+    color:
+        #ffffff;
+
+    font-size: 18px;
+
+    font-weight: 700;
+
+    box-shadow:
+        0 7px 14px
+        rgba(
+            35,
+            184,
+            174,
+            0.28
+        );
+}
+
+
+.goal-option.selected
+.goal-check {
+    display: grid;
+}
+
+
+.dots {
+    color:
+        #173c65;
+
+    font-size: 31px;
+
+    font-weight: 700;
+
+    letter-spacing: 4px;
+
+    line-height: 1;
+}
+
+
+html.dark-mode
+.dots {
+    color:
+        #c8d9ec;
+}
+
+
+/* =========================================
+   حقل الهدف الآخر
+========================================= */
+
+.other-goal {
+    display: none;
+
+    margin-top: 26px;
+
+    animation:
+        other-goal-enter
+        280ms
+        ease
+        forwards;
+}
+
+
+.other-goal.visible {
+    display: block;
+}
+
+
+.other-goal label {
+    display: block;
+
+    margin-bottom: 10px;
+
+    color:
+        var(--navy);
+
+    font-size: 18px;
+
+    font-weight: 600;
+
+    text-align: right;
+}
+
+
+.other-goal input {
+    width: 100%;
+
+    height: 70px;
+
+    padding:
+        0 22px;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius: 18px;
+
+    outline: 0;
+
+    background:
+        var(--surface);
+
+    color:
+        var(--text);
+
+    font-size: 19px;
+
+    transition:
+        border-color 200ms ease,
+        box-shadow 200ms ease,
+        background-color 300ms ease,
+        color 300ms ease;
+}
+
+
+.other-goal input::placeholder {
+    color:
+        var(--muted);
+}
+
+
+.other-goal input:focus {
+    border-color:
+        rgba(
+            35,
+            184,
+            174,
+            0.65
+        );
+
+    box-shadow:
+        0 0 0 4px
+        rgba(
+            35,
+            184,
+            174,
+            0.10
+        );
+
+    background:
+        var(--surface-2);
+}
+
+
+/* =========================================
+   زر تحليل الوضع المالي
+========================================= */
+
+.financial-submit {
+    margin-top: 78px;
+}
+
+
+/* =========================================
+   نص الخصوصية
+========================================= */
+
+.privacy-caption {
+    margin-top: 35px;
+
+    color:
+        var(--muted);
+
+    font-size: 20px;
+
+    line-height: 1.7;
+
+    text-align: center;
+}
+
+
+/* =========================================
+   موجات الواجهة الخامسة
+========================================= */
+
+.financial-waves {
+    position: fixed;
+
+    z-index: 1;
+}
+
+
+/* =========================================
+   نافذة QR
+========================================= */
+
+.qr-modal {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 2000;
+
+    display: grid;
+
+    place-items: center;
+
+    padding: 24px;
+
+    visibility: hidden;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition:
+        opacity 260ms ease,
+        visibility 260ms ease;
+}
+
+
+.qr-modal.open {
+    visibility: visible;
+
+    opacity: 1;
+
+    pointer-events: auto;
+}
+
+
+.qr-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    border: 0;
+
+    background:
+        rgba(
+            3,
+            13,
+            26,
+            0.76
+        );
+
+    backdrop-filter:
+        blur(8px);
+}
+
+
+.qr-dialog {
+    position: relative;
+
+    z-index: 2;
+
+    width:
+        min(
+            100%,
+            470px
+        );
+
+    padding: 34px;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius: 28px;
+
+    background:
+        var(--bg);
+
+    color:
+        var(--text);
+
+    text-align: center;
+
+    box-shadow:
+        0 30px 80px
+        rgba(
+            4,
+            20,
+            42,
+            0.30
+        );
+
+    transform:
+        translateY(18px)
+        scale(0.97);
+
+    transition:
+        transform 300ms
+        cubic-bezier(
+            0.22,
+            1,
+            0.36,
+            1
+        ),
+        background-color 300ms ease,
+        color 300ms ease;
+}
+
+
+.qr-modal.open
+.qr-dialog {
+    transform:
+        translateY(0)
+        scale(1);
+}
+
+
+.qr-close {
+    position: absolute;
+
+    top: 14px;
+
+    left: 16px;
+
+    width: 40px;
+
+    height: 40px;
+
+    display: grid;
+
+    place-items: center;
+
+    border: 0;
+
+    border-radius: 50%;
+
+    background:
+        var(--surface);
+
+    color:
+        var(--navy);
+
+    font-size: 28px;
+
+    line-height: 1;
+
+    transition:
+        transform 180ms ease,
+        background-color 180ms ease;
+}
+
+
+.qr-close:hover {
+    transform:
+        rotate(5deg)
+        scale(1.05);
+
+    background:
+        var(--surface-2);
+}
+
+
+.qr-dialog h2 {
+    color:
+        var(--text);
+
+    font-size: 28px;
+
+    font-weight: 700;
+}
+
+
+.qr-dialog > p {
+    margin:
+        8px 0 22px;
+
+    color:
+        var(--muted);
+
+    font-size: 16px;
+}
+
+
+/* =========================================
+   صندوق كاميرا QR
+========================================= */
+
+.qr-camera-box {
+    position: relative;
+
+    width: 100%;
+
+    aspect-ratio: 1;
+
+    overflow: hidden;
+
+    border-radius: 22px;
+
+    background:
+        #071d36;
+}
+
+
+#qrVideo {
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+}
+
+
+.qr-frame {
+    position: absolute;
+
+    top: 50%;
+
+    left: 50%;
+
+    width: 62%;
+
+    aspect-ratio: 1;
+
+    border:
+        3px solid
+        rgba(
+            255,
+            255,
+            255,
+            0.95
+        );
+
+    border-radius: 20px;
+
+    transform:
+        translate(
+            -50%,
+            -50%
+        );
+
+    box-shadow:
+        0 0 0 999px
+        rgba(
+            4,
+            19,
+            37,
+            0.30
+        );
+}
+
+
+#qrStatus {
+    position: absolute;
+
+    right: 18px;
+
+    bottom: 18px;
+
+    left: 18px;
+
+    padding: 12px;
+
+    border-radius: 14px;
+
+    background:
+        rgba(
+            4,
+            22,
+            43,
+            0.80
+        );
+
+    color:
+        #ffffff;
+
+    font-size: 14px;
+
+    text-align: center;
+}
+
+
+/* =========================================
+   حركة حقل الهدف الآخر
+========================================= */
+
+@keyframes other-goal-enter {
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(-6px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+}
+/* =========================================
+   حركات الواجهة الأولى
+========================================= */
+
+#splashScreen.loaded
+.brand-icon {
+    animation:
+        enter-up
+        850ms
+        cubic-bezier(
+            0.22,
+            1,
+            0.36,
+            1
+        )
+        forwards;
+}
+
+
+#splashScreen.loaded
+.brand-copy h1 {
+    animation:
+        enter-up
+        850ms
+        cubic-bezier(
+            0.22,
+            1,
+            0.36,
+            1
+        )
+        250ms
+        forwards;
+}
+
+
+#splashScreen.loaded
+.brand-copy p {
+    animation:
+        enter-up
+        850ms
+        cubic-bezier(
+            0.22,
+            1,
+            0.36,
+            1
+        )
+        500ms
+        forwards;
+}
+
+
+/* =========================================
+   حركات واجهة OTP
+========================================= */
+
+#otpScreen.loaded
+.otp-wrap h2 {
+    animation:
+        enter-up
+        820ms
+        cubic-bezier(
+            0.22,
+            1,
+            0.36,
+            1
+        )
+        forwards;
+}
+
+
+#otpScreen.loaded
+.otp-wrap > p {
+    animation:
+        enter-up
+        820ms
+        cubic-bezier(
+            0.22,
+            1,
+            0.36,
+            1
+        )
+        250ms
+        forwards;
+}
+
+
+#otpScreen.loaded
+.otp-inputs {
+    animation:
+        enter-up
+        820ms
+        cubic-bezier(
+            0.22,
+            1,
+            0.36,
+            1
+        )
+        500ms
+        forwards;
+}
+
+
+/* =========================================
+   حركات صفحات إنشاء الحساب وتسجيل الدخول
+========================================= */
+
+.light-screen.loaded
+.small-brand {
+    animation:
+        enter-up
+        820ms
+        cubic-bezier(
+            0.22,
+            1,
+            0.36,
+            1
+        )
+        forwards;
+}
+
+
+.light-screen.loaded
+.page-heading {
+    animation:
+        enter-up
+        820ms
+        cubic-bezier(
+            0.22,
+            1,
+            0.36,
+            1
+        )
+        200ms
+        forwards;
+}
+
+
+.light-screen.loaded
+.field-label:nth-of-type(1) {
+    animation:
+        enter-up
+        700ms
+        ease
+        350ms
+        forwards;
+}
+
+
+.light-screen.loaded
+.field-label:nth-of-type(2) {
+    animation:
+        enter-up
+        700ms
+        ease
+        500ms
+        forwards;
+}
+
+
+/* =========================================
+   حركات الواجهة الخامسة
+========================================= */
+
+.financial-screen.loaded
+.financial-copy {
+    animation:
+        enter-up
+        880ms
+        cubic-bezier(
+            0.22,
+            1,
+            0.36,
+            1
+        )
+        forwards;
+}
+
+
+.financial-screen.loaded
+.financial-art {
+    animation:
+        art-enter
+        900ms
+        cubic-bezier(
+            0.22,
+            1,
+            0.36,
+            1
+        )
+        120ms
+        forwards;
+}
+
+
+.financial-screen.loaded
+.financial-card:nth-of-type(1) {
+    animation:
+        enter-up
+        700ms
+        cubic-bezier(
+            0.22,
+            1,
+            0.36,
+            1
+        )
+        320ms
+        forwards;
+}
+
+
+.financial-screen.loaded
+.financial-card:nth-of-type(2) {
+    animation:
+        enter-up
+        700ms
+        cubic-bezier(
+            0.22,
+            1,
+            0.36,
+            1
+        )
+        470ms
+        forwards;
+}
+
+
+.financial-screen.loaded
+.financial-card:nth-of-type(3) {
+    animation:
+        enter-up
+        700ms
+        cubic-bezier(
+            0.22,
+            1,
+            0.36,
+            1
+        )
+        620ms
+        forwards;
+}
+
+
+.financial-screen.loaded
+.goal-card {
+    animation:
+        enter-up
+        760ms
+        cubic-bezier(
+            0.22,
+            1,
+            0.36,
+            1
+        )
+        770ms
+        forwards;
+}
+
+
+.financial-screen.loaded
+.financial-submit {
+    animation:
+        enter-up
+        760ms
+        cubic-bezier(
+            0.22,
+            1,
+            0.36,
+            1
+        )
+        920ms
+        forwards;
+}
+
+
+.financial-screen.loaded
+.privacy-caption {
+    animation:
+        enter-up
+        760ms
+        cubic-bezier(
+            0.22,
+            1,
+            0.36,
+            1
+        )
+        1020ms
+        forwards;
+}
+
+
+/* =========================================
+   حركات الموجات
+========================================= */
+
+.screen.loaded
+.waves {
+    animation:
+        waves-show
+        1500ms
+        ease
+        forwards,
+
+        waves-move
+        17s
+        ease-in-out
+        1500ms
+        infinite
+        alternate;
+}
+
+
+/* =========================================
+   Keyframes الأساسية
+========================================= */
+
+@keyframes enter-up {
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(22px);
+
+        filter:
+            blur(4px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0);
+
+        filter:
+            blur(0);
+    }
+}
+
+
+@keyframes art-enter {
+    from {
+        opacity: 0;
+
+        transform:
+            translateX(-22px)
+            scale(0.96);
+
+        filter:
+            blur(3px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateX(0)
+            scale(1);
+
+        filter:
+            blur(0);
+    }
+}
+
+
+@keyframes waves-show {
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+
+@keyframes waves-move {
+    from {
+        transform:
+            translateX(-0.55%)
+            translateY(0);
+    }
+
+    to {
+        transform:
+            translateX(0.55%)
+            translateY(-3px);
+    }
+}
+
+
+/* =========================================
+   حركات إضافية للبطاقات والأزرار
+========================================= */
+
+@keyframes soft-float {
+    0%,
+    100% {
+        transform:
+            translateY(0);
+    }
+
+    50% {
+        transform:
+            translateY(-5px);
+    }
+}
+
+
+@keyframes soft-pulse {
+    0%,
+    100% {
+        box-shadow:
+            0 0 0 0
+            rgba(
+                35,
+                184,
+                174,
+                0
+            );
+    }
+
+    50% {
+        box-shadow:
+            0 0 0 7px
+            rgba(
+                35,
+                184,
+                174,
+                0.08
+            );
+    }
+}
+
+
+.goal-option.selected {
+    animation:
+        soft-pulse
+        2.8s
+        ease-in-out
+        infinite;
+}
+
+
+.financial-art img {
+    animation:
+        soft-float
+        5.5s
+        ease-in-out
+        infinite;
+}
+
+
+/* =========================================
+   تحسين مظهر الحقول أثناء الكتابة
+========================================= */
+
+.money-box input::selection,
+.field-input::selection,
+.phone-box input::selection,
+.password-box input::selection,
+.other-goal input::selection {
+    background:
+        rgba(
+            35,
+            184,
+            174,
+            0.22
+        );
+
+    color:
+        var(--text);
+}
+
+
+/* =========================================
+   حالات التعطيل
+========================================= */
+
+.primary-button:disabled,
+.tool-button:disabled,
+.goal-option:disabled {
+    cursor:
+        not-allowed;
+
+    opacity: 0.62;
+
+    filter:
+        grayscale(0.15);
+}
+
+
+/* =========================================
+   تحسينات الوصول للكيبورد
+========================================= */
+
+.tool-button:focus-visible,
+.primary-button:focus-visible,
+.goal-option:focus-visible,
+.qr-close:focus-visible,
+.password-box button:focus-visible,
+.field-input:focus-visible,
+.phone-box:focus-within,
+.password-box:focus-within,
+.money-box:focus-within,
+.other-goal input:focus-visible {
+    outline:
+        3px solid
+        rgba(
+            65,
+            139,
+            221,
+            0.34
+        );
+
+    outline-offset:
+        3px;
+}
+
+
+/* =========================================
+   دعم اتجاه اللغة الإنجليزية
+========================================= */
+
+html[dir="ltr"]
+.global-tools {
+    right:
+        max(
+            24px,
+            env(safe-area-inset-right)
+        );
+
+    left: auto;
+}
+
+
+html[dir="ltr"]
+.brand-copy,
+
+html[dir="ltr"]
+.page-heading,
+
+html[dir="ltr"]
+.financial-copy,
+
+html[dir="ltr"]
+.field-label,
+
+html[dir="ltr"]
+.field-hint,
+
+html[dir="ltr"]
+.field-error,
+
+html[dir="ltr"]
+.other-goal label {
+    text-align: left;
+}
+
+
+html[dir="ltr"]
+.accent-line {
+    margin-right: auto;
+
+    margin-left: 0;
+}
+
+
+html[dir="ltr"]
+.remember-row {
+    margin-right: auto;
+
+    margin-left: 0;
+}
+
+
+html[dir="ltr"]
+.check-card span:last-child {
+    text-align: left;
+}
+
+
+html[dir="ltr"]
+.goal-check {
+    right: auto;
+
+    left: -9px;
+}
+
+
+html[dir="ltr"]
+.qr-close {
+    right: 16px;
+
+    left: auto;
+}
+
+
+/* =========================================
+   تحسينات الدارك مود الخاصة بالصورة
+========================================= */
+
+html.dark-mode
+.financial-art img {
+    filter:
+        drop-shadow(
+            0
+            18px
+            28px
+            rgba(
+                0,
+                0,
+                0,
+                0.28
+            )
+        )
+        brightness(0.96)
+        saturate(0.95);
+}
+
+
+/* =========================================
+   تحسينات الدارك مود للبطاقات
+========================================= */
+
+html.dark-mode
+.financial-card,
+
+html.dark-mode
+.goal-card,
+
+html.dark-mode
+.check-card,
+
+html.dark-mode
+.qr-dialog {
+    box-shadow:
+        0 18px 35px
+        rgba(
+            0,
+            0,
+            0,
+            0.32
+        );
+}
+
+
+html.dark-mode
+.money-box,
+
+html.dark-mode
+.field-input,
+
+html.dark-mode
+.phone-box,
+
+html.dark-mode
+.password-box,
+
+html.dark-mode
+.other-goal input {
+    border-color:
+        rgba(
+            165,
+            190,
+            222,
+            0.13
+        );
+}
+/* =========================================
+   التابلت والشاشات المتوسطة
+========================================= */
+
+@media (max-width: 980px) {
+
+    .financial-page {
+        width:
+            min(
+                100%,
+                780px
+            );
+
+        padding:
+            135px
+            28px
+            250px;
+    }
+
+
+    .financial-hero {
+        grid-template-columns:
+            1fr
+            290px;
+
+        gap: 38px;
+    }
+
+
+    .financial-art img {
+        max-width: 290px;
+    }
+
+
+    .financial-copy h1 {
+        font-size:
+            clamp(
+                46px,
+                5vw,
+                62px
+            );
+    }
+
+
+    .financial-copy p {
+        font-size:
+            clamp(
+                19px,
+                2vw,
+                25px
+            );
+    }
+
+
+    .financial-card {
+        padding:
+            22px 26px;
+    }
+
+
+    .money-box {
+        width: 300px;
+    }
+
+
+    .goal-options {
+        gap: 16px;
+    }
+
+
+    .goal-option {
+        min-height: 128px;
+
+        font-size: 19px;
+    }
+
+}
+
+
+/* =========================================
+   الجوال والتابلت الصغير
+========================================= */
+
+@media (max-width: 720px) {
+
+    /* الأدوات العلوية */
+
+    .global-tools {
+        top:
+            max(
+                14px,
+                env(safe-area-inset-top)
+            );
+
+        left: 14px;
+
+        gap: 7px;
+    }
+
+
+    html[dir="ltr"]
+    .global-tools {
+        right: 14px;
+
+        left: auto;
+    }
+
+
+    .tool-button {
+        min-width: 41px;
+
+        height: 41px;
+
+        gap: 5px;
+
+        padding:
+            0 8px;
+
+        border-radius: 8px;
+
+        font-size: 14px;
+    }
+
+
+    .tool-button svg {
+        width: 21px;
+
+        height: 21px;
+    }
+
+
+    /* الواجهة الأولى */
+
+    .brand {
+        gap: 14px;
+    }
+
+
+    .brand-icon {
+        width: 80px;
+
+        height: 80px;
+
+        border-radius: 23px;
+    }
+
+
+    .brand-icon span {
+        width: 19px;
+
+        height: 50px;
+    }
+
+
+    .brand-copy h1 {
+        font-size: 36px;
+    }
+
+
+    .brand-copy p {
+        font-size: 11.5px;
+    }
+
+
+    /* واجهة OTP */
+
+    .otp-wrap {
+        padding:
+            145px
+            18px
+            120px;
+    }
+
+
+    .otp-wrap h2 {
+        font-size: 32px;
+    }
+
+
+    .otp-wrap > p {
+        margin-top: 64px;
+
+        font-size: 16px;
+    }
+
+
+    .otp-inputs {
+        gap: 10px;
+    }
+
+
+    .otp-input {
+        width:
+            min(
+                19vw,
+                78px
+            );
+
+        height:
+            min(
+                19vw,
+                78px
+            );
+
+        min-width: 58px;
+
+        min-height: 58px;
+
+        border-radius: 19px;
+
+        font-size: 31px;
+    }
+
+
+    /* صفحات إنشاء الحساب وتسجيل الدخول */
+
+    .form-page {
+        padding:
+            88px
+            20px
+            190px;
+    }
+
+
+    .small-brand {
+        gap: 12px;
+
+        margin-bottom: 56px;
+    }
+
+
+    .small-brand-icon {
+        width: 84px;
+
+        height: 84px;
+
+        border-radius: 25px;
+    }
+
+
+    .small-brand-icon span {
+        width: 19px;
+
+        height: 50px;
+    }
+
+
+    .small-brand h2 {
+        font-size: 39px;
+    }
+
+
+    .small-brand p {
+        font-size: 13px;
+    }
+
+
+    .page-heading {
+        margin-bottom: 52px;
+    }
+
+
+    .page-heading h1 {
+        font-size: 40px;
+    }
+
+
+    .page-heading p {
+        font-size: 19px;
+    }
+
+
+    .field-label {
+        margin-top: 24px;
+
+        font-size: 19px;
+    }
+
+
+    .field-input,
+    .phone-box,
+    .password-box {
+        min-height: 82px;
+
+        border-radius: 20px;
+    }
+
+
+    .field-input {
+        padding:
+            0 26px;
+    }
+
+
+    .phone-box,
+    .password-box {
+        padding:
+            0 24px;
+    }
+
+
+    .field-input,
+    .phone-box input,
+    .password-box input,
+    .phone-box span {
+        font-size: 21px;
+    }
+
+
+    .field-hint {
+        font-size: 17px;
+    }
+
+
+    .check-card {
+        padding:
+            18px 19px;
+    }
+
+
+    .check-card span:last-child {
+        font-size: 16px;
+    }
+
+
+    .login-links {
+        margin-top: 70px;
+    }
+
+
+    .login-links a,
+    .login-links p {
+        font-size: 18px;
+    }
+
+
+    .primary-button {
+        min-height: 86px;
+
+        margin-top: 54px;
+
+        border-radius: 20px;
+
+        font-size: 25px;
+    }
+
+
+    /* الواجهة الخامسة */
+
+    .financial-page {
+        padding:
+            108px
+            18px
+            220px;
+    }
+
+
+    .financial-hero {
+        grid-template-columns: 1fr;
+
+        gap: 26px;
+
+        margin-bottom: 44px;
+    }
+
+
+    .financial-copy {
+        order: 1;
+
+        text-align: right;
+    }
+
+
+    html[dir="ltr"]
+    .financial-copy {
+        text-align: left;
+    }
+
+
+    .financial-art {
+        order: 2;
+    }
+
+
+    .financial-art img {
+        max-width: 280px;
+    }
+
+
+    .financial-copy h1 {
+        font-size: 40px;
+    }
+
+
+    .financial-copy p {
+        font-size: 18px;
+    }
+
+
+    .accent-line {
+        width: 68px;
+
+        height: 4px;
+    }
+
+
+    .financial-card {
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 20px;
+
+        min-height: 0;
+
+        padding:
+            22px 20px;
+
+        border-radius: 22px;
+    }
+
+
+    .financial-info {
+        gap: 14px;
+    }
+
+
+    .financial-info h2 {
+        font-size: 22px;
+    }
+
+
+    .financial-info p {
+        font-size: 13px;
+    }
+
+
+    .card-icon {
+        width: 54px;
+
+        height: 54px;
+    }
+
+
+    .card-icon svg {
+        width: 28px;
+
+        height: 28px;
+    }
+
+
+    .money-box {
+        width: 100%;
+
+        min-height: 72px;
+
+        border-radius: 19px;
+    }
+
+
+    .money-box span {
+        width: 78px;
+
+        font-size: 18px;
+    }
+
+
+    .money-box input {
+        height: 70px;
+
+        padding:
+            0 20px;
+
+        font-size: 24px;
+    }
+
+
+    .goal-card {
+        padding:
+            26px 18px;
+
+        border-radius: 26px;
+    }
+
+
+    .goal-header {
+        margin-bottom: 28px;
+    }
+
+
+    .goal-header h2 {
+        font-size: 25px;
+    }
+
+
+    .goal-header p {
+        font-size: 15px;
+    }
+
+
+    .goal-options {
+        grid-template-columns:
+            repeat(
+                2,
+                1fr
+            );
+
+        gap: 15px;
+    }
+
+
+    .goal-option {
+        min-height: 124px;
+
+        border-radius: 18px;
+
+        font-size: 18px;
+    }
+
+
+    .goal-option svg {
+        width: 38px;
+
+        height: 38px;
+    }
+
+
+    .other-goal input {
+        height: 64px;
+
+        font-size: 17px;
+    }
+
+
+    .financial-submit {
+        margin-top: 60px;
+    }
+
+
+    .privacy-caption {
+        margin-top: 28px;
+
+        font-size: 16px;
+    }
+
+
+    /* الموجات */
+
+    .waves {
+        left: -10%;
+
+        width: 120%;
+
+        height: 215px;
+    }
+
+
+    /* نافذة QR */
+
+    .qr-dialog {
+        padding:
+            30px 20px 20px;
+
+        border-radius: 22px;
+    }
+
+
+    .qr-dialog h2 {
+        font-size: 24px;
+    }
+
+}
+
+
+/* =========================================
+   الجوال الصغير
+========================================= */
+
+@media (max-width: 480px) {
+
+    .global-tools {
+        max-width:
+            calc(
+                100vw - 28px
+            );
+
+        flex-wrap: nowrap;
+    }
+
+
+    .tool-button {
+        min-width: 39px;
+
+        height: 39px;
+
+        padding:
+            0 7px;
+    }
+
+
+    .brand-icon {
+        width: 74px;
+
+        height: 74px;
+    }
+
+
+    .brand-copy h1 {
+        font-size: 33px;
+    }
+
+
+    .otp-inputs {
+        gap: 8px;
+    }
+
+
+    .otp-input {
+        width:
+            min(
+                18.5vw,
+                70px
+            );
+
+        height:
+            min(
+                18.5vw,
+                70px
+            );
+
+        min-width: 54px;
+
+        min-height: 54px;
+
+        font-size: 28px;
+    }
+
+
+    .form-page {
+        padding-right: 16px;
+
+        padding-left: 16px;
+    }
+
+
+    .small-brand-icon {
+        width: 78px;
+
+        height: 78px;
+    }
+
+
+    .small-brand h2 {
+        font-size: 35px;
+    }
+
+
+    .small-brand p {
+        max-width: 190px;
+
+        font-size: 12px;
+    }
+
+
+    .page-heading h1 {
+        font-size: 36px;
+    }
+
+
+    .page-heading p {
+        font-size: 17px;
+    }
+
+
+    .field-input,
+    .phone-box,
+    .password-box {
+        min-height: 76px;
+    }
+
+
+    .field-input,
+    .phone-box input,
+    .password-box input,
+    .phone-box span {
+        font-size: 19px;
+    }
+
+
+    .check-card {
+        gap: 10px;
+
+        padding:
+            16px;
+    }
+
+
+    .check-card span:last-child {
+        font-size: 15px;
+    }
+
+
+    .primary-button {
+        min-height: 80px;
+
+        font-size: 23px;
+    }
+
+
+    .financial-page {
+        padding-right: 14px;
+
+        padding-left: 14px;
+    }
+
+
+    .financial-copy h1 {
+        font-size: 36px;
+    }
+
+
+    .financial-copy p {
+        font-size: 16px;
+    }
+
+
+    .financial-art img {
+        max-width: 245px;
+    }
+
+
+    .financial-card {
+        padding:
+            20px 16px;
+    }
+
+
+    .financial-info h2 {
+        font-size: 20px;
+    }
+
+
+    .financial-info p {
+        font-size: 12px;
+    }
+
+
+    .goal-card {
+        padding:
+            23px 14px;
+    }
+
+
+    .goal-header {
+        gap: 12px;
+    }
+
+
+    .goal-header h2 {
+        font-size: 22px;
+    }
+
+
+    .goal-header p {
+        font-size: 14px;
+    }
+
+
+    .goal-options {
+        gap: 12px;
+    }
+
+
+    .goal-option {
+        min-height: 112px;
+
+        font-size: 16px;
+    }
+
+
+    .goal-option svg {
+        width: 34px;
+
+        height: 34px;
+    }
+
+
+    .goal-check {
+        width: 27px;
+
+        height: 27px;
+
+        font-size: 15px;
+    }
+
+
+    .privacy-caption {
+        font-size: 14px;
+    }
+
+}
+/* =========================================
+   الشاشات القصيرة
+========================================= */
+
+@media (max-height: 760px) and (min-width: 721px) {
+
+    .form-page {
+        padding-top: 72px;
+    }
+
+
+    .small-brand {
+        margin-bottom: 50px;
+    }
+
+
+    .page-heading {
+        margin-bottom: 44px;
+    }
+
+
+    .field-label {
+        margin-top: 22px;
+    }
+
+
+    .primary-button {
+        margin-top: 48px;
+    }
+
+
+    .financial-page {
+        padding-top: 110px;
+    }
+
+
+    .financial-hero {
+        margin-bottom: 46px;
+    }
+
+
+    .financial-card {
+        min-height: 112px;
+
+        margin-bottom: 24px;
+    }
+
+
+    .goal-card {
+        margin-top: 26px;
+    }
+
+
+    .financial-submit {
+        margin-top: 58px;
+    }
+
+}
+
+
+/* =========================================
+   الوضع الأفقي للجوال
+========================================= */
+
+@media (
+    max-height: 520px
+) and (
+    orientation: landscape
+) {
+
+    .global-tools {
+        top: 10px;
+    }
+
+
+    .otp-wrap {
+        padding:
+            90px
+            20px
+            80px;
+    }
+
+
+    .otp-wrap > p {
+        margin-top: 30px;
+    }
+
+
+    .otp-inputs {
+        margin-top: 20px;
+    }
+
+
+    .form-page {
+        padding-top: 72px;
+    }
+
+
+    .small-brand {
+        margin-bottom: 42px;
+    }
+
+
+    .financial-page {
+        padding-top: 88px;
+    }
+
+
+    .financial-hero {
+        grid-template-columns:
+            1fr
+            230px;
+
+        gap: 24px;
+    }
+
+
+    .financial-art img {
+        max-width: 220px;
+    }
+
+
+    .financial-copy h1 {
+        font-size: 36px;
+    }
+
+
+    .financial-copy p {
+        font-size: 16px;
+    }
+
+}
+
+
+/* =========================================
+   الشاشات الكبيرة جدًا
+========================================= */
+
+@media (min-width: 1500px) {
+
+    .financial-page {
+        width:
+            min(
+                100%,
+                900px
+            );
+    }
+
+
+    .financial-hero {
+        grid-template-columns:
+            1fr
+            350px;
+
+        gap: 70px;
+    }
+
+
+    .financial-art img {
+        max-width: 350px;
+    }
+
+
+    .financial-card {
+        min-height: 136px;
+    }
+
+
+    .money-box {
+        width: 350px;
+    }
+
+}
+
+
+/* =========================================
+   دعم hover فقط للأجهزة التي تدعمه
+========================================= */
+
+@media (hover: hover) {
+
+    .goal-option:hover {
+        border-color:
+            rgba(
+                35,
+                184,
+                174,
+                0.48
+            );
+    }
+
+
+    .financial-card:hover
+    .card-icon {
+        transform:
+            scale(1.04);
+    }
+
+
+    .card-icon {
+        transition:
+            transform 200ms ease;
+    }
+
+}
+
+
+/* =========================================
+   تقليل الحركة حسب إعدادات الجهاز
+========================================= */
+
+@media (
+    prefers-reduced-motion: reduce
+) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior:
+            auto !important;
+
+        animation-duration:
+            0.01ms !important;
+
+        animation-iteration-count:
+            1 !important;
+
+        transition-duration:
+            0.01ms !important;
+
+        transition-delay:
+            0ms !important;
+    }
+
+
+    .financial-art img {
+        animation: none !important;
+    }
+
+
+    .goal-option.selected {
+        animation: none !important;
+    }
+
+}
+
+
+/* =========================================
+   شريط التمرير
+========================================= */
+
+.light-screen {
+    scrollbar-width: thin;
+
+    scrollbar-color:
+        rgba(
+            69,
+            104,
+            150,
+            0.28
+        )
+        transparent;
+}
+
+
+.light-screen::-webkit-scrollbar {
+    width: 9px;
+}
+
+
+.light-screen::-webkit-scrollbar-track {
+    background:
+        transparent;
+}
+
+
+.light-screen::-webkit-scrollbar-thumb {
+    border:
+        2px solid
+        transparent;
+
+    border-radius: 20px;
+
+    background:
+        rgba(
+            69,
+            104,
+            150,
+            0.28
+        );
+
+    background-clip:
+        padding-box;
+}
+
+
+.light-screen::-webkit-scrollbar-thumb:hover {
+    background:
+        rgba(
+            69,
+            104,
+            150,
+            0.45
+        );
+
+    background-clip:
+        padding-box;
+}
+
+
+/* =========================================
+   إزالة أسهم حقول الأرقام
+========================================= */
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    margin: 0;
+
+    -webkit-appearance: none;
+}
+
+
+input[type="number"] {
+    appearance:
+        textfield;
+
+    -moz-appearance:
+        textfield;
+}
+
+
+/* =========================================
+   Autofill
+========================================= */
+
+.field-input:-webkit-autofill,
+.phone-box input:-webkit-autofill,
+.password-box input:-webkit-autofill,
+.money-box input:-webkit-autofill,
+.other-goal input:-webkit-autofill {
+    -webkit-text-fill-color:
+        var(--text);
+
+    box-shadow:
+        0 0 0 1000px
+        var(--surface)
+        inset;
+
+    transition:
+        background-color
+        9999s
+        ease-out;
+}
+
+
+/* =========================================
+   حالة تحميل الزر
+========================================= */
+
+.primary-button.loading {
+    pointer-events: none;
+
+    opacity: 0.78;
+}
+
+
+.primary-button.loading::after {
+    content: "";
+
+    width: 26px;
+
+    height: 26px;
+
+    border:
+        3px solid
+        rgba(
+            255,
+            255,
+            255,
+            0.35
+        );
+
+    border-top-color:
+        #ffffff;
+
+    border-radius: 50%;
+
+    animation:
+        button-loader-spin
+        700ms
+        linear
+        infinite;
+}
+
+
+.primary-button.loading > span {
+    display: none;
+}
+
+
+@keyframes button-loader-spin {
+    to {
+        transform:
+            rotate(360deg);
+    }
+}
+
+
+/* =========================================
+   رسائل النجاح والخطأ
+========================================= */
+
+.status-message.success {
+    color:
+        #d8f1e6;
+}
+
+
+.status-message.error {
+    color:
+        #ffd8d8;
+}
+
+
+.field-error.show {
+    opacity: 1;
+}
+
+
+/* =========================================
+   تحسين العرض عند تبديل الدارك مود
+========================================= */
+
+.light-screen,
+.financial-card,
+.goal-card,
+.goal-option,
+.money-box,
+.field-input,
+.phone-box,
+.password-box,
+.other-goal input,
+.check-card,
+.qr-dialog,
+.tool-button {
+    transition:
+        background-color 300ms ease,
+        color 300ms ease,
+        border-color 300ms ease,
+        box-shadow 300ms ease,
+        transform 200ms ease;
+}
+
+
+/* =========================================
+   تثبيت جودة الصورة
+========================================= */
+
+.financial-art img {
+    image-rendering:
+        auto;
+
+    -webkit-user-drag:
+        none;
+
+    user-select:
+        none;
+}
+.card-icon img {
+    display: block;
+    width: 31px;
+    height: 31px;
+    object-fit: contain;
+    object-position: center;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+@media (max-width: 720px) {
+    .card-icon img {
+        width: 28px;
+        height: 28px;
+    }
+}
+/* =========================================
+   الواجهة السادسة: لوحة التحليل المالي
+========================================= */
+
+.dashboard-screen {
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    background:
+        radial-gradient(
+            circle at 85% 6%,
+            rgba(92, 123, 204, 0.08),
+            transparent 32%
+        ),
+        var(--bg);
+
+    color: var(--text);
+}
+
+
+/* =========================================
+   حاوية لوحة التحكم
+========================================= */
+
+.dashboard-page {
+    position: relative;
+
+    z-index: 2;
+
+    width: min(100%, 1180px);
+
+    min-height: 100%;
+
+    margin: 0 auto;
+
+    padding:
+        90px
+        34px
+        280px;
+}
+
+
+/* =========================================
+   الشريط العلوي
+========================================= */
+
+.dashboard-topbar {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    margin-bottom: 28px;
+}
+
+
+.dashboard-actions {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+}
+
+
+.dashboard-icon-button {
+    position: relative;
+
+    width: 50px;
+    height: 50px;
+
+    display: grid;
+
+    place-items: center;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius: 14px;
+
+    background:
+        var(--bg);
+
+    color:
+        var(--navy);
+
+    box-shadow:
+        0 8px 20px
+        rgba(10, 43, 79, 0.07);
+
+    transition:
+        transform 180ms ease,
+        border-color 180ms ease,
+        background-color 300ms ease,
+        color 300ms ease,
+        box-shadow 180ms ease;
+}
+
+
+.dashboard-icon-button:hover {
+    transform:
+        translateY(-2px);
+
+    border-color:
+        rgba(35, 184, 174, 0.34);
+
+    box-shadow:
+        0 13px 26px
+        rgba(10, 43, 79, 0.11);
+}
+
+
+.dashboard-icon-button:active {
+    transform:
+        translateY(1px);
+}
+
+
+.dashboard-icon-button svg {
+    width: 27px;
+    height: 27px;
+
+    fill: none;
+
+    stroke:
+        currentColor;
+
+    stroke-width: 1.8;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+.notification-dot {
+    position: absolute;
+
+    top: 8px;
+    right: 9px;
+
+    width: 9px;
+    height: 9px;
+
+    border:
+        2px solid
+        var(--bg);
+
+    border-radius: 50%;
+
+    background:
+        #f96f78;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(249, 111, 120, 0.10);
+}
+
+
+/* =========================================
+   مقدمة الداشبورد
+========================================= */
+
+.dashboard-hero {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.15fr)
+        minmax(280px, 0.85fr);
+
+    align-items: center;
+
+    gap: 50px;
+
+    margin-bottom: 48px;
+
+    opacity: 0;
+
+    transform:
+        translateY(24px);
+}
+
+
+.dashboard-hero-copy {
+    text-align: right;
+}
+
+
+.dashboard-welcome {
+    margin-bottom: 10px;
+
+    color:
+        var(--text);
+
+    font-size: 22px;
+
+    font-weight: 700;
+}
+
+
+.dashboard-hero-copy h1 {
+    color:
+        var(--text);
+
+    font-size:
+        clamp(
+            46px,
+            5vw,
+            72px
+        );
+
+    font-weight: 700;
+
+    line-height: 1.18;
+
+    letter-spacing:
+        -0.7px;
+}
+
+
+.dashboard-hero-copy > p:last-child {
+    max-width: 650px;
+
+    margin-top: 14px;
+
+    color:
+        var(--muted);
+
+    font-size:
+        clamp(
+            18px,
+            2vw,
+            26px
+        );
+
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   صورة الواجهة السادسة
+========================================= */
+
+.dashboard-hero-art {
+    display: grid;
+
+    place-items: center;
+
+    min-height: 260px;
+}
+
+
+.dashboard-hero-art img {
+    display: block;
+
+    width: 100%;
+
+    max-width: 360px;
+
+    object-fit: contain;
+
+    filter:
+        drop-shadow(
+            0
+            24px
+            30px
+            rgba(23, 47, 104, 0.16)
+        );
+
+    animation:
+        dashboard-art-float
+        5.8s
+        ease-in-out
+        infinite;
+}
+
+
+@keyframes dashboard-art-float {
+
+    0%,
+    100% {
+        transform:
+            translateY(0)
+            rotate(-0.5deg);
+    }
+
+    50% {
+        transform:
+            translateY(-9px)
+            rotate(0.7deg);
+    }
+
+}
+
+
+/* =========================================
+   البطاقات المالية المختصرة
+========================================= */
+
+.summary-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            4,
+            minmax(0, 1fr)
+        );
+
+    gap: 20px;
+
+    margin-bottom: 42px;
+}
+
+
+.summary-card {
+    position: relative;
+
+    min-height: 170px;
+
+    padding:
+        24px 22px;
+
+    overflow: hidden;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius: 23px;
+
+    background:
+        var(--bg);
+
+    box-shadow:
+        0 14px 30px
+        rgba(10, 43, 79, 0.08);
+
+    text-align: right;
+
+    opacity: 0;
+
+    transform:
+        translateY(22px);
+
+    transition:
+        transform 200ms ease,
+        border-color 200ms ease,
+        box-shadow 200ms ease,
+        background-color 300ms ease;
+}
+
+
+.summary-card::before {
+    content: "";
+
+    position: absolute;
+
+    top: -45px;
+    left: -45px;
+
+    width: 110px;
+    height: 110px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(35, 184, 174, 0.08),
+            transparent 70%
+        );
+
+    pointer-events: none;
+}
+
+
+.summary-card:hover {
+    transform:
+        translateY(-5px);
+
+    border-color:
+        rgba(35, 184, 174, 0.20);
+
+    box-shadow:
+        0 21px 38px
+        rgba(10, 43, 79, 0.12);
+}
+
+
+.summary-card-icon {
+    position: absolute;
+
+    top: 18px;
+    left: 18px;
+
+    width: 42px;
+    height: 42px;
+
+    display: grid;
+
+    place-items: center;
+
+    border-radius: 13px;
+}
+
+
+.summary-card-icon svg {
+    width: 24px;
+    height: 24px;
+
+    fill: none;
+
+    stroke:
+        currentColor;
+
+    stroke-width: 1.8;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+.summary-card-icon img {
+    display: block;
+
+    width: 25px;
+    height: 25px;
+
+    object-fit: contain;
+
+    user-select: none;
+
+    -webkit-user-drag: none;
+}
+
+
+.income-summary-icon {
+    background:
+        rgba(35, 184, 174, 0.13);
+
+    color:
+        #18a9a4;
+}
+
+
+.expense-summary-icon {
+    background:
+        rgba(247, 108, 119, 0.13);
+
+    color:
+        #ef6d77;
+}
+
+
+.saving-summary-icon {
+    background:
+        rgba(45, 184, 126, 0.13);
+
+    color:
+        #25aa76;
+}
+
+
+.goal-summary-icon {
+    background:
+        rgba(83, 112, 186, 0.13);
+
+    color:
+        #4e70b8;
+}
+
+
+.summary-label {
+    max-width:
+        calc(
+            100% - 50px
+        );
+
+    color:
+        var(--text);
+
+    font-size: 17px;
+
+    font-weight: 700;
+}
+
+
+.summary-value-row {
+    display: flex;
+
+    align-items: flex-end;
+
+    justify-content: flex-end;
+
+    gap: 7px;
+
+    margin-top: 18px;
+
+    direction: ltr;
+}
+
+
+.summary-value-row strong {
+    color:
+        #16376d;
+
+    font-size:
+        clamp(
+            28px,
+            3vw,
+            36px
+        );
+
+    font-weight: 700;
+
+    line-height: 1;
+}
+
+
+html.dark-mode
+.summary-value-row strong {
+    color:
+        #dce9ff;
+}
+
+
+.summary-value-row span {
+    margin-bottom: 2px;
+
+    color:
+        var(--muted);
+
+    font-size: 12px;
+
+    font-weight: 700;
+}
+
+
+.summary-note {
+    margin-top: 14px;
+
+    color:
+        var(--muted);
+
+    font-size: 12px;
+
+    line-height: 1.6;
+}
+
+
+.danger-note {
+    color:
+        #ef6d77;
+}
+
+
+.summary-progress {
+    width: 100%;
+    height: 7px;
+
+    margin-top: 14px;
+
+    overflow: hidden;
+
+    border-radius: 20px;
+
+    background:
+        var(--surface-2);
+}
+
+
+.summary-progress span {
+    display: block;
+
+    width: 0;
+    height: 100%;
+
+    border-radius: inherit;
+
+    background:
+        linear-gradient(
+            90deg,
+            #172f68,
+            #23b8ae
+        );
+
+    transition:
+        width 900ms
+        cubic-bezier(
+            0.22,
+            1,
+            0.36,
+            1
+        );
+}
+
+
+/* =========================================
+   بطاقة الرصيد المتاح
+========================================= */
+
+.balance-card {
+    position: relative;
+
+    min-height: 305px;
+
+    margin-bottom: 52px;
+
+    overflow: hidden;
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.10);
+
+    border-radius: 31px;
+
+    background:
+        radial-gradient(
+            circle at 86% 14%,
+            rgba(105, 157, 227, 0.20),
+            transparent 38%
+        ),
+        linear-gradient(
+            135deg,
+            #173c7e,
+            #132d67 60%,
+            #0f275a
+        );
+
+    color:
+        #ffffff;
+
+    box-shadow:
+        0 22px 40px
+        rgba(19, 47, 103, 0.27);
+
+    opacity: 0;
+
+    transform:
+        translateY(24px);
+}
+
+
+.balance-card::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            120deg,
+            rgba(255, 255, 255, 0.04),
+            transparent 45%
+        );
+}
+
+
+.balance-card-content {
+    position: relative;
+
+    z-index: 3;
+
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    gap: 28px;
+
+    padding:
+        30px
+        34px
+        0;
+}
+
+
+.balance-details {
+    text-align: right;
+}
+
+
+.balance-label {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    color:
+        rgba(255, 255, 255, 0.90);
+
+    font-size: 18px;
+
+    font-weight: 700;
+}
+
+
+.balance-label svg {
+    width: 21px;
+    height: 21px;
+
+    fill: none;
+
+    stroke:
+        currentColor;
+
+    stroke-width: 1.8;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+.balance-value-row {
+    display: flex;
+
+    align-items: flex-end;
+
+    gap: 13px;
+
+    margin-top: 12px;
+
+    direction: ltr;
+}
+
+
+.balance-value-row strong {
+    color:
+        #ffffff;
+
+    font-size:
+        clamp(
+            48px,
+            6vw,
+            74px
+        );
+
+    font-weight: 500;
+
+    line-height: 1;
+}
+
+
+.balance-value-row span {
+    margin-bottom: 8px;
+
+    color:
+        rgba(255, 255, 255, 0.78);
+
+    font-size: 18px;
+
+    font-weight: 700;
+}
+
+
+.balance-change {
+    margin-top: 12px;
+
+    color:
+        #32df95;
+
+    font-size: 16px;
+
+    font-weight: 700;
+}
+
+
+.balance-change.negative-balance {
+    color:
+        #ff8a91;
+}
+
+
+/* =========================================
+   اختيار الفترة
+========================================= */
+
+.period-select-wrapper {
+    position: relative;
+
+    width: 175px;
+    height: 58px;
+
+    flex-shrink: 0;
+}
+
+
+.period-select-wrapper select {
+    width: 100%;
+    height: 100%;
+
+    padding:
+        0
+        22px
+        0
+        46px;
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.22);
+
+    border-radius: 15px;
+
+    outline: 0;
+
+    appearance: none;
+
+    background:
+        rgba(255, 255, 255, 0.05);
+
+    color:
+        #ffffff;
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    backdrop-filter:
+        blur(8px);
+
+    transition:
+        background-color 180ms ease,
+        border-color 180ms ease;
+}
+
+
+.period-select-wrapper select:hover {
+    border-color:
+        rgba(255, 255, 255, 0.38);
+
+    background:
+        rgba(255, 255, 255, 0.08);
+}
+
+
+.period-select-wrapper select option {
+    background:
+        #173c7e;
+
+    color:
+        #ffffff;
+}
+
+
+.period-select-wrapper svg {
+    position: absolute;
+
+    top: 50%;
+    left: 17px;
+
+    width: 20px;
+    height: 20px;
+
+    fill: none;
+
+    stroke:
+        #ffffff;
+
+    stroke-width: 2;
+
+    pointer-events: none;
+
+    transform:
+        translateY(-50%);
+}
+
+
+/* =========================================
+   الرسم الخطي داخل البطاقة الزرقاء
+========================================= */
+
+.balance-chart-wrapper {
+    position: absolute;
+
+    right: 0;
+    bottom: 0;
+    left: 0;
+
+    z-index: 2;
+
+    height: 180px;
+
+    pointer-events: auto;
+}
+
+
+.balance-chart-wrapper::before {
+    content: "";
+
+    position: absolute;
+
+    right: 0;
+    bottom: 0;
+    left: 0;
+
+    height: 80%;
+
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            180deg,
+            transparent,
+            rgba(5, 24, 59, 0.14)
+        );
+}
+
+
+.balance-chart-wrapper canvas {
+    position: relative;
+
+    z-index: 2;
+
+    width: 100% !important;
+    height: 100% !important;
+}
+
+
+/* =========================================
+   بطاقة تحليل نمط الإنفاق
+========================================= */
+
+.spending-analysis-card {
+    padding:
+        42px
+        44px;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius: 36px;
+
+    background:
+        var(--bg);
+
+    box-shadow:
+        0 19px 42px
+        rgba(10, 43, 79, 0.10);
+
+    opacity: 0;
+
+    transform:
+        translateY(24px);
+
+    transition:
+        background-color 300ms ease,
+        border-color 300ms ease,
+        box-shadow 300ms ease;
+}
+
+
+.analysis-card-heading {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 36px;
+}
+
+
+.analysis-card-heading h2 {
+    color:
+        var(--text);
+
+    font-size:
+        clamp(
+            30px,
+            4vw,
+            46px
+        );
+
+    font-weight: 700;
+}
+
+
+.analysis-card-heading svg {
+    width: 31px;
+    height: 31px;
+
+    fill: none;
+
+    stroke:
+        #173c7e;
+
+    stroke-width: 1.8;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+html.dark-mode
+.analysis-card-heading svg {
+    stroke:
+        #9db9ef;
+}
+
+
+/* =========================================
+   توزيع الرسم والتصنيفات
+========================================= */
+
+.spending-analysis-layout {
+    display: grid;
+
+    grid-template-columns:
+        minmax(320px, 0.9fr)
+        minmax(0, 1.1fr);
+
+    align-items: center;
+
+    gap: 48px;
+}
+
+
+/* =========================================
+   الرسم الدائري
+========================================= */
+
+.donut-chart-wrapper {
+    position: relative;
+
+    width: min(100%, 410px);
+
+    aspect-ratio: 1;
+
+    margin: 0 auto;
+}
+
+
+.donut-chart-wrapper canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+
+.donut-center {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    pointer-events: none;
+
+    transform:
+        translate(-50%, -50%);
+}
+
+
+.donut-center strong {
+    color:
+        var(--text);
+
+    font-size: 31px;
+
+    font-weight: 700;
+}
+
+
+.donut-center span {
+    margin-top: 2px;
+
+    color:
+        var(--muted);
+
+    font-size: 13px;
+
+    font-weight: 700;
+}
+
+
+/* =========================================
+   تصنيفات الإنفاق
+========================================= */
+
+.category-analysis-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            2,
+            minmax(0, 1fr)
+        );
+
+    gap: 18px;
+}
+
+
+.category-analysis-card {
+    min-height: 178px;
+
+    padding:
+        20px;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius: 20px;
+
+    background:
+        var(--bg);
+
+    box-shadow:
+        0 10px 22px
+        rgba(10, 43, 79, 0.08);
+
+    transition:
+        transform 200ms ease,
+        border-color 200ms ease,
+        box-shadow 200ms ease,
+        background-color 300ms ease;
+}
+
+
+.category-analysis-card:hover {
+    transform:
+        translateY(-4px);
+
+    border-color:
+        rgba(35, 184, 174, 0.19);
+
+    box-shadow:
+        0 16px 29px
+        rgba(10, 43, 79, 0.12);
+}
+
+
+.category-title-row {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+}
+
+
+.category-icon {
+    width: 45px;
+    height: 45px;
+
+    display: grid;
+
+    place-items: center;
+
+    flex-shrink: 0;
+
+    border-radius: 12px;
+
+    color:
+        #ffffff;
+}
+
+
+.category-icon svg {
+    width: 26px;
+    height: 26px;
+
+    fill: none;
+
+    stroke:
+        currentColor;
+
+    stroke-width: 1.7;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+.category-icon img {
+    display: block;
+
+    width: 25px;
+    height: 25px;
+
+    object-fit: contain;
+
+    filter:
+        brightness(0)
+        invert(1);
+
+    user-select: none;
+
+    -webkit-user-drag: none;
+}
+
+
+.needs-category
+.category-icon {
+    background:
+        #173c7e;
+}
+
+
+.luxury-category
+.category-icon {
+    background:
+        #8176df;
+}
+
+
+.commitment-category
+.category-icon {
+    background:
+        #bfc1c8;
+}
+
+
+.growth-category
+.category-icon {
+    background:
+        #15b7aa;
+}
+
+
+.category-title-row h3 {
+    color:
+        var(--text);
+
+    font-size: 16px;
+
+    font-weight: 700;
+}
+
+
+.category-title-row strong {
+    display: block;
+
+    margin-top: 4px;
+
+    font-size: 23px;
+
+    font-weight: 700;
+}
+
+
+.needs-category
+.category-title-row strong {
+    color:
+        #173c7e;
+}
+
+
+.luxury-category
+.category-title-row strong {
+    color:
+        #8176df;
+}
+
+
+.commitment-category
+.category-title-row strong {
+    color:
+        #a3a6ae;
+}
+
+
+.growth-category
+.category-title-row strong {
+    color:
+        #15a99f;
+}
+
+
+html.dark-mode
+.needs-category
+.category-title-row strong {
+    color:
+        #9db9ef;
+}
+
+
+.category-analysis-card ul {
+    margin:
+        17px
+        20px
+        0
+        0;
+
+    color:
+        var(--muted);
+
+    font-size: 13px;
+
+    line-height: 1.7;
+}
+
+
+.category-analysis-card li::marker {
+    color:
+        rgba(35, 184, 174, 0.75);
+}
+
+
+/* =========================================
+   زر تحليل السلوك
+========================================= */
+
+.behavior-analysis-button {
+    max-width: 900px;
+
+    margin:
+        88px
+        auto
+        0;
+}
+
+
+/* =========================================
+   موجات لوحة التحكم
+========================================= */
+
+.dashboard-waves {
+    position: fixed;
+
+    z-index: 1;
+}
+
+
+/* =========================================
+   حركات دخول الواجهة السادسة
+========================================= */
+
+.dashboard-screen.loaded
+.dashboard-hero {
+    animation:
+        dashboard-enter-up
+        820ms
+        cubic-bezier(
+            0.22,
+            1,
+            0.36,
+            1
+        )
+        forwards;
+}
+
+
+.dashboard-screen.loaded
+.summary-card:nth-child(1) {
+    animation:
+        dashboard-enter-up
+        700ms
+        ease
+        160ms
+        forwards;
+}
+
+
+.dashboard-screen.loaded
+.summary-card:nth-child(2) {
+    animation:
+        dashboard-enter-up
+        700ms
+        ease
+        280ms
+        forwards;
+}
+
+
+.dashboard-screen.loaded
+.summary-card:nth-child(3) {
+    animation:
+        dashboard-enter-up
+        700ms
+        ease
+        400ms
+        forwards;
+}
+
+
+.dashboard-screen.loaded
+.summary-card:nth-child(4) {
+    animation:
+        dashboard-enter-up
+        700ms
+        ease
+        520ms
+        forwards;
+}
+
+
+.dashboard-screen.loaded
+.balance-card {
+    animation:
+        dashboard-enter-up
+        760ms
+        ease
+        650ms
+        forwards;
+}
+
+
+.dashboard-screen.loaded
+.spending-analysis-card {
+    animation:
+        dashboard-enter-up
+        760ms
+        ease
+        790ms
+        forwards;
+}
+
+
+@keyframes dashboard-enter-up {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(25px);
+
+        filter:
+            blur(4px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0);
+
+        filter:
+            blur(0);
+    }
+
+}
+
+
+/* =========================================
+   تحسينات الدارك مود
+========================================= */
+
+html.dark-mode
+.dashboard-screen {
+    background:
+        radial-gradient(
+            circle at 85% 6%,
+            rgba(92, 123, 204, 0.10),
+            transparent 32%
+        ),
+        var(--bg);
+}
+
+
+html.dark-mode
+.summary-card,
+
+html.dark-mode
+.spending-analysis-card,
+
+html.dark-mode
+.category-analysis-card,
+
+html.dark-mode
+.dashboard-icon-button {
+    box-shadow:
+        0 16px 32px
+        rgba(0, 0, 0, 0.28);
+}
+
+
+html.dark-mode
+.income-summary-icon {
+    background:
+        rgba(35, 184, 174, 0.16);
+}
+
+
+html.dark-mode
+.expense-summary-icon {
+    background:
+        rgba(247, 108, 119, 0.16);
+}
+
+
+html.dark-mode
+.saving-summary-icon {
+    background:
+        rgba(45, 184, 126, 0.16);
+}
+
+
+html.dark-mode
+.goal-summary-icon {
+    background:
+        rgba(83, 112, 186, 0.18);
+}
+
+
+/* =========================================
+   دعم اتجاه اللغة الإنجليزية
+========================================= */
+
+html[dir="ltr"]
+.dashboard-hero-copy,
+
+html[dir="ltr"]
+.balance-details,
+
+html[dir="ltr"]
+.summary-card {
+    text-align: left;
+}
+
+
+html[dir="ltr"]
+.summary-card-icon {
+    right: 18px;
+    left: auto;
+}
+
+
+html[dir="ltr"]
+.summary-value-row {
+    justify-content: flex-start;
+}
+
+
+html[dir="ltr"]
+.category-analysis-card ul {
+    margin:
+        17px
+        0
+        0
+        20px;
+}
+
+
+html[dir="ltr"]
+.period-select-wrapper svg {
+    right: 17px;
+    left: auto;
+}
+
+
+html[dir="ltr"]
+.period-select-wrapper select {
+    padding:
+        0
+        46px
+        0
+        22px;
+}
+
+
+/* =========================================
+   التابلت
+========================================= */
+
+@media (max-width: 1050px) {
+
+    .dashboard-page {
+        width:
+            min(
+                100%,
+                940px
+            );
+    }
+
+
+    .summary-grid {
+        grid-template-columns:
+            repeat(
+                2,
+                minmax(0, 1fr)
+            );
+    }
+
+
+    .spending-analysis-layout {
+        grid-template-columns:
+            1fr;
+
+        gap: 35px;
+    }
+
+
+    .donut-chart-wrapper {
+        max-width: 390px;
+    }
+
+}
+
+
+/* =========================================
+   الجوال
+========================================= */
+
+@media (max-width: 720px) {
+
+    .dashboard-page {
+        padding:
+            92px
+            16px
+            220px;
+    }
+
+
+    .dashboard-topbar {
+        margin-bottom: 18px;
+    }
+
+
+    .dashboard-icon-button {
+        width: 43px;
+        height: 43px;
+
+        border-radius: 12px;
+    }
+
+
+    .dashboard-icon-button svg {
+        width: 23px;
+        height: 23px;
+    }
+
+
+    .dashboard-hero {
+        grid-template-columns: 1fr;
+
+        gap: 26px;
+
+        margin-bottom: 38px;
+    }
+
+
+    .dashboard-hero-copy h1 {
+        font-size: 39px;
+    }
+
+
+    .dashboard-welcome {
+        font-size: 18px;
+    }
+
+
+    .dashboard-hero-copy > p:last-child {
+        font-size: 17px;
+    }
+
+
+    .dashboard-hero-art {
+        min-height: 210px;
+    }
+
+
+    .dashboard-hero-art img {
+        max-width: 270px;
+    }
+
+
+    .summary-grid {
+        grid-template-columns: 1fr;
+
+        gap: 16px;
+    }
+
+
+    .summary-card {
+        min-height: 155px;
+
+        padding:
+            22px
+            19px;
+    }
+
+
+    .summary-card-icon {
+        top: 15px;
+        left: 15px;
+    }
+
+
+    html[dir="ltr"]
+    .summary-card-icon {
+        right: 15px;
+        left: auto;
+    }
+
+
+    .balance-card {
+        min-height: 360px;
+
+        border-radius: 26px;
+    }
+
+
+    .balance-card-content {
+        flex-direction: column;
+
+        gap: 20px;
+
+        padding:
+            25px
+            22px
+            0;
+    }
+
+
+    .period-select-wrapper {
+        width: 100%;
+    }
+
+
+    .balance-value-row strong {
+        font-size: 48px;
+    }
+
+
+    .balance-chart-wrapper {
+        height: 165px;
+    }
+
+
+    .spending-analysis-card {
+        padding:
+            29px
+            18px;
+
+        border-radius: 28px;
+    }
+
+
+    .analysis-card-heading {
+        margin-bottom: 28px;
+    }
+
+
+    .analysis-card-heading h2 {
+        font-size: 30px;
+    }
+
+
+    .donut-chart-wrapper {
+        max-width: 330px;
+    }
+
+
+    .category-analysis-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    .behavior-analysis-button {
+        margin-top: 62px;
+    }
+
+}
+
+
+/* =========================================
+   الجوال الصغير
+========================================= */
+
+@media (max-width: 480px) {
+
+    .dashboard-page {
+        padding-right: 13px;
+        padding-left: 13px;
+    }
+
+
+    .dashboard-hero-copy h1 {
+        font-size: 35px;
+    }
+
+
+    .dashboard-hero-copy > p:last-child {
+        font-size: 16px;
+    }
+
+
+    .dashboard-hero-art img {
+        max-width: 235px;
+    }
+
+
+    .summary-value-row strong {
+        font-size: 31px;
+    }
+
+
+    .balance-value-row strong {
+        font-size: 42px;
+    }
+
+
+    .balance-value-row span {
+        font-size: 15px;
+    }
+
+
+    .balance-label {
+        font-size: 16px;
+    }
+
+
+    .balance-change {
+        font-size: 14px;
+    }
+
+
+    .spending-analysis-card {
+        padding:
+            25px
+            14px;
+    }
+
+
+    .analysis-card-heading h2 {
+        font-size: 27px;
+    }
+
+
+    .category-analysis-card {
+        min-height: 165px;
+
+        padding: 18px;
+    }
+
+
+    .donut-chart-wrapper {
+        max-width: 285px;
+    }
+
+}
+
+
+/* =========================================
+   تقليل الحركة
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .dashboard-hero-art img {
+        animation: none !important;
+    }
+
+
+    .dashboard-screen.loaded
+    .dashboard-hero,
+
+    .dashboard-screen.loaded
+    .summary-card,
+
+    .dashboard-screen.loaded
+    .balance-card,
+
+    .dashboard-screen.loaded
+    .spending-analysis-card {
+        animation-duration:
+            0.01ms !important;
+    }
+
+}
+
+/* =========================================
+   الواجهة السابعة: التنبؤ المالي
+========================================= */
+
+/* عناصر الأنيميشن تبدأ بـ opacity:0 */
+.prediction-screen .prediction-hero,
+.prediction-screen .pred-tabs,
+.prediction-screen .pred-summary-grid,
+.prediction-screen .pred-chart-card,
+.prediction-screen .pred-cta-button,
+.prediction-screen .pred-upload-section {
+    opacity: 0;
+    transform: translateY(22px);
+    filter: blur(4px);
+}
+
+/* --- صفحة التنبؤ --- */
+.prediction-page {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 860px);
+    margin: 0 auto;
+    padding: 140px 44px 240px;
+}
+
+/* --- رأس الواجهة --- */
+.prediction-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 36px;
+}
+
+.prediction-hero-copy h1 {
+    color: var(--navy);
+    font-size: clamp(44px, 5.5vw, 68px);
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.prediction-hero-copy p {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: clamp(17px, 2vw, 22px);
+    line-height: 1.65;
+}
+
+.prediction-hero-art {
+    flex-shrink: 0;
+    width: 140px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.prediction-hero-art svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* --- تبويبات الفترة --- */
+.pred-tabs {
+    display: flex;
+    flex-direction: row-reverse;
+    gap: 6px;
+    margin-bottom: 28px;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 0;
+}
+
+.pred-tab {
+    flex: 1;
+    padding: 11px 0;
+    border: none;
+    border-radius: 10px 10px 0 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 17px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition:
+        color 200ms ease,
+        background-color 200ms ease;
+}
+
+.pred-tab.active {
+    background: var(--teal);
+    color: #ffffff;
+}
+
+.pred-tab:not(.active):hover {
+    color: var(--navy);
+    background: var(--surface);
+}
+
+/* --- شبكة البطاقات الأربع --- */
+.pred-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.pred-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 18px 16px;
+    box-shadow: 0 8px 18px var(--shadow);
+    transition:
+        background-color 300ms ease,
+        border-color 300ms ease,
+        box-shadow 300ms ease;
+}
+
+.pred-card-label {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 8px;
+    line-height: 1.4;
+}
+
+.pred-card-value {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+}
+
+.pred-card-value strong {
+    color: var(--navy);
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+/* بطاقة الرصيد المتوقع - داكنة اللون */
+.pred-card-balance {
+    background: var(--navy);
+    border-color: var(--navy);
+}
+
+.pred-card-balance .pred-card-label {
+    color: rgba(200, 217, 236, 0.85);
+    font-size: 12px;
+}
+
+.pred-card-balance .pred-card-value strong {
+    color: #ffffff;
+    font-size: 20px;
+}
+
+/* تاج النسبة */
+.pred-card-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 10px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.pred-tag-up {
+    background: rgba(35, 184, 174, 0.20);
+    color: #23b8ae;
+}
+
+.pred-tag-down {
+    background: rgba(239, 68, 68, 0.16);
+    color: #ef4444;
+}
+
+.pred-card-tag svg {
+    width: 12px;
+    height: 12px;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* بطاقة الادخار */
+.pred-saving-arrow {
+    margin-top: 8px;
+}
+
+.pred-saving-arrow svg {
+    width: 18px;
+    height: 18px;
+    stroke: #23b8ae;
+    stroke-width: 2.2;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* بطاقة الهدف */
+.pred-card-goal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.pred-ring-wrapper {
+    position: relative;
+    width: 68px;
+    height: 68px;
+    margin: 6px auto;
+}
+
+.pred-ring-svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.pred-ring-bg {
+    fill: none;
+    stroke: var(--border);
+    stroke-width: 3.5;
+}
+
+.pred-ring-fill {
+    fill: none;
+    stroke: var(--teal);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    transition:
+        stroke-dasharray 700ms
+        cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pred-ring-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.pred-goal-months {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+/* بطاقة التصنيف */
+.pred-card-rating {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.pred-rating-badge {
+    margin-top: 12px;
+    padding: 9px 22px;
+    border-radius: 14px;
+    font-size: 20px;
+    font-weight: 800;
+    background: var(--teal-soft);
+    color: #169f98;
+    transition: background-color 250ms ease, color 250ms ease;
+}
+
+.pred-rating-badge.rating-excellent {
+    background: rgba(34, 197, 94, 0.15);
+    color: #16a34a;
+}
+
+.pred-rating-badge.rating-very-good {
+    background: rgba(35, 184, 174, 0.15);
+    color: #169f98;
+}
+
+.pred-rating-badge.rating-good {
+    background: rgba(59, 130, 246, 0.15);
+    color: #2563eb;
+}
+
+.pred-rating-badge.rating-fair {
+    background: rgba(234, 179, 8, 0.15);
+    color: #ca8a04;
+}
+
+.pred-rating-badge.rating-poor {
+    background: rgba(239, 68, 68, 0.12);
+    color: #dc2626;
+}
+
+/* --- بطاقة الرسم البياني --- */
+.pred-chart-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 28px 30px 24px;
+    box-shadow: 0 10px 28px var(--shadow);
+    margin-bottom: 22px;
+    transition: background-color 300ms ease;
+}
+
+.pred-chart-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.pred-chart-header h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--navy);
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.pred-chart-header h2 svg {
+    width: 20px;
+    height: 20px;
+    stroke: var(--teal);
+    stroke-width: 2;
+    fill: none;
+    stroke-linecap: round;
+}
+
+/* select العائد */
+.pred-return-select-wrapper {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.pred-return-select-wrapper select {
+    -webkit-appearance: none;
+    appearance: none;
+    padding: 9px 34px 9px 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: border-color 200ms ease, background-color 300ms ease;
+}
+
+.pred-return-select-wrapper select:focus {
+    outline: none;
+    border-color: var(--teal);
+}
+
+.pred-return-select-wrapper svg {
+    position: absolute;
+    left: 10px;
+    width: 16px;
+    height: 16px;
+    stroke: var(--muted);
+    stroke-width: 2;
+    fill: none;
+    pointer-events: none;
+}
+
+html[dir="ltr"] .pred-return-select-wrapper svg {
+    left: auto;
+    right: 10px;
+}
+
+/* --- صف الاستثمار --- */
+.pred-invest-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    margin-bottom: 28px;
+}
+
+.pred-invest-group {
+    /* group container */
+}
+
+.pred-invest-label {
+    color: var(--navy);
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.pred-invest-hint {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 10px;
+    display: block;
+}
+
+.pred-pill-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.pred-pill {
+    padding: 8px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    background: var(--surface);
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition:
+        border-color 180ms ease,
+        background-color 180ms ease,
+        color 180ms ease;
+}
+
+.pred-pill.active {
+    border-color: var(--teal);
+    background: var(--teal-soft);
+    color: #169f98;
+}
+
+.pred-pill:not(.active):hover {
+    border-color: var(--teal);
+}
+
+.pred-custom-amount {
+    margin-top: 14px;
+}
+
+.pred-custom-amount .money-box {
+    margin-top: 6px;
+    width: 100%;
+    max-width: 240px;
+}
+
+/* --- داخل الرسم --- */
+.pred-chart-inner {
+    position: relative;
+    padding-right: 0;
+}
+
+.pred-chart-ylabel {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 8px;
+    text-align: right;
+}
+
+html[dir="ltr"] .pred-chart-ylabel {
+    text-align: left;
+}
+
+.pred-chart-canvas-wrapper {
+    height: 220px;
+    width: 100%;
+    position: relative;
+}
+
+.pred-chart-note {
+    margin-top: 14px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* --- زر CTA --- */
+.pred-cta-button {
+    width: 100%;
+    margin-top: 0;
+    margin-bottom: 28px;
+}
+
+/* --- قسم رفع Excel --- */
+.pred-upload-section {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 26px 28px;
+    box-shadow: 0 8px 18px var(--shadow);
+    text-align: center;
+    margin-bottom: 12px;
+    transition: background-color 300ms ease;
+}
+
+.pred-upload-section h2 {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--navy);
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.pred-upload-section h2 svg {
+    width: 20px;
+    height: 20px;
+    stroke: var(--teal);
+    stroke-width: 2;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.pred-upload-section > p {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+.pred-upload-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    border: 2px dashed var(--teal);
+    border-radius: 16px;
+    background: var(--teal-soft);
+    color: #169f98;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background-color 200ms ease,
+        border-color 200ms ease;
+}
+
+.pred-upload-label:hover {
+    background: rgba(35, 184, 174, 0.18);
+}
+
+.pred-upload-label.pred-upload-loaded {
+    border-style: solid;
+    background: rgba(35, 184, 174, 0.12);
+}
+
+.pred-upload-label svg {
+    width: 22px;
+    height: 22px;
+    stroke: currentColor;
+    stroke-width: 2;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.pred-upload-status {
+    margin-top: 14px;
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.pred-upload-ok {
+    background: rgba(34, 197, 94, 0.12);
+    color: #16a34a;
+}
+
+.pred-upload-err {
+    background: rgba(239, 68, 68, 0.10);
+    color: #dc2626;
+}
+
+/* --- موجات التنبؤ --- */
+.prediction-waves {
+    position: fixed;
+    z-index: 1;
+}
+
+/* --- أنيميشن عند الدخول --- */
+.prediction-screen.loaded
+.prediction-hero {
+    animation:
+        enter-up
+        880ms
+        cubic-bezier(0.22, 1, 0.36, 1)
+        forwards;
+}
+
+.prediction-screen.loaded
+.pred-tabs {
+    animation:
+        enter-up
+        700ms
+        cubic-bezier(0.22, 1, 0.36, 1)
+        200ms
+        forwards;
+}
+
+.prediction-screen.loaded
+.pred-summary-grid {
+    animation:
+        enter-up
+        700ms
+        cubic-bezier(0.22, 1, 0.36, 1)
+        350ms
+        forwards;
+}
+
+.prediction-screen.loaded
+.pred-chart-card {
+    animation:
+        enter-up
+        700ms
+        cubic-bezier(0.22, 1, 0.36, 1)
+        500ms
+        forwards;
+}
+
+.prediction-screen.loaded
+.pred-cta-button {
+    animation:
+        enter-up
+        700ms
+        cubic-bezier(0.22, 1, 0.36, 1)
+        640ms
+        forwards;
+}
+
+.prediction-screen.loaded
+.pred-upload-section {
+    animation:
+        enter-up
+        700ms
+        cubic-bezier(0.22, 1, 0.36, 1)
+        780ms
+        forwards;
+}
+
+/* --- دارك مود --- */
+html.dark-mode .pred-chart-card,
+html.dark-mode .pred-card,
+html.dark-mode .pred-upload-section {
+    box-shadow:
+        0 12px 26px
+        rgba(0, 0, 0, 0.32);
+}
+
+html.dark-mode .pred-card-balance {
+    background: rgba(17, 47, 87, 0.95);
+    border-color: rgba(165, 190, 222, 0.15);
+}
+
+/* --- الجوال --- */
+@media (max-width: 720px) {
+
+    .prediction-page {
+        padding:
+            100px
+            18px
+            210px;
+    }
+
+    .prediction-hero {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .prediction-hero-art {
+        width: 90px;
+        height: 76px;
+        align-self: flex-end;
+    }
+
+    .pred-summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .pred-invest-row {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .pred-chart-card {
+        padding: 20px 16px;
+    }
+
+    .pred-upload-section {
+        padding: 20px 16px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .pred-tabs {
+        gap: 3px;
+    }
+
+    .pred-tab {
+        font-size: 14px;
+        padding: 9px 0;
+    }
+
+    .pred-chart-canvas-wrapper {
+        height: 180px;
+    }
+
+}

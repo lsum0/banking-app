@@ -1,0 +1,1903 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    >
+
+    <meta
+        id="themeColorMeta"
+        name="theme-color"
+        content="#112f57"
+    >
+
+    <title>نماء</title>
+
+    <link
+        rel="stylesheet"
+        href="./style.css"
+    >
+
+   <!-- مكتبة الرسومات البيانية -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"
+></script>
+
+<script
+    src="./script.js"
+    defer
+></script>
+</head>
+
+<body>
+
+    <main class="app">
+
+        <nav
+            class="global-tools"
+            aria-label="أدوات التطبيق"
+        >
+
+            <button
+                class="tool-button"
+                id="languageButton"
+                type="button"
+                aria-label="Switch to English"
+            >
+                <span aria-hidden="true">🌐</span>
+                <span id="languageButtonText">En</span>
+            </button>
+
+            <button
+                class="tool-button"
+                id="locationButton"
+                type="button"
+                aria-label="فتح موقع مصرف الإنماء الرئيسي"
+            >
+                <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                >
+                    <path
+                        d="M12 21s7-6.1 7-12A7 7 0 1 0 5 9c0 5.9 7 12 7 12Z"
+                    />
+
+                    <circle
+                        cx="12"
+                        cy="9"
+                        r="2.6"
+                    />
+                </svg>
+            </button>
+
+            <button
+                class="tool-button"
+                id="qrButton"
+                type="button"
+                aria-label="مسح رمز QR"
+            >
+                <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                >
+                    <path
+                        d="M4 4h6v6H4z
+                           M14 4h6v6h-6z
+                           M4 14h6v6H4z
+                           M14 14h2v2h-2z
+                           M18 14h2v6h-2z
+                           M14 18h2v2h-2z"
+                    />
+                </svg>
+            </button>
+
+            <button
+                class="tool-button"
+                id="themeButton"
+                type="button"
+                aria-label="تفعيل الوضع الداكن"
+                aria-pressed="false"
+            >
+                <svg
+                    class="moon-icon"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                >
+                    <path
+                        d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8A8.6 8.6 0 1 0 20.2 15.4Z"
+                    />
+                </svg>
+
+                <svg
+                    class="sun-icon"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                >
+                    <circle
+                        cx="12"
+                        cy="12"
+                        r="4"
+                    />
+
+                    <path
+                        d="M12 2v2
+                           M12 20v2
+                           M4.93 4.93l1.42 1.42
+                           M17.65 17.65l1.42 1.42
+                           M2 12h2
+                           M20 12h2
+                           M4.93 19.07l1.42-1.42
+                           M17.65 6.35l1.42-1.42"
+                    />
+                </svg>
+            </button>
+
+        </nav>
+
+
+        <section
+            class="screen blue-screen active"
+            id="splashScreen"
+            aria-hidden="false"
+        >
+
+            <div class="center-content">
+
+                <div class="brand">
+
+                    <div class="brand-icon">
+                        <span></span>
+                    </div>
+
+                    <div class="brand-copy">
+
+                        <h1 data-i18n="brandName">
+                            نماء
+                        </h1>
+
+                        <p data-i18n="splashTagline">
+                            قرارات اليوم... نجاح الغد
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <svg
+                class="waves dark-waves"
+                viewBox="0 0 1440 280"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+            >
+                <path
+                    d="M-100 38 C100 0 220 232 430 232 C640 232 760 42 980 74 C1180 102 1300 220 1540 145"
+                />
+
+                <path
+                    d="M-100 51 C100 13 220 245 430 245 C640 245 760 55 980 87 C1180 115 1300 233 1540 158"
+                />
+
+                <path
+                    d="M-100 64 C100 26 220 258 430 258 C640 258 760 68 980 100 C1180 128 1300 246 1540 171"
+                />
+
+                <path
+                    d="M-100 77 C100 39 220 271 430 271 C640 271 760 81 980 113 C1180 141 1300 259 1540 184"
+                />
+            </svg>
+
+        </section>
+
+
+        <section
+            class="screen blue-screen"
+            id="otpScreen"
+            aria-hidden="true"
+        >
+
+            <div class="otp-wrap">
+
+                <h2 data-i18n="otpTitle">
+                    كلمة المرور لمرة واحدة
+                </h2>
+
+                <p data-i18n="otpDescription">
+                    أدخل الرمز المكوّن من أربعة أرقام
+                </p>
+
+                <form
+                    id="otpForm"
+                    novalidate
+                >
+
+                    <div
+                        class="otp-inputs"
+                        dir="ltr"
+                    >
+
+                        <input
+                            class="otp-input"
+                            id="otp1"
+                            name="otp1"
+                            type="text"
+                            maxlength="1"
+                            inputmode="numeric"
+                            autocomplete="one-time-code"
+                            aria-label="الرقم الأول"
+                        >
+
+                        <input
+                            class="otp-input"
+                            id="otp2"
+                            name="otp2"
+                            type="text"
+                            maxlength="1"
+                            inputmode="numeric"
+                            aria-label="الرقم الثاني"
+                        >
+
+                        <input
+                            class="otp-input"
+                            id="otp3"
+                            name="otp3"
+                            type="text"
+                            maxlength="1"
+                            inputmode="numeric"
+                            aria-label="الرقم الثالث"
+                        >
+
+                        <input
+                            class="otp-input"
+                            id="otp4"
+                            name="otp4"
+                            type="text"
+                            maxlength="1"
+                            inputmode="numeric"
+                            aria-label="الرقم الرابع"
+                        >
+
+                    </div>
+
+                    <p
+                        class="status-message"
+                        id="otpMessage"
+                        aria-live="polite"
+                    ></p>
+
+                </form>
+
+            </div>
+
+            <svg
+                class="waves dark-waves"
+                viewBox="0 0 1440 280"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+            >
+                <path
+                    d="M-100 38 C100 0 220 232 430 232 C640 232 760 42 980 74 C1180 102 1300 220 1540 145"
+                />
+
+                <path
+                    d="M-100 51 C100 13 220 245 430 245 C640 245 760 55 980 87 C1180 115 1300 233 1540 158"
+                />
+
+                <path
+                    d="M-100 64 C100 26 220 258 430 258 C640 258 760 68 980 100 C1180 128 1300 246 1540 171"
+                />
+
+                <path
+                    d="M-100 77 C100 39 220 271 430 271 C640 271 760 81 980 113 C1180 141 1300 259 1540 184"
+                />
+            </svg>
+
+        </section>
+
+
+        <section
+            class="screen light-screen"
+            id="signupScreen"
+            aria-hidden="true"
+        >
+
+            <div class="form-page">
+
+                <header class="small-brand">
+
+                    <div class="small-brand-icon">
+                        <span></span>
+                    </div>
+
+                    <div>
+
+                        <h2 data-i18n="brandName">
+                            نماء
+                        </h2>
+
+                        <p data-i18n="brandTagline">
+                            قراراتك اليوم... نماءٌ لغدك
+                        </p>
+
+                    </div>
+
+                </header>
+
+                <div class="page-heading">
+
+                    <h1 data-i18n="signupTitle">
+                        إنشاء حساب
+                    </h1>
+
+                    <p data-i18n="signupDescription">
+                        ابدأ رحلتك نحو قرارات مالية أكثر ذكاءً
+                    </p>
+
+                </div>
+
+                <form
+                    id="signupForm"
+                    novalidate
+                >
+
+                    <label
+                        class="field-label"
+                        for="identityInput"
+                        data-i18n="identityLabel"
+                    >
+                        اسم المستخدم أو رقم الهوية
+                    </label>
+
+                    <input
+                        class="field-input"
+                        id="identityInput"
+                        name="identity"
+                        type="text"
+                        autocomplete="username"
+                        placeholder="11xxxxxxxx"
+                    >
+
+                    <p
+                        class="field-error"
+                        id="identityError"
+                        aria-live="polite"
+                    ></p>
+
+                    <label
+                        class="field-label"
+                        for="phoneInput"
+                        data-i18n="phoneLabel"
+                    >
+                        رقم الجوال
+                    </label>
+
+                    <div
+                        class="phone-box"
+                        id="phoneBox"
+                    >
+                        <span>+966</span>
+
+                        <input
+                            id="phoneInput"
+                            name="phone"
+                            type="tel"
+                            inputmode="numeric"
+                            maxlength="9"
+                            autocomplete="tel"
+                            placeholder="5xxxxxxxx"
+                        >
+                    </div>
+
+                    <p
+                        class="field-hint"
+                        data-i18n="phoneHint"
+                    >
+                        أدخل رقم الجوال المرتبط بأبشر
+                    </p>
+
+                    <p
+                        class="field-error"
+                        id="phoneError"
+                        aria-live="polite"
+                    ></p>
+
+                    <label class="check-card">
+
+                        <input
+                            id="termsCheckbox"
+                            type="checkbox"
+                        >
+
+                        <span class="check-ui">
+                            ✓
+                        </span>
+
+                        <span>
+
+                            <span data-i18n="termsStart">
+                                أوافق على
+                            </span>
+
+                            <a
+                                href="#"
+                                data-i18n="termsConditions"
+                            >
+                                الشروط والأحكام
+                            </a>
+
+                            <span data-i18n="termsMiddle">
+                                ، كما أؤكد قراءة وفهم
+                            </span>
+
+                            <a
+                                href="#"
+                                data-i18n="privacyNotice"
+                            >
+                                إشعار الخصوصية
+                            </a>
+
+                        </span>
+
+                    </label>
+
+                    <p
+                        class="field-error"
+                        id="termsError"
+                        aria-live="polite"
+                    ></p>
+
+                    <button
+                        class="primary-button"
+                        id="signupButton"
+                        type="submit"
+                    >
+                        <span data-i18n="signupButton">
+                            إنشاء حساب
+                        </span>
+                    </button>
+
+                </form>
+
+            </div>
+
+            <svg
+                class="waves light-waves"
+                viewBox="0 0 1440 300"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+            >
+                <path
+                    d="M-100 175 C120 45 260 290 500 275 C730 260 830 72 1050 110 C1240 143 1370 285 1540 190"
+                />
+
+                <path
+                    d="M-100 188 C120 58 260 303 500 288 C730 273 830 85 1050 123 C1240 156 1370 298 1540 203"
+                />
+
+                <path
+                    d="M-100 201 C120 71 260 316 500 301 C730 286 830 98 1050 136 C1240 169 1370 311 1540 216"
+                />
+
+                <path
+                    d="M-100 214 C120 84 260 329 500 314 C730 299 830 111 1050 149 C1240 182 1370 324 1540 229"
+                />
+            </svg>
+
+        </section>
+
+
+        <section
+            class="screen light-screen"
+            id="loginScreen"
+            aria-hidden="true"
+        >
+
+            <div class="form-page">
+
+                <header class="small-brand">
+
+                    <div class="small-brand-icon">
+                        <span></span>
+                    </div>
+
+                    <div>
+
+                        <h2 data-i18n="brandName">
+                            نماء
+                        </h2>
+
+                        <p data-i18n="brandTagline">
+                            قراراتك اليوم... نماءٌ لغدك
+                        </p>
+
+                    </div>
+
+                </header>
+
+                <div class="page-heading">
+
+                    <h1 data-i18n="loginTitle">
+                        تسجيل الدخول
+                    </h1>
+
+                    <p data-i18n="loginDescription">
+                        مرحبًا بعودتك! سجّل دخولك لمتابعة رحلتك نحو مستقبل مالي أكثر ذكاءً
+                    </p>
+
+                </div>
+
+                <form
+                    id="loginForm"
+                    novalidate
+                >
+
+                    <label
+                        class="field-label"
+                        for="loginIdentity"
+                        data-i18n="identityLabel"
+                    >
+                        اسم المستخدم أو رقم الهوية
+                    </label>
+
+                    <input
+                        class="field-input"
+                        id="loginIdentity"
+                        name="loginIdentity"
+                        type="text"
+                        autocomplete="username"
+                        placeholder="111xxxxx"
+                    >
+
+                    <p
+                        class="field-error"
+                        id="loginIdentityError"
+                        aria-live="polite"
+                    ></p>
+
+                    <label
+                        class="field-label"
+                        for="loginPassword"
+                        data-i18n="passwordLabel"
+                    >
+                        كلمة المرور
+                    </label>
+
+                    <div
+                        class="password-box"
+                        id="passwordBox"
+                    >
+
+                        <input
+                            id="loginPassword"
+                            name="loginPassword"
+                            type="password"
+                            autocomplete="current-password"
+                            placeholder="**********"
+                        >
+
+                        <button
+                            id="passwordToggle"
+                            type="button"
+                            aria-label="إظهار كلمة المرور"
+                        >
+                            <svg
+                                viewBox="0 0 24 24"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"
+                                />
+
+                                <circle
+                                    cx="12"
+                                    cy="12"
+                                    r="3"
+                                />
+                            </svg>
+                        </button>
+
+                    </div>
+
+                    <p
+                        class="field-error"
+                        id="loginPasswordError"
+                        aria-live="polite"
+                    ></p>
+
+                    <label class="remember-row">
+
+                        <input
+                            id="rememberCheckbox"
+                            type="checkbox"
+                        >
+
+                        <span class="check-ui">
+                            ✓
+                        </span>
+
+                        <span data-i18n="rememberMe">
+                            تذكرني
+                        </span>
+
+                    </label>
+
+                    <div class="login-links">
+
+                        <a
+                            href="#"
+                            id="forgotLink"
+                            data-i18n="forgotPassword"
+                        >
+                            نسيت اسم المستخدم أو كلمة المرور؟
+                        </a>
+
+                        <p>
+
+                            <span data-i18n="openAccount">
+                                فتح حساب أو
+                            </span>
+
+                            <a
+                                href="#"
+                                id="returnSignupLink"
+                                data-i18n="register"
+                            >
+                                تسجيل
+                            </a>
+
+                        </p>
+
+                    </div>
+
+                    <button
+                        class="primary-button"
+                        id="loginSubmit"
+                        type="submit"
+                    >
+                        <span data-i18n="loginButton">
+                            تسجيل الدخول
+                        </span>
+                    </button>
+
+                </form>
+
+            </div>
+
+            <svg
+                class="waves light-waves"
+                viewBox="0 0 1440 300"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+            >
+                <path
+                    d="M-100 175 C120 45 260 290 500 275 C730 260 830 72 1050 110 C1240 143 1370 285 1540 190"
+                />
+
+                <path
+                    d="M-100 188 C120 58 260 303 500 288 C730 273 830 85 1050 123 C1240 156 1370 298 1540 203"
+                />
+
+                <path
+                    d="M-100 201 C120 71 260 316 500 301 C730 286 830 98 1050 136 C1240 169 1370 311 1540 216"
+                />
+
+                <path
+                    d="M-100 214 C120 84 260 329 500 314 C730 299 830 111 1050 149 C1240 182 1370 324 1540 229"
+                />
+            </svg>
+
+        </section>
+
+
+       <!-- =========================================
+     الواجهة الخامسة: إعداد الرحلة المالية
+========================================== -->
+
+<section
+    class="screen light-screen financial-screen"
+    id="financialSetupScreen"
+    aria-hidden="true"
+>
+
+    <div class="financial-page">
+
+        <!-- رأس الواجهة -->
+
+        <header class="financial-hero">
+
+            <div class="financial-copy">
+
+                <h1 data-i18n="financialSetupTitle">
+                    إعداد رحلتك المالية
+                </h1>
+
+                <span class="accent-line"></span>
+
+                <p data-i18n="financialSetupDescription">
+                    لنأخذ لمحة سريعة عن دخلك، مصروفاتك، والتزاماتك لبناء تحليل مالي مخصص لك.
+                </p>
+
+            </div>
+
+
+            <div class="financial-art">
+
+                <img
+                    src="./assets/images/financial-journey.png"
+                    alt="رسم توضيحي للتحليل المالي"
+                    id="financialIllustration"
+                >
+
+            </div>
+
+        </header>
+
+
+        <form
+            id="financialSetupForm"
+            novalidate
+        >
+
+            <!-- الدخل الشهري -->
+
+            <article class="financial-card">
+
+                <div class="financial-info">
+
+                    <div class="card-icon teal">
+
+                        <img
+                            src="./assets/icon/income.png"
+                            alt=""
+                            aria-hidden="true"
+                        >
+
+                    </div>
+
+
+                    <div>
+
+                        <h2 data-i18n="monthlyIncome">
+                            الدخل الشهري
+                        </h2>
+
+                        <p data-i18n="monthlyIncomeHint">
+                            إجمالي دخلك الشهري بعد الخصومات
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="money-box">
+
+                    <span>
+                        SAR
+                    </span>
+
+                    <input
+                        id="monthlyIncomeInput"
+                        name="monthlyIncome"
+                        type="text"
+                        inputmode="numeric"
+                        value=" "
+                        aria-label="الدخل الشهري"
+                    >
+
+                </div>
+
+            </article>
+
+
+            <!-- المصروفات الشهرية -->
+
+            <article class="financial-card">
+
+                <div class="financial-info">
+
+                    <div class="card-icon blue">
+
+                        <img
+                            src="./assets/icon/expenses.png"
+                            alt=""
+                            aria-hidden="true"
+                        >
+
+                    </div>
+
+
+                    <div>
+
+                        <h2 data-i18n="monthlyExpenses">
+                            المصروفات الشهرية
+                        </h2>
+
+                        <p data-i18n="monthlyExpensesHint">
+                            جميع مصروفاتك الأساسية والترفيهية
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="money-box">
+
+                    <span>
+                        SAR
+                    </span>
+
+                    <input
+                        id="monthlyExpensesInput"
+                        name="monthlyExpenses"
+                        type="text"
+                        inputmode="numeric"
+                        value=""
+                        aria-label="المصروفات الشهرية"
+                    >
+
+                </div>
+
+            </article>
+
+
+            <!-- الالتزامات الشهرية -->
+
+            <article class="financial-card">
+
+                <div class="financial-info">
+
+                    <div class="card-icon purple">
+
+                        <img
+                            src="./assets/icon/commitments.png"
+                            alt=""
+                            aria-hidden="true"
+                        >
+
+                    </div>
+
+
+                    <div>
+
+                        <h2 data-i18n="monthlyCommitments">
+                            الالتزامات الشهرية
+                        </h2>
+
+                        <p data-i18n="monthlyCommitmentsHint">
+                            القروض، الإيجار، الفواتير والأقساط
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="money-box">
+
+                    <span>
+                        SAR
+                    </span>
+
+                    <input
+                        id="monthlyCommitmentsInput"
+                        name="monthlyCommitments"
+                        type="text"
+                        inputmode="numeric"
+                        value="3"
+                        aria-label="الالتزامات الشهرية"
+                    >
+
+                </div>
+
+            </article>
+
+
+            <!-- الهدف المالي -->
+
+            <section class="goal-card">
+
+                <header class="goal-header">
+
+                    <div>
+
+                        <h2 data-i18n="financialGoal">
+                            هدفك المالي
+                        </h2>
+
+                        <p data-i18n="financialGoalHint">
+                            اختر ما يصف هدفك المالي الأساسي
+                        </p>
+
+                    </div>
+
+
+                    <div class="card-icon teal">
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                        >
+
+                            <circle
+                                cx="12"
+                                cy="12"
+                                r="8"
+                            />
+
+                            <circle
+                                cx="12"
+                                cy="12"
+                                r="4"
+                            />
+
+                            <path
+                                d="M12 12l7-7"
+                            />
+
+                        </svg>
+
+                    </div>
+
+                </header>
+
+
+                <div class="goal-options">
+
+                    <!-- شراء منزل -->
+
+                    <button
+                        class="goal-option selected"
+                        type="button"
+                        data-goal="home"
+                    >
+
+                        <span class="goal-check">
+                            ✓
+                        </span>
+
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                        >
+
+                            <path
+                                d="M3 11l9-7 9 7
+                                   M5 10v10h14V10
+                                   M9 20v-6h6v6"
+                            />
+
+                        </svg>
+
+
+                        <span data-i18n="goalHome">
+                            شراء منزل
+                        </span>
+
+                    </button>
+
+
+                    <!-- تعليم -->
+
+                    <button
+                        class="goal-option"
+                        type="button"
+                        data-goal="education"
+                    >
+
+                        <span class="goal-check">
+                            ✓
+                        </span>
+
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                        >
+
+                            <path
+                                d="M3 9l9-5 9 5-9 5z
+                                   M7 12v5c3 2 7 2 10 0v-5"
+                            />
+
+                        </svg>
+
+
+                        <span data-i18n="goalEducation">
+                            تعليم
+                        </span>
+
+                    </button>
+
+
+                    <!-- استثمار -->
+
+                    <button
+                        class="goal-option"
+                        type="button"
+                        data-goal="investment"
+                    >
+
+                        <span class="goal-check">
+                            ✓
+                        </span>
+
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                        >
+
+                            <path
+                                d="M4 19h16
+                                   M6 16l4-5 3 3 5-7
+                                   M15 7h3v3"
+                            />
+
+                        </svg>
+
+
+                        <span data-i18n="goalInvestment">
+                            استثمار
+                        </span>
+
+                    </button>
+
+
+                    <!-- أخرى -->
+
+                    <button
+                        class="goal-option"
+                        type="button"
+                        data-goal="other"
+                    >
+
+                        <span class="goal-check">
+                            ✓
+                        </span>
+
+
+                        <span class="dots">
+                            •••
+                        </span>
+
+
+                        <span data-i18n="goalOther">
+                            أخرى
+                        </span>
+
+                    </button>
+
+                </div>
+
+
+                <!-- حقل الهدف الآخر -->
+
+                <div
+                    class="other-goal"
+                    id="otherGoalWrapper"
+                >
+
+                    <label
+                        for="otherGoalInput"
+                        data-i18n="otherGoalLabel"
+                    >
+                        اكتب هدفك المالي
+                    </label>
+
+
+                    <input
+                        id="otherGoalInput"
+                        type="text"
+                        data-i18n-placeholder="otherGoalPlaceholder"
+                        placeholder="مثال: السفر أو شراء سيارة"
+                    >
+
+                </div>
+
+
+                <p
+                    class="field-error"
+                    id="financialError"
+                    aria-live="polite"
+                ></p>
+
+            </section>
+
+
+            <!-- زر تحليل الوضع المالي -->
+
+            <button
+                class="primary-button financial-submit"
+                id="financialSubmitButton"
+                type="submit"
+            >
+
+                <span data-i18n="analyzeFinancialPosition">
+                    تحليل وضعي المالي
+                </span>
+
+            </button>
+
+
+            <p
+                class="privacy-caption"
+                data-i18n="financialPrivacyCaption"
+            >
+                بياناتك آمنة وتُستخدم فقط لإنشاء توصياتك المالية.
+            </p>
+
+        </form>
+
+    </div>
+
+
+    <svg
+        class="waves light-waves financial-waves"
+        viewBox="0 0 1440 300"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+    >
+
+        <path
+            d="M-100 175 C120 45 260 290 500 275 C730 260 830 72 1050 110 C1240 143 1370 285 1540 190"
+        />
+
+        <path
+            d="M-100 188 C120 58 260 303 500 288 C730 273 830 85 1050 123 C1240 156 1370 298 1540 203"
+        />
+
+        <path
+            d="M-100 201 C120 71 260 316 500 301 C730 286 830 98 1050 136 C1240 169 1370 311 1540 216"
+        />
+
+        <path
+            d="M-100 214 C120 84 260 329 500 314 C730 299 830 111 1050 149 C1240 182 1370 324 1540 229"
+        />
+
+    </svg>
+
+</section>
+<!-- =========================================
+     الواجهة السادسة: لوحة التحليل المالي
+========================================== -->
+
+<section
+    class="screen light-screen dashboard-screen"
+    id="dashboardScreen"
+    aria-hidden="true"
+>
+
+    <div class="dashboard-page">
+
+        <!-- الشريط العلوي -->
+
+        <header class="dashboard-topbar">
+
+            <div class="dashboard-actions">
+
+                <button
+                    class="dashboard-icon-button"
+                    id="dashboardMenuButton"
+                    type="button"
+                    aria-label="فتح القائمة"
+                >
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+                        <path d="M4 6h16"></path>
+                        <path d="M4 12h16"></path>
+                        <path d="M4 18h16"></path>
+                    </svg>
+
+                </button>
+
+
+                <button
+                    class="dashboard-icon-button notification-button"
+                    id="dashboardNotificationButton"
+                    type="button"
+                    aria-label="الإشعارات"
+                >
+
+                    <span class="notification-dot"></span>
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+                        <path
+                            d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"
+                        ></path>
+
+                        <path d="M10 21h4"></path>
+                    </svg>
+
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- مقدمة لوحة التحليل -->
+
+        <section class="dashboard-hero">
+
+            <div class="dashboard-hero-copy">
+
+                <p
+                    class="dashboard-welcome"
+                    id="dashboardWelcome"
+                >
+                    👋 أهلًا لينا
+                </p>
+
+                <h1>
+                    نظرة على وضعك المالي
+                </h1>
+
+                <p>
+                    رؤى ذكية مبنية على بياناتك تساعدك على اتخاذ قرارات مالية أفضل.
+                </p>
+
+            </div>
+
+
+            <div class="dashboard-hero-art">
+
+                <img
+                    src="./assets/images/dashboard-hero.png"
+                    alt="رسم توضيحي للتحليل المالي"
+                    id="dashboardHeroImage"
+                >
+
+            </div>
+
+        </section>
+
+
+        <!-- البطاقات المالية المختصرة -->
+
+        <section class="summary-grid">
+
+            <!-- الدخل الشهري -->
+
+            <article class="summary-card">
+
+                <div class="summary-card-icon income-summary-icon">
+
+                    <img
+                        src="./assets/icon/income.png"
+                        alt=""
+                        aria-hidden="true"
+                    >
+
+                </div>
+
+                <p class="summary-label">
+                    الدخل الشهري
+                </p>
+
+                <div class="summary-value-row">
+
+                    <strong id="dashboardIncome">
+                        0
+                    </strong>
+
+                    <span>
+                        SAR
+                    </span>
+
+                </div>
+
+                <p
+                    class="summary-note"
+                    id="dashboardIncomeNote"
+                >
+                    لا تغيير عن الشهر الماضي
+                </p>
+
+            </article>
+
+
+            <!-- المصروفات الشهرية -->
+
+            <article class="summary-card">
+
+                <div class="summary-card-icon expense-summary-icon">
+
+                    <img
+                        src="./assets/icon/expenses.png"
+                        alt=""
+                        aria-hidden="true"
+                    >
+
+                </div>
+
+                <p class="summary-label">
+                    المصروفات الشهرية
+                </p>
+
+                <div class="summary-value-row">
+
+                    <strong id="dashboardExpenses">
+                        0
+                    </strong>
+
+                    <span>
+                        SAR
+                    </span>
+
+                </div>
+
+                <p
+                    class="summary-note danger-note"
+                    id="expensesComparison"
+                >
+                    مقارنة بالشهر الماضي
+                </p>
+
+            </article>
+
+
+            <!-- معدل الادخار -->
+
+            <article class="summary-card">
+
+                <div class="summary-card-icon saving-summary-icon">
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+                        <path d="M5 19L19 5"></path>
+                        <path d="M11 5h8v8"></path>
+                    </svg>
+
+                </div>
+
+                <p class="summary-label">
+                    معدل الادخار
+                </p>
+
+                <div class="summary-value-row">
+
+                    <strong id="dashboardSavingRate">
+                        0
+                    </strong>
+
+                    <span>
+                        %
+                    </span>
+
+                </div>
+
+                <p class="summary-note">
+                    من دخلك الشهري
+                </p>
+
+            </article>
+
+
+            <!-- التقدم نحو الهدف -->
+
+            <article class="summary-card">
+
+                <div class="summary-card-icon goal-summary-icon">
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+                        <circle
+                            cx="12"
+                            cy="12"
+                            r="8"
+                        ></circle>
+
+                        <circle
+                            cx="12"
+                            cy="12"
+                            r="4"
+                        ></circle>
+
+                        <path d="M12 12L19 5"></path>
+                    </svg>
+
+                </div>
+
+                <p class="summary-label">
+                    التقدم نحو الهدف
+                </p>
+
+                <div class="summary-value-row">
+
+                    <strong id="dashboardGoalProgress">
+                        0
+                    </strong>
+
+                    <span>
+                        %
+                    </span>
+
+                </div>
+
+                <div class="summary-progress">
+
+                    <span id="goalProgressBar"></span>
+
+                </div>
+
+                <p
+                    class="summary-note"
+                    id="dashboardGoalAmount"
+                >
+                    0 SAR
+                </p>
+
+            </article>
+
+        </section>
+
+
+        <!-- بطاقة الرصيد المتاح -->
+
+        <section class="balance-card">
+
+            <div class="balance-card-content">
+
+                <div class="balance-details">
+
+                    <p class="balance-label">
+
+                        الرصيد المتاح
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                        >
+                            <path
+                                d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"
+                            ></path>
+
+                            <circle
+                                cx="12"
+                                cy="12"
+                                r="3"
+                            ></circle>
+                        </svg>
+
+                    </p>
+
+                    <div class="balance-value-row">
+
+                        <strong id="availableBalance">
+                            0
+                        </strong>
+
+                        <span>
+                            SAR
+                        </span>
+
+                    </div>
+
+                    <p
+                        class="balance-change"
+                        id="balanceChange"
+                    >
+                        جاري تحليل وضعك المالي
+                    </p>
+
+                </div>
+
+
+                <label class="period-select-wrapper">
+
+                    <select
+                        id="dashboardPeriodSelect"
+                        aria-label="اختيار فترة الرسم"
+                    >
+
+                        <option value="1">
+                            هذا الشهر
+                        </option>
+
+                        <option value="6">
+                            آخر 6 أشهر
+                        </option>
+
+                        <option
+                            value="12"
+                            selected
+                        >
+                            هذا العام
+                        </option>
+
+                    </select>
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                    >
+                        <path d="M7 10l5 5 5-5"></path>
+                    </svg>
+
+                </label>
+
+            </div>
+
+
+            <div class="balance-chart-wrapper">
+
+                <canvas
+                    id="balanceLineChart"
+                    role="img"
+                    aria-label="رسم تفاعلي للرصيد المالي"
+                ></canvas>
+
+            </div>
+
+        </section>
+
+
+        <!-- تحليل نمط الإنفاق -->
+
+        <section class="spending-analysis-card">
+
+            <header class="analysis-card-heading">
+
+                <h2>
+                    تحليل نمط الإنفاق
+                </h2>
+
+                <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                >
+                    <path d="M4 18V9"></path>
+                    <path d="M10 18V5"></path>
+                    <path d="M16 18v-7"></path>
+                    <path d="M22 18V3"></path>
+                </svg>
+
+            </header>
+
+
+            <div class="spending-analysis-layout">
+
+                <!-- الرسم الدائري -->
+
+                <div class="donut-chart-wrapper">
+
+                    <canvas
+                        id="spendingDonutChart"
+                        role="img"
+                        aria-label="رسم دائري تفاعلي لتحليل المصروفات"
+                    ></canvas>
+
+                    <div class="donut-center">
+
+                        <strong id="donutTotal">
+                            0
+                        </strong>
+
+                        <span>
+                            SAR
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- تصنيفات الإنفاق -->
+
+                <div class="category-analysis-grid">
+
+                    <!-- الاحتياجات الأساسية -->
+
+                    <article class="category-analysis-card needs-category">
+
+                        <div class="category-title-row">
+
+                            <span class="category-icon">
+
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    aria-hidden="true"
+                                >
+                                    <path d="M4 6h16l-2 10H6z"></path>
+
+                                    <circle
+                                        cx="8"
+                                        cy="20"
+                                        r="1"
+                                    ></circle>
+
+                                    <circle
+                                        cx="17"
+                                        cy="20"
+                                        r="1"
+                                    ></circle>
+                                </svg>
+
+                            </span>
+
+                            <div>
+
+                                <h3>
+                                    الاحتياجات الأساسية
+                                </h3>
+
+                                <strong id="needsPercentage">
+                                    0%
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                        <ul>
+                            <li>الغذاء</li>
+                            <li>المواصلات</li>
+                            <li>الصحة</li>
+                            <li>السكن</li>
+                        </ul>
+
+                    </article>
+
+
+                    <!-- الكماليات -->
+
+                    <article class="category-analysis-card luxury-category">
+
+                        <div class="category-title-row">
+
+                            <span class="category-icon">
+
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    aria-hidden="true"
+                                >
+                                    <path d="M6 8h12l1 12H5z"></path>
+
+                                    <path
+                                        d="M9 8a3 3 0 0 1 6 0"
+                                    ></path>
+                                </svg>
+
+                            </span>
+
+                            <div>
+
+                                <h3>
+                                    كماليات
+                                </h3>
+
+                                <strong id="luxuryPercentage">
+                                    0%
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                        <ul>
+                            <li>المطاعم</li>
+                            <li>التسوق</li>
+                            <li>الترفيه</li>
+                            <li>الهدايا</li>
+                        </ul>
+
+                    </article>
+
+
+                    <!-- الالتزامات المالية -->
+
+                    <article class="category-analysis-card commitment-category">
+
+                        <div class="category-title-row">
+
+                            <span class="category-icon">
+
+                                <img
+                                    src="./assets/icon/commitments.png"
+                                    alt=""
+                                    aria-hidden="true"
+                                >
+
+                            </span>
+
+                            <div>
+
+                                <h3>
+                                    التزامات مالية
+                                </h3>
+
+                                <strong id="commitmentPercentage">
+                                    0%
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                        <ul>
+                            <li>الإيجار</li>
+                            <li>القروض</li>
+                            <li>الفواتير</li>
+                            <li>الأقساط</li>
+                        </ul>
+
+                    </article>
+
+
+                    <!-- النمو والعطاء -->
+
+                    <article class="category-analysis-card growth-category">
+
+                        <div class="category-title-row">
+
+                            <span class="category-icon">
+
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    aria-hidden="true"
+                                >
+                                    <path
+                                        d="M12 21c4-3 7-7 7-12-5 0-8 2-9 6"
+                                    ></path>
+
+                                    <path
+                                        d="M12 21c-4-2-7-5-7-10 5 0 8 2 9 6"
+                                    ></path>
+                                </svg>
+
+                            </span>
+
+                            <div>
+
+                                <h3>
+                                    نمو وعطاء
+                                </h3>
+
+                                <strong id="growthPercentage">
+                                    0%
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                        <ul>
+                            <li>التبرعات</li>
+                            <li>الأوقاف</li>
+                            <li>التعليم</li>
+                            <li>التطوير</li>
+                        </ul>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- زر تحليل السلوك -->
+
+        <button
+            class="primary-button behavior-analysis-button"
+            id="behaviorAnalysisButton"
+            type="button"
+        >
+
+            <span>
+                تحليل السلوك المالي
+            </span>
+
+        </button>
+
+    </div>
+
+
+    <!-- موجات أسفل الواجهة -->
+
+    <svg
+        class="waves light-waves dashboard-waves"
+        viewBox="0 0 1440 300"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+    >
+
+        <path
+            d="M-100 175 C120 45 260 290 500 275 C730 260 830 72 1050 110 C1240 143 1370 285 1540 190"
+        ></path>
+
+        <path
+            d="M-100 188 C120 58 260 303 500 288 C730 273 830 85 1050 123 C1240 156 1370 298 1540 203"
+        ></path>
+
+        <path
+            d="M-100 201 C120 71 260 316 500 301 C730 286 830 98 1050 136 C1240 169 1370 311 1540 216"
+        ></path>
+
+        <path
+            d="M-100 214 C120 84 260 329 500 314 C730 299 830 111 1050 149 C1240 182 1370 324 1540 229"
+        ></path>
+
+    </svg>
+
+</section>
+
+
+        <div
+            class="qr-modal"
+            id="qrModal"
+            aria-hidden="true"
+        >
+
+            <button
+                class="qr-overlay"
+                id="qrOverlay"
+                type="button"
+                aria-label="إغلاق"
+            ></button>
+
+            <section class="qr-dialog">
+
+                <button
+                    class="qr-close"
+                    id="qrCloseButton"
+                    type="button"
+                    aria-label="إغلاق"
+                >
+                    ×
+                </button>
+
+                <h2 data-i18n="qrTitle">
+                    مسح رمز QR
+                </h2>
+
+                <p data-i18n="qrDescription">
+                    وجّه الكاميرا نحو رمز QR
+                </p>
+
+                <div class="qr-camera-box">
+
+                    <video
+                        id="qrVideo"
+                        autoplay
+                        muted
+                        playsinline
+                    ></video>
+
+                    <div class="qr-frame"></div>
+
+                    <p id="qrStatus">
+                        جاري تشغيل الكاميرا...
+                    </p>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

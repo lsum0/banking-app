@@ -1,0 +1,389 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+
+/* Import the original Namaa styles */
+@import '@assets/style_1784204116188.css';
+
+/* Override font to use Cairo as fallback */
+body {
+  font-family: "Bahij", "Cairo", Tahoma, Arial, sans-serif;
+}
+
+/* =====================================================
+   شاشة التنبؤ المالي - الأنماط الجديدة
+===================================================== */
+
+.prediction-screen {
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: radial-gradient(circle at 80% 8%, rgba(92,123,204,0.07), transparent 30%), var(--bg);
+  color: var(--text);
+}
+
+.prediction-page {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 1180px);
+  min-height: 100%;
+  margin: 0 auto;
+  padding: 90px 34px 280px;
+}
+
+/* ------- الشريط العلوي للتنبؤ ------- */
+.pred-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 36px;
+}
+.pred-back-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--navy);
+  font-size: 16px;
+  font-weight: 700;
+  box-shadow: 0 4px 12px var(--shadow);
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+.pred-back-btn:hover { transform: translateY(-2px); }
+.pred-back-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+/* ------- ترويسة شاشة التنبؤ ------- */
+.pred-hero {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  align-items: center;
+  gap: 40px;
+  margin-bottom: 36px;
+  opacity: 0;
+  transform: translateY(24px);
+}
+.screen.loaded .pred-hero {
+  animation: pred-slide-up 0.7s cubic-bezier(0.22,1,0.36,1) 0.1s both;
+}
+.pred-hero-copy { text-align: right; }
+.pred-hero-copy h1 {
+  color: var(--text);
+  font-size: clamp(38px,4.5vw,62px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+.pred-hero-copy .accent-line { margin: 10px 0 16px auto; }
+.pred-hero-copy p { color: var(--muted); font-size: clamp(17px,1.8vw,24px); line-height: 1.8; }
+.pred-hero-art { display: grid; place-items: center; }
+.pred-hero-art svg { width: 100%; max-width: 240px; animation: pred-art-float 5.5s ease-in-out infinite; filter: drop-shadow(0 16px 24px rgba(23,47,104,0.18)); }
+
+@keyframes pred-art-float {
+  0%,100% { transform: translateY(0) rotate(-0.5deg); }
+  50% { transform: translateY(-10px) rotate(0.8deg); }
+}
+
+/* ------- تبويبات الفترة ------- */
+.period-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 28px;
+  opacity: 0;
+  transform: translateY(16px);
+}
+.screen.loaded .period-tabs {
+  animation: pred-slide-up 0.6s cubic-bezier(0.22,1,0.36,1) 0.2s both;
+}
+.period-tab {
+  flex: 1;
+  padding: 12px 18px;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  transition: all 200ms ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+}
+.period-tab:hover { border-color: rgba(35,184,174,0.4); color: var(--navy); }
+.period-tab.active {
+  background: linear-gradient(145deg,#172f68,#0f2254);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(23,47,104,0.22);
+}
+
+/* ------- بطاقات الملخص ------- */
+.pred-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 18px;
+  margin-bottom: 32px;
+  opacity: 0;
+  transform: translateY(20px);
+}
+.screen.loaded .pred-summary-grid {
+  animation: pred-slide-up 0.65s cubic-bezier(0.22,1,0.36,1) 0.28s both;
+}
+.pred-sum-card {
+  position: relative;
+  padding: 22px 20px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--bg);
+  box-shadow: 0 8px 22px var(--shadow);
+  overflow: hidden;
+  transition: background-color 300ms ease, border-color 300ms ease, box-shadow 300ms ease, transform 200ms ease;
+}
+.pred-sum-card:hover { transform: translateY(-2px); box-shadow: 0 14px 32px var(--shadow); }
+.pred-sum-card.navy-card {
+  background: linear-gradient(145deg,#172f68,#0f2254);
+  border-color: transparent;
+  color: #ffffff;
+}
+.pred-sum-card.navy-card .pred-card-label { color: rgba(255,255,255,0.72); }
+.pred-sum-card.navy-card .pred-card-value { color: #ffffff; }
+.pred-card-label { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 12px; line-height: 1.5; }
+.pred-card-value { font-size: 28px; font-weight: 700; color: var(--text); line-height: 1.1; }
+.pred-card-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  margin-top: 8px; padding: 4px 10px;
+  border-radius: 8px; font-size: 13px; font-weight: 700;
+}
+.pred-card-badge.green { background: rgba(35,184,174,0.15); color: #18a99e; }
+.pred-card-badge.navy-card .pred-card-badge { background: rgba(255,255,255,0.18); color: #ffffff; }
+.pred-card-sub { font-size: 14px; color: var(--muted); margin-top: 8px; }
+
+/* دائرة التقدم */
+.pred-goal-ring { position: relative; width: 68px; height: 68px; margin: 8px auto 0; }
+.pred-goal-ring svg { transform: rotate(-90deg); }
+.pred-goal-ring-bg { fill: none; stroke: var(--border); stroke-width: 5; }
+.pred-goal-ring-fill { fill: none; stroke: var(--teal); stroke-width: 5; stroke-linecap: round; transition: stroke-dashoffset 1s ease; }
+.pred-goal-pct {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 700; color: var(--text);
+}
+
+/* شارة التصنيف */
+.pred-rating-badge {
+  display: inline-block; margin-top: 10px;
+  padding: 6px 16px; border-radius: 10px;
+  font-size: 16px; font-weight: 700;
+}
+.pred-rating-badge.excellent { background: rgba(35,184,174,0.12); color: #15a89e; }
+.pred-rating-badge.good { background: rgba(86,145,225,0.12); color: #4070c0; }
+.pred-rating-badge.weak { background: rgba(220,80,80,0.1); color: #cc4444; }
+
+/* ------- بطاقة التنبؤ الرئيسية ------- */
+.forecast-card {
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  background: var(--bg);
+  box-shadow: 0 12px 36px var(--shadow);
+  overflow: hidden;
+  margin-bottom: 28px;
+  opacity: 0;
+  transform: translateY(22px);
+  transition: background-color 300ms ease, border-color 300ms ease;
+}
+.screen.loaded .forecast-card {
+  animation: pred-slide-up 0.7s cubic-bezier(0.22,1,0.36,1) 0.38s both;
+}
+.forecast-card-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 24px 28px 0;
+}
+.forecast-card-title { font-size: 22px; font-weight: 700; color: var(--text); }
+
+/* اختيارات الاستثمار */
+.invest-selectors {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+}
+.invest-col {
+  padding: 22px 28px;
+}
+.invest-col:first-child { border-left: 1px solid var(--border); }
+html[dir="ltr"] .invest-col:first-child { border-left: none; border-right: 1px solid var(--border); }
+.invest-col-title { font-size: 15px; font-weight: 700; color: var(--muted); margin-bottom: 14px; text-align: right; }
+.invest-options { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.invest-opt {
+  padding: 10px 18px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--navy);
+  font-size: 16px; font-weight: 700;
+  cursor: pointer;
+  transition: all 180ms ease;
+}
+.invest-opt:hover { border-color: rgba(35,184,174,0.5); }
+.invest-opt.selected {
+  background: linear-gradient(145deg,#172f68,#0f2254);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(23,47,104,0.25);
+}
+
+/* حقل المبلغ المخصص */
+.custom-invest-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 16px 28px;
+  border-bottom: 1px solid var(--border);
+}
+.custom-invest-label { font-size: 15px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.custom-invest-input {
+  flex: 1;
+  height: 46px;
+  padding: 0 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 18px; font-weight: 500;
+  text-align: left;
+  direction: ltr;
+  outline: none;
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+.custom-invest-input:focus {
+  border-color: rgba(35,184,174,0.65);
+  box-shadow: 0 0 0 4px rgba(35,184,174,0.10);
+}
+
+/* القسم الخاص بالمخطط */
+.forecast-chart-section { padding: 20px 28px 24px; }
+.forecast-chart-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 18px;
+}
+.forecast-chart-title { font-size: 18px; font-weight: 700; color: var(--text); }
+.forecast-period-select {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--navy);
+  font-size: 15px; font-weight: 600;
+  outline: none;
+  cursor: pointer;
+}
+.forecast-chart-wrap { position: relative; height: 240px; margin-bottom: 14px; }
+.forecast-chart-note {
+  text-align: center;
+  font-size: 14px; font-weight: 600;
+  color: var(--muted);
+  padding-top: 8px;
+}
+.forecast-chart-note strong { color: var(--teal); font-size: 16px; }
+
+/* رفع ملف الإكسل */
+.excel-upload-section {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 28px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.excel-upload-info { display: flex; align-items: center; gap: 12px; }
+.excel-upload-icon {
+  width: 44px; height: 44px;
+  display: grid; place-items: center;
+  border-radius: 12px;
+  background: rgba(35,184,174,0.12);
+  color: var(--teal);
+  font-size: 22px;
+}
+.excel-upload-text h4 { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+.excel-upload-text p { font-size: 12px; color: var(--muted); }
+.excel-upload-btn {
+  padding: 10px 22px;
+  border: 1.5px solid var(--teal);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--teal);
+  font-size: 15px; font-weight: 700;
+  cursor: pointer;
+  transition: all 180ms ease;
+}
+.excel-upload-btn:hover { background: rgba(35,184,174,0.08); }
+.excel-upload-btn.has-file { background: rgba(35,184,174,0.12); }
+
+/* زر خطة الاستثمار */
+.pred-cta-btn {
+  width: 100%;
+  min-height: 80px;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  border: 0;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #23b8ae, #1aa099);
+  color: #ffffff;
+  font-size: 22px; font-weight: 700;
+  box-shadow: 0 8px 0 #17827e, 0 16px 28px rgba(35,184,174,0.28);
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+  opacity: 0;
+  transform: translateY(22px);
+}
+.screen.loaded .pred-cta-btn {
+  animation: pred-slide-up 0.65s cubic-bezier(0.22,1,0.36,1) 0.5s both;
+}
+.pred-cta-btn:hover { filter: brightness(1.05); transform: translateY(-1px); }
+.pred-cta-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 4px 0 #17827e, 0 8px 16px rgba(35,184,174,0.2);
+}
+.pred-cta-btn svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ------- مؤشر تحميل الإكسل ------- */
+.excel-loading {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 14px; color: var(--teal); font-weight: 600;
+}
+.excel-spinner {
+  width: 18px; height: 18px;
+  border: 2px solid rgba(35,184,174,0.3);
+  border-top-color: var(--teal);
+  border-radius: 50%;
+  animation: button-loader-spin 600ms linear infinite;
+}
+
+/* ------- Animation keyframes ------- */
+@keyframes pred-slide-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ------- استجابة الجوال ------- */
+@media (max-width: 720px) {
+  .prediction-page { padding: 80px 16px 200px; }
+  .pred-hero { grid-template-columns: 1fr; gap: 20px; }
+  .pred-hero-art { display: none; }
+  .pred-summary-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .pred-sum-card { padding: 18px 16px; }
+  .pred-card-value { font-size: 22px; }
+  .invest-selectors { grid-template-columns: 1fr; }
+  .invest-col:first-child { border-left: none; border-bottom: 1px solid var(--border); }
+  .forecast-card-head { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .excel-upload-section { padding: 14px 16px; }
+  .period-tabs { gap: 6px; }
+  .period-tab { font-size: 15px; padding: 10px 8px; }
+  .pred-hero-copy h1 { font-size: 34px; }
+}
+
+@media (max-width: 480px) {
+  .pred-summary-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ------- الشاشة الكاملة ------- */
+@media (min-width: 1500px) {
+  .prediction-page { width: min(100%, 1100px); }
+}
