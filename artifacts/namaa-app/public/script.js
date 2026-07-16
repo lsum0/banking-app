@@ -1150,9 +1150,9 @@ document.addEventListener("DOMContentLoaded", function () {
     function resetOtpInputs() {
         otpInputs.forEach(function (input) {
             input.value = "";
-            input.classList.remove("filled");
+            input.classList.remove("filled", "success");
         });
-        otpError.textContent = "";
+        updateOtpProgress();
     }
 
 
