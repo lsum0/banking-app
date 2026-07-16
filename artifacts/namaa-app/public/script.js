@@ -1108,7 +1108,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 openScreen(
                     otpScreen,
                     signupScreen,
-                    signupCommercialReg
+                    signupIdNumber
                 );
 
             }, 900);
@@ -1476,7 +1476,7 @@ document.addEventListener("DOMContentLoaded", function () {
             openScreen(
                 loginScreen,
                 signupScreen,
-                signupCommercialReg
+                signupIdNumber
             );
 
         }
