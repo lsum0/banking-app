@@ -544,6 +544,123 @@
 
 
         <!-- ═══════════════════════════════════════
+             شاشة تسجيل الدخول (قبل OTP)
+        ═══════════════════════════════════════ -->
+        <section
+            class="screen light-screen"
+            id="loginEntryScreen"
+            aria-hidden="true"
+        >
+
+            <div class="form-page">
+
+                <header class="small-brand">
+                    <div class="small-brand-icon">
+                        <span></span>
+                    </div>
+                    <div>
+                        <h2 data-i18n="brandName">نماء</h2>
+                        <p data-i18n="brandTagline">قراراتك اليوم... نماءٌ لغدك</p>
+                    </div>
+                </header>
+
+                <div class="page-heading">
+                    <h1>تسجيل الدخول</h1>
+                    <p>أدخل بياناتك للمتابعة</p>
+                </div>
+
+                <form id="loginEntryForm" novalidate>
+
+                    <label class="reg-label" for="leCommercialReg">
+                        رقم السجل التجاري
+                    </label>
+                    <input
+                        class="reg-input"
+                        id="leCommercialReg"
+                        name="commercialReg"
+                        type="text"
+                        inputmode="numeric"
+                        placeholder="13xxxxxxxx"
+                        autocomplete="off"
+                        maxlength="10"
+                    >
+
+                    <label class="reg-label" for="leIdNumber">
+                        رقم هوية المفوض
+                    </label>
+                    <input
+                        class="reg-input"
+                        id="leIdNumber"
+                        name="idNumber"
+                        type="text"
+                        inputmode="numeric"
+                        placeholder="1xxxxxxxxx"
+                        autocomplete="off"
+                        maxlength="10"
+                    >
+
+                    <label class="reg-label" for="lePassword">
+                        كلمة السر
+                    </label>
+                    <div class="reg-pass-wrap" id="lePasswordWrap">
+                        <input
+                            class="reg-pass-input"
+                            id="lePassword"
+                            name="password"
+                            type="password"
+                            placeholder="••••••••"
+                            autocomplete="current-password"
+                        >
+                        <button
+                            class="reg-pass-toggle"
+                            id="lePassToggle"
+                            type="button"
+                            aria-label="إظهار كلمة السر"
+                        >
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                                <line class="eye-slash" x1="2" y1="2" x2="22" y2="22"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <label class="remember-row" style="margin-top: 28px;">
+                        <input id="leRememberMe" type="checkbox">
+                        <span class="check-ui">✓</span>
+                        <span>تذكرني</span>
+                    </label>
+
+                    <p class="field-error" id="leError" aria-live="polite"></p>
+
+                    <button
+                        class="primary-button reg-submit"
+                        id="loginEntryButton"
+                        type="submit"
+                    >
+                        التالي
+                    </button>
+
+                </form>
+
+            </div>
+
+            <svg
+                class="waves light-waves"
+                viewBox="0 0 1440 300"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+            >
+                <path d="M-100 175 C120 45 260 290 500 275 C730 260 830 72 1050 110 C1240 143 1370 285 1540 190"/>
+                <path d="M-100 188 C120 58 260 303 500 288 C730 273 830 85 1050 123 C1240 156 1370 298 1540 203"/>
+                <path d="M-100 201 C120 71 260 316 500 301 C730 286 830 98 1050 136 C1240 169 1370 311 1540 216"/>
+                <path d="M-100 214 C120 84 260 329 500 314 C730 299 830 111 1050 149 C1240 182 1370 324 1540 229"/>
+            </svg>
+
+        </section>
+
+
+        <!-- ═══════════════════════════════════════
              شاشة التحقق OTP
         ═══════════════════════════════════════ -->
         <section

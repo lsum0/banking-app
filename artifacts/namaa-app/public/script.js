@@ -128,6 +128,34 @@ document.addEventListener("DOMContentLoaded", function () {
     const termsCheckbox =
         getElement("termsCheckbox");
 
+    /* ── شاشة تسجيل الدخول (قبل OTP) ── */
+    const loginEntryScreen =
+        getElement("loginEntryScreen");
+
+    const loginEntryForm =
+        getElement("loginEntryForm");
+
+    const leCommercialReg =
+        getElement("leCommercialReg");
+
+    const leIdNumber =
+        getElement("leIdNumber");
+
+    const lePassword =
+        getElement("lePassword");
+
+    const lePasswordWrap =
+        getElement("lePasswordWrap");
+
+    const lePassToggle =
+        getElement("lePassToggle");
+
+    const leError =
+        getElement("leError");
+
+    const loginEntryButton =
+        getElement("loginEntryButton");
+
     const signupButton =
         getElement("signupButton");
 
@@ -1406,14 +1434,77 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 openScreen(
                     signupScreen,
-                    verifyScreen,
-                    otpInputs[0]
+                    loginEntryScreen,
+                    leCommercialReg
                 );
 
             }, 1000);
 
         }
     );
+
+
+    /* =========================================
+       شاشة تسجيل الدخول (قبل OTP)
+    ========================================= */
+
+    lePassToggle.addEventListener("click", function () {
+        const hidden = lePassword.type === "password";
+        lePassword.type = hidden ? "text" : "password";
+        lePassToggle.classList.toggle("showing", hidden);
+    });
+
+
+    loginEntryForm.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        leError.textContent = "";
+        let valid = true;
+
+        if (!leCommercialReg.value.trim()) {
+            leCommercialReg.classList.add("invalid");
+            valid = false;
+        } else {
+            leCommercialReg.classList.remove("invalid");
+        }
+
+        if (!leIdNumber.value.trim()) {
+            leIdNumber.classList.add("invalid");
+            valid = false;
+        } else {
+            leIdNumber.classList.remove("invalid");
+        }
+
+        if (!lePassword.value) {
+            lePasswordWrap.classList.add("invalid");
+            valid = false;
+        } else {
+            lePasswordWrap.classList.remove("invalid");
+        }
+
+        if (!valid) { return; }
+
+        loginEntryButton.classList.add("loading");
+        loginEntryButton.disabled = true;
+
+        window.setTimeout(function () {
+
+            loginEntryButton.classList.remove("loading");
+            loginEntryButton.disabled = false;
+
+            resetOtpInputs();
+            startOtpCountdown();
+
+            openScreen(
+                loginEntryScreen,
+                verifyScreen,
+                otpInputs[0]
+            );
+
+        }, 900);
+
+    });
 
 
     /* =========================================
