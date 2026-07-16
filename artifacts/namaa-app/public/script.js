@@ -107,17 +107,23 @@ document.addEventListener("DOMContentLoaded", function () {
     const signupForm =
         getElement("signupForm");
 
-    const signupCommercialReg =
-        getElement("signupCommercialReg");
+    const signupIdNumber =
+        getElement("signupIdNumber");
 
-    const signupBusinessName =
-        getElement("signupBusinessName");
+    const signupJobTitle =
+        getElement("signupJobTitle");
 
-    const signupTaxNumber =
-        getElement("signupTaxNumber");
+    const signupPassword =
+        getElement("signupPassword");
 
-    const signupEmail =
-        getElement("signupEmail");
+    const signupConfirmPassword =
+        getElement("signupConfirmPassword");
+
+    const signupPassToggle =
+        getElement("signupPassToggle");
+
+    const signupConfirmPassToggle =
+        getElement("signupConfirmPassToggle");
 
     const termsCheckbox =
         getElement("termsCheckbox");
@@ -1313,6 +1319,20 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
 
+    /* ── toggle كلمة المرور — الشاشة الثالثة ── */
+    signupPassToggle.addEventListener("click", function () {
+        const hidden = signupPassword.type === "password";
+        signupPassword.type = hidden ? "text" : "password";
+        signupPassToggle.classList.toggle("showing", hidden);
+    });
+
+    signupConfirmPassToggle.addEventListener("click", function () {
+        const hidden = signupConfirmPassword.type === "password";
+        signupConfirmPassword.type = hidden ? "text" : "password";
+        signupConfirmPassToggle.classList.toggle("showing", hidden);
+    });
+
+
     signupForm.addEventListener(
         "submit",
         function (event) {
@@ -1323,37 +1343,49 @@ document.addEventListener("DOMContentLoaded", function () {
 
             let valid = true;
 
-            if (!signupCommercialReg.value.trim()) {
-                signupCommercialReg.classList.add("invalid");
+            /* رقم الهوية */
+            if (!signupIdNumber.value.trim()) {
+                signupIdNumber.classList.add("invalid");
                 valid = false;
             } else {
-                signupCommercialReg.classList.remove("invalid");
+                signupIdNumber.classList.remove("invalid");
             }
 
-            if (!signupBusinessName.value.trim()) {
-                signupBusinessName.classList.add("invalid");
+            /* المنصب الوظيفي */
+            if (!signupJobTitle.value.trim()) {
+                signupJobTitle.classList.add("invalid");
                 valid = false;
             } else {
-                signupBusinessName.classList.remove("invalid");
+                signupJobTitle.classList.remove("invalid");
             }
 
-            if (!signupTaxNumber.value.trim()) {
-                signupTaxNumber.classList.add("invalid");
+            /* كلمة المرور */
+            const pwWrap  = signupPassword.closest(".reg-pass-wrap");
+            const cpwWrap = signupConfirmPassword.closest(".reg-pass-wrap");
+
+            if (!signupPassword.value) {
+                pwWrap.classList.add("invalid");
                 valid = false;
             } else {
-                signupTaxNumber.classList.remove("invalid");
+                pwWrap.classList.remove("invalid");
             }
 
-            if (!signupEmail.value.trim()) {
-                signupEmail.classList.add("invalid");
+            if (!signupConfirmPassword.value) {
+                cpwWrap.classList.add("invalid");
+                valid = false;
+            } else if (signupConfirmPassword.value !== signupPassword.value) {
+                cpwWrap.classList.add("invalid");
+                termsError.textContent = "كلمتا المرور غير متطابقتين";
                 valid = false;
             } else {
-                signupEmail.classList.remove("invalid");
+                cpwWrap.classList.remove("invalid");
             }
 
             if (!termsCheckbox.checked) {
-                termsError.textContent =
-                    translations[currentLanguage].termsError;
+                if (!termsError.textContent) {
+                    termsError.textContent =
+                        translations[currentLanguage].termsError;
+                }
                 valid = false;
             }
 

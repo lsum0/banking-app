@@ -399,57 +399,87 @@
                     novalidate
                 >
 
-                    <label class="reg-label" for="signupCommercialReg">
-                        رقم السجل التجاري
+                    <label class="reg-label" for="signupIdNumber">
+                        رقم الهوية
                     </label>
 
                     <input
                         class="reg-input"
-                        id="signupCommercialReg"
-                        name="commercialReg"
+                        id="signupIdNumber"
+                        name="idNumber"
                         type="text"
                         inputmode="numeric"
-                        placeholder="13xxxxxxxx"
+                        placeholder="1xxxxxxxxx"
                         autocomplete="off"
+                        maxlength="10"
                     >
 
-                    <label class="reg-label" for="signupBusinessName">
-                        الاسم التجاري
+                    <label class="reg-label" for="signupJobTitle">
+                        المنصب الوظيفي
                     </label>
 
                     <input
                         class="reg-input"
-                        id="signupBusinessName"
-                        name="businessName"
+                        id="signupJobTitle"
+                        name="jobTitle"
                         type="text"
-                        placeholder="Namma..."
+                        placeholder="مثال: مدير مالي"
+                        autocomplete="organization-title"
                     >
 
-                    <label class="reg-label" for="signupTaxNumber">
-                        الرقم الضريبي
+                    <label class="reg-label" for="signupPassword">
+                        تعيين كلمة المرور
                     </label>
 
-                    <input
-                        class="reg-input"
-                        id="signupTaxNumber"
-                        name="taxNumber"
-                        type="text"
-                        inputmode="numeric"
-                        placeholder="310123456700003"
-                    >
+                    <div class="reg-pass-wrap">
+                        <input
+                            class="reg-pass-input"
+                            id="signupPassword"
+                            name="password"
+                            type="password"
+                            placeholder="••••••••"
+                            autocomplete="new-password"
+                        >
+                        <button
+                            class="reg-pass-toggle"
+                            id="signupPassToggle"
+                            type="button"
+                            aria-label="إظهار كلمة المرور"
+                        >
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                                <line class="eye-slash" x1="2" y1="2" x2="22" y2="22"/>
+                            </svg>
+                        </button>
+                    </div>
 
-                    <label class="reg-label" for="signupEmail">
-                        البريد الإلكتروني للشركة
+                    <label class="reg-label" for="signupConfirmPassword">
+                        إعادة تعيين كلمة المرور
                     </label>
 
-                    <input
-                        class="reg-input"
-                        id="signupEmail"
-                        name="email"
-                        type="email"
-                        placeholder="info@company.com"
-                        autocomplete="email"
-                    >
+                    <div class="reg-pass-wrap">
+                        <input
+                            class="reg-pass-input"
+                            id="signupConfirmPassword"
+                            name="confirmPassword"
+                            type="password"
+                            placeholder="••••••••"
+                            autocomplete="new-password"
+                        >
+                        <button
+                            class="reg-pass-toggle"
+                            id="signupConfirmPassToggle"
+                            type="button"
+                            aria-label="إظهار كلمة المرور"
+                        >
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                                <line class="eye-slash" x1="2" y1="2" x2="22" y2="22"/>
+                            </svg>
+                        </button>
+                    </div>
 
                     <label class="check-card reg-terms">
 

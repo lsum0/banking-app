@@ -881,6 +881,91 @@ html.dark-mode .reg-input:focus {
         0 2px 8px rgba(18, 44, 99, 0.06) !important;
 }
 
+/* ── حقل كلمة المرور في شاشة التسجيل ── */
+.reg-pass-wrap {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 100px;
+    border: 1.5px solid rgba(18, 44, 99, 0.09);
+    border-radius: 20px;
+    background: #f8f8fa;
+    padding: 0 20px 0 16px;
+    box-shadow: 0 1px 3px rgba(18, 44, 99, 0.04);
+    transition:
+        background-color 200ms ease-out,
+        border-color 200ms ease-out,
+        box-shadow 200ms ease-out;
+}
+
+.reg-pass-wrap:focus-within {
+    background: #ffffff;
+    border-color: rgba(24, 44, 99, 0.30);
+    box-shadow:
+        0 0 0 4px rgba(24, 44, 99, 0.08),
+        0 2px 8px rgba(18, 44, 99, 0.06);
+}
+
+.reg-pass-wrap.invalid {
+    border-color: #d04f4f !important;
+    box-shadow: 0 0 0 4px rgba(208, 79, 79, 0.10) !important;
+}
+
+.reg-pass-input {
+    flex: 1;
+    height: 100%;
+    min-height: 96px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #111827;
+    font-family: inherit;
+    font-size: 28px;
+    font-weight: 500;
+    direction: ltr;
+    text-align: left;
+    letter-spacing: 0.08em;
+    padding: 0 16px 0 0;
+}
+
+.reg-pass-input::placeholder {
+    color: #9ca3b0;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+}
+
+.reg-pass-toggle {
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border: none;
+    background: transparent;
+    color: #9ca3b0;
+    cursor: pointer;
+    border-radius: 12px;
+    transition: color 200ms ease-out, background 200ms ease-out;
+}
+
+.reg-pass-toggle:hover {
+    color: #1a2f5a;
+    background: rgba(18, 44, 99, 0.06);
+}
+
+.reg-pass-toggle svg {
+    width: 32px;
+    height: 32px;
+}
+
+.reg-pass-toggle .eye-slash {
+    display: none;
+}
+
+.reg-pass-toggle.showing .eye-slash {
+    display: block;
+}
+
 /* ── بطاقة الشروط — مطابقة للصورة المرجعية ── */
 .reg-terms {
     margin-top: 36px !important;
