@@ -4923,7 +4923,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (tagText) {
             tagText.textContent =
-                savingRate + "%";
+                "+" + savingRate + "% عن اليوم";
         }
 
         const tag =
@@ -4953,7 +4953,7 @@ document.addEventListener("DOMContentLoaded", function () {
             avgEl.textContent =
                 dashboardFormatNumber(
                     monthlySaving
-                ) + " SAR";
+                );
         }
 
 
@@ -4981,7 +4981,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (goalPctEl) {
             goalPctEl.textContent =
-                Math.round(goalPct) + "%";
+                Math.round(goalPct) + " %";
         }
 
         const ring =
