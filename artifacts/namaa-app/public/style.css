@@ -615,6 +615,129 @@ html.dark-mode
 
 
 /* =========================================
+   شاشة التحقق OTP
+========================================= */
+
+.otp-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 160px 32px 140px;
+    width: 100%;
+    height: 100%;
+}
+
+.otp-wrap .brand {
+    margin-bottom: 0;
+}
+
+.otp-wrap h2 {
+    font-size: clamp(28px, 3.5vw, 44px);
+    font-weight: 700;
+    color: #ffffff;
+    margin-top: 52px;
+    margin-bottom: 0;
+}
+
+.otp-wrap > p {
+    font-size: clamp(15px, 1.8vw, 20px);
+    color: rgba(255, 255, 255, 0.72);
+    margin-top: 14px;
+}
+
+/* ── خانات الرمز ── */
+.otp-inputs {
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+    margin-top: 52px;
+}
+
+.otp-input {
+    width: clamp(72px, 12vw, 110px);
+    height: clamp(72px, 12vw, 110px);
+    border-radius: 22px;
+    border: 2px solid rgba(255, 255, 255, 0.20);
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    font-size: clamp(30px, 4vw, 46px);
+    font-weight: 700;
+    text-align: center;
+    outline: none;
+    caret-color: transparent;
+    backdrop-filter: blur(6px);
+    transition:
+        border-color 180ms ease,
+        background 180ms ease,
+        transform 180ms ease;
+}
+
+.otp-input:focus {
+    border-color: rgba(255, 255, 255, 0.65);
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+}
+
+.otp-input.filled {
+    border-color: rgba(35, 184, 174, 0.80);
+    background: rgba(35, 184, 174, 0.14);
+}
+
+/* ── خطأ OTP ── */
+.otp-error {
+    color: rgba(255, 180, 180, 0.90) !important;
+    margin-top: 20px;
+    min-height: 24px;
+}
+
+/* ── زر التحقق ── */
+.otp-verify-btn {
+    margin-top: 36px;
+    width: 100%;
+    max-width: 440px;
+    border-radius: 22px !important;
+    min-height: 88px !important;
+    font-size: 28px !important;
+}
+
+/* ── إعادة الإرسال ── */
+.otp-resend-row {
+    margin-top: 28px;
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.60);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.otp-resend-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.90);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: opacity 180ms ease;
+}
+
+.otp-resend-btn:disabled {
+    color: rgba(255, 255, 255, 0.40);
+    cursor: default;
+}
+
+.otp-resend-btn:not(:disabled):hover {
+    color: #23b8ae;
+}
+
+/* =========================================
    شاشة التسجيل — مطابقة للتصميم المرجعي
 ========================================= */
 

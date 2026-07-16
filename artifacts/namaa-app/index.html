@@ -505,6 +505,67 @@
         </section>
 
 
+        <!-- ═══════════════════════════════════════
+             شاشة التحقق OTP
+        ═══════════════════════════════════════ -->
+        <section
+            class="screen blue-screen"
+            id="verifyScreen"
+            aria-hidden="true"
+        >
+
+            <div class="otp-wrap">
+
+                <div class="brand">
+                    <div class="brand-icon"><span></span></div>
+                    <div class="brand-copy">
+                        <h1 data-i18n="brandName">نماء</h1>
+                        <p data-i18n="brandTagline">قراراتك اليوم... نماءٌ لغدك</p>
+                    </div>
+                </div>
+
+                <h2 data-i18n="otpTitle">كلمة المرور لمرة واحدة</h2>
+
+                <p data-i18n="otpDescription">أدخل الرمز المكوّن من أربعة أرقام</p>
+
+                <div class="otp-inputs" id="otpInputs">
+                    <input class="otp-input" id="otp1" maxlength="1" inputmode="numeric" type="text" autocomplete="off">
+                    <input class="otp-input" id="otp2" maxlength="1" inputmode="numeric" type="text" autocomplete="off">
+                    <input class="otp-input" id="otp3" maxlength="1" inputmode="numeric" type="text" autocomplete="off">
+                    <input class="otp-input" id="otp4" maxlength="1" inputmode="numeric" type="text" autocomplete="off">
+                </div>
+
+                <p class="field-error otp-error" id="otpError" aria-live="polite"></p>
+
+                <button class="primary-button otp-verify-btn" id="otpVerifyButton">
+                    تحقق
+                </button>
+
+                <p class="otp-resend-row">
+                    لم يصلك الرمز؟
+                    <button class="otp-resend-btn" id="otpResendButton" type="button" disabled>
+                        إعادة الإرسال
+                        <span id="otpCountdownWrap">(<span id="otpCountdown">60</span>s)</span>
+                    </button>
+                </p>
+
+            </div>
+
+            <svg
+                class="waves dark-waves"
+                viewBox="0 0 1440 300"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+            >
+                <path d="M-100 175 C120 45 260 290 500 275 C730 260 830 72 1050 110 C1240 143 1370 285 1540 190"/>
+                <path d="M-100 188 C120 58 260 303 500 288 C730 273 830 85 1050 123 C1240 156 1370 298 1540 203"/>
+                <path d="M-100 201 C120 71 260 316 500 301 C730 286 830 98 1050 136 C1240 169 1370 311 1540 216"/>
+                <path d="M-100 214 C120 84 260 329 500 314 C730 299 830 111 1050 149 C1240 182 1370 324 1540 229"/>
+            </svg>
+
+        </section>
+
+
         <section
             class="screen light-screen"
             id="loginScreen"

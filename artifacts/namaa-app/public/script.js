@@ -78,6 +78,30 @@ document.addEventListener("DOMContentLoaded", function () {
        عناصر إنشاء الحساب (الشاشة الثالثة)
     ========================================= */
 
+    const verifyScreen =
+        getElement("verifyScreen");
+
+    const otpInputs =
+        Array.from(
+            document.querySelectorAll(".otp-input")
+        );
+
+    const otpVerifyButton =
+        getElement("otpVerifyButton");
+
+    const otpResendButton =
+        getElement("otpResendButton");
+
+    const otpCountdown =
+        getElement("otpCountdown");
+
+    const otpCountdownWrap =
+        getElement("otpCountdownWrap");
+
+    const otpError =
+        getElement("otpError");
+
+
     const signupForm =
         getElement("signupForm");
 
@@ -1089,6 +1113,136 @@ document.addEventListener("DOMContentLoaded", function () {
        إنشاء الحساب
     ========================================= */
 
+    /* =========================================
+       منطق شاشة OTP
+    ========================================= */
+
+    let otpCountdownTimer = null;
+
+    function startOtpCountdown() {
+
+        let seconds = 60;
+
+        otpCountdown.textContent = seconds;
+        otpCountdownWrap.style.display = "inline";
+        otpResendButton.disabled = true;
+
+        clearInterval(otpCountdownTimer);
+
+        otpCountdownTimer = setInterval(function () {
+
+            seconds -= 1;
+            otpCountdown.textContent = seconds;
+
+            if (seconds <= 0) {
+                clearInterval(otpCountdownTimer);
+                otpResendButton.disabled = false;
+                otpCountdownWrap.style.display = "none";
+            }
+
+        }, 1000);
+
+    }
+
+
+    function resetOtpInputs() {
+        otpInputs.forEach(function (input) {
+            input.value = "";
+            input.classList.remove("filled");
+        });
+        otpError.textContent = "";
+    }
+
+
+    otpInputs.forEach(function (input, index) {
+
+        input.addEventListener("input", function () {
+
+            const val = input.value.replace(/\D/g, "");
+            input.value = val ? val[val.length - 1] : "";
+            input.classList.toggle("filled", !!input.value);
+
+            if (input.value && index < otpInputs.length - 1) {
+                otpInputs[index + 1].focus();
+            }
+
+        });
+
+        input.addEventListener("keydown", function (e) {
+
+            if (e.key === "Backspace" && !input.value && index > 0) {
+                otpInputs[index - 1].focus();
+                otpInputs[index - 1].value = "";
+                otpInputs[index - 1].classList.remove("filled");
+            }
+
+        });
+
+        input.addEventListener("paste", function (e) {
+
+            e.preventDefault();
+            const pasted = (e.clipboardData || window.clipboardData)
+                .getData("text")
+                .replace(/\D/g, "")
+                .slice(0, 4);
+
+            pasted.split("").forEach(function (char, i) {
+                if (otpInputs[i]) {
+                    otpInputs[i].value = char;
+                    otpInputs[i].classList.add("filled");
+                }
+            });
+
+            const next = Math.min(pasted.length, otpInputs.length - 1);
+            otpInputs[next].focus();
+
+        });
+
+    });
+
+
+    otpVerifyButton.addEventListener("click", function () {
+
+        const code = otpInputs.map(function (i) {
+            return i.value;
+        }).join("");
+
+        if (code.length < 4) {
+            otpError.textContent =
+                translations[currentLanguage].otpIncomplete;
+            return;
+        }
+
+        otpError.textContent = "";
+        otpVerifyButton.classList.add("loading");
+        otpVerifyButton.disabled = true;
+
+        window.setTimeout(function () {
+
+            otpVerifyButton.classList.remove("loading");
+            otpVerifyButton.disabled = false;
+
+            clearInterval(otpCountdownTimer);
+            resetOtpInputs();
+
+            openScreen(
+                verifyScreen,
+                loginScreen,
+                loginPassword
+            );
+
+        }, 900);
+
+    });
+
+
+    otpResendButton.addEventListener("click", function () {
+        resetOtpInputs();
+        startOtpCountdown();
+        otpInputs[0].focus();
+    });
+
+
     document
         .querySelectorAll(".check-card a")
         .forEach(function (link) {
@@ -1161,10 +1315,13 @@ document.addEventListener("DOMContentLoaded", function () {
                 signupButton.classList.remove("loading");
                 signupButton.disabled = false;
 
+                resetOtpInputs();
+                startOtpCountdown();
+
                 openScreen(
                     signupScreen,
-                    loginScreen,
-                    loginPassword
+                    verifyScreen,
+                    otpInputs[0]
                 );
 
             }, 1000);
