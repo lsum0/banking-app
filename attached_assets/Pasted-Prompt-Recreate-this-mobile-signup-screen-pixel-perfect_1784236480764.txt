@@ -1,0 +1,185 @@
+Prompt
+
+Recreate this mobile signup screen pixel-perfect. Do NOT redesign, improve, modernize, or change anything. The final UI must match the reference image exactly in layout, spacing, typography, colors, sizing, border radius, shadows, alignment, and visual hierarchy.
+
+General
+Mobile portrait layout (iPhone 16 Pro proportions approximately 393×852).
+Language: Arabic.
+Right-to-left (RTL).
+Clean white background (#FFFFFF).
+Minimal modern design.
+Preserve every element exactly where it appears.
+Top Logo
+
+At the top center:
+
+Logo icon:
+
+Rounded square with dark navy fill.
+White geometric cutout in the middle.
+Size approximately 62×62 px.
+
+Text:
+
+Brand name: نماء
+Under it:
+قرارك اليوم... نماء لغدك
+Black bold title.
+Smaller subtitle.
+Keep spacing identical.
+Main Heading
+
+Centered:
+
+Large bold title:
+إنشاء حساب
+
+Subtitle underneath:
+ابدأ رحلتك نحو قرارات مالية أكثر ذكاء.
+
+Subtitle color:
+Light gray (#8A8A8A).
+
+Form Fields
+
+All fields:
+
+Large rounded rectangle.
+Very light gray background (#F7F7F7).
+No visible border.
+Border radius around 18 px.
+Internal padding about 18 px.
+Height about 58 px.
+
+Labels aligned right:
+
+Label:
+رقم السجل التجاري
+
+Placeholder:
+13xxxxxxxx
+
+Label:
+الإسم التجاري
+
+Placeholder:
+Namma....
+
+Label:
+الرقم الضريبي
+
+Placeholder:
+310123456700003
+
+Label:
+البريد الإلكتروني
+
+Placeholder:
+linasaud@.......
+
+Checkbox Container
+
+Large rounded white card.
+
+Soft shadow:
+0 6px 18px rgba(0,0,0,0.10)
+
+Inside:
+Checkbox aligned to the far right.
+
+Text:
+
+أوافق على الشروط والأحكام، كما أؤكد قراءة وفهم إشعار الخصوصية، وأيضًا شروط برنامج أكثر.
+
+Underline:
+
+الشروط والأحكام
+إشعار الخصوصية
+شروط برنامج أكثر
+Primary Button
+
+Large full-width button.
+
+Color:
+Dark Navy (#182C63)
+
+Height:
+58 px
+
+Border radius:
+18 px
+
+Text:
+إنشاء حساب
+
+White text.
+Bold.
+
+Bottom Decoration
+
+Very light abstract wave lines.
+
+Color:
+#E8EEF9
+
+Opacity:
+Very low.
+
+Position:
+Bottom of screen only.
+
+Typography
+
+Use a clean Arabic font similar to:
+
+IBM Plex Sans Arabic
+or
+Tajawal
+
+Weights:
+
+Title: Bold
+Labels: Medium
+Inputs: Regular
+Spacing
+
+Keep the spacing identical to the reference.
+
+Top margin, field gaps, checkbox spacing, and button spacing must visually match exactly.
+
+Colors
+
+Background:
+#FFFFFF
+
+Primary Navy:
+#182C63
+
+Text:
+#111111
+
+Secondary Text:
+#8A8A8A
+
+Input Background:
+#F7F7F7
+
+Decoration:
+#E8EEF9
+
+Important
+
+Do NOT:
+
+Change colors.
+Change typography.
+Change spacing.
+Change border radius.
+Improve UX.
+Add animations.
+Add icons.
+Add gradients.
+Add extra shadows.
+Change alignment.
+
+The output should be a pixel-perfect clone of the provided reference image.
