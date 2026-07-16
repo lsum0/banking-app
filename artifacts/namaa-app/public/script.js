@@ -5165,7 +5165,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 "predictionLineChart"
             );
 
-
         if (
             !canvas ||
             typeof Chart === "undefined"
@@ -5173,9 +5172,7 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-
-        /* تسجيل plugin datalabels إن وجد */
-
+        /* تسجيل ChartDataLabels */
         if (
             typeof ChartDataLabels !==
             "undefined" &&
@@ -5183,390 +5180,389 @@ document.addEventListener("DOMContentLoaded", function () {
                 "datalabels"
             )
         ) {
-
-            Chart.register(
-                ChartDataLabels
-            );
-
+            Chart.register(ChartDataLabels);
         }
 
-
+        /* ── حساب الادخار الشهري ── */
         const income =
             dashboardToNumber(
                 profile.monthlyIncome
             );
-
         const expenses =
             dashboardToNumber(
                 profile.monthlyExpenses
             );
-
         const commitments =
             dashboardToNumber(
                 profile.monthlyCommitments
             );
-
         const monthlySaving =
             Math.max(
                 income - expenses - commitments,
                 0
             );
 
-
         const returnSelect =
             document.getElementById(
                 "predReturnSelect"
             );
-
         const annualRate =
             returnSelect
-                ? parseFloat(
-                    returnSelect.value
-                )
+                ? parseFloat(returnSelect.value)
                 : 0.05;
-
-        const monthlyRate =
-            annualRate / 12;
-
+        const monthlyRate = annualRate / 12;
 
         const allMonths = [
-            "يناير", "فبراير", "مارس",
-            "أبريل", "مايو", "يونيو",
-            "يوليو", "أغسطس", "سبتمبر",
+            "يناير",  "فبراير", "مارس",
+            "أبريل",  "مايو",   "يونيو",
+            "يوليو",  "أغسطس",  "سبتمبر",
             "أكتوبر", "نوفمبر", "ديسمبر"
         ];
 
-
-        const labels = [];
-        const values = [];
-        const pointStyles = [];   /* لتمييز الفعلي عن المتوقع */
-        const pointColors = [];
+        /* ── بناء بيانات النقاط ── */
+        const labels        = [];
+        const values        = [];
+        const isActual      = []; /* true = بيانات حقيقية من Excel */
 
         if (
             predMonthlyActual &&
             predMonthlyActual.length === 12
         ) {
-
-            /*
-             * نستخدم الأرصدة الشهرية الفعلية من Excel،
-             * ثم نكمل بالتسقيط للأمام إن طُلب أكثر من 12 شهرًا
-             */
-
             for (let i = 0; i < 12; i++) {
                 labels.push(allMonths[i]);
                 values.push(predMonthlyActual[i]);
-                pointColors.push("#23b8ae");
-                pointStyles.push("circle");
+                isActual.push(true);
             }
-
-            /* تسقيط ما بعد 12 شهر */
             if (months > 12) {
-                let runningVal =
-                    predMonthlyActual[11];
-
-                for (
-                    let i = 12;
-                    i < months;
-                    i++
-                ) {
+                let rv = predMonthlyActual[11];
+                for (let i = 12; i < months; i++) {
                     labels.push(allMonths[i % 12]);
-                    runningVal =
-                        runningVal *
-                        (1 + monthlyRate) +
-                        monthlySaving;
-                    values.push(Math.round(runningVal));
-                    pointColors.push("#93c5fd");  /* لون مختلف للمتوقع */
-                    pointStyles.push("rectRot");
+                    rv = rv * (1 + monthlyRate) +
+                         monthlySaving;
+                    values.push(Math.round(rv));
+                    isActual.push(false);
                 }
             }
-
         } else {
-
-            /* التسقيط المعتاد بدون بيانات Excel */
-
-            let accumulated = 0;
-
-            for (
-                let i = 0;
-                i < months;
-                i++
-            ) {
+            let acc = 0;
+            for (let i = 0; i < months; i++) {
                 labels.push(allMonths[i % 12]);
-                accumulated =
-                    accumulated *
-                    (1 + monthlyRate) +
-                    monthlySaving;
-                values.push(Math.round(accumulated));
-                pointColors.push("#23b8ae");
-                pointStyles.push("circle");
+                acc = acc * (1 + monthlyRate) +
+                      monthlySaving;
+                values.push(Math.round(acc));
+                isActual.push(false);
             }
-
         }
 
+        /* ── نقطة عرض التسمية: كل شهر إذا ≤12، وإلا كل 3 ── */
+        const labelStep =
+            months <= 12 ? 1 :
+            months <= 24 ? 2 : 3;
 
+        /* ── ألوان النقاط ── */
+        const ptBg = values.map(function (_, i) {
+            return isActual[i]
+                ? "#23b8ae"
+                : "rgba(35,184,174,0.65)";
+        });
+        const ptRadius = values.map(function (_, i) {
+            return i % labelStep === 0 ? 5.5 : 3.5;
+        });
+
+        /* ── تدمير الرسم القديم ── */
         if (predictionChart) {
             predictionChart.destroy();
             predictionChart = null;
         }
 
+        /* ── الـ Canvas context ── */
+        const ctx = canvas.getContext("2d");
 
-        const ctx =
-            canvas.getContext("2d");
+        /* ── تدرج الخلفية ── */
+        const chartH =
+            canvas.parentElement
+                ? canvas.parentElement.offsetHeight
+                : 280;
+        const grad =
+            ctx.createLinearGradient(0, 0, 0, chartH);
+        grad.addColorStop(0,   "rgba(35,184,174,0.28)");
+        grad.addColorStop(0.6, "rgba(35,184,174,0.08)");
+        grad.addColorStop(1,   "rgba(35,184,174,0)");
 
-        const gradient =
-            ctx.createLinearGradient(
-                0, 0, 0, 200
-            );
-
-        gradient.addColorStop(
-            0,
-            "rgba(35, 184, 174, 0.30)"
-        );
-
-        gradient.addColorStop(
-            1,
-            "rgba(35, 184, 174, 0)"
-        );
-
+        /* ── plugin crosshair مخصص ── */
+        const crosshairPlugin = {
+            id: "predCrosshair",
+            afterDraw: function (chart) {
+                const active =
+                    chart.tooltip &&
+                    chart.tooltip._active &&
+                    chart.tooltip._active.length;
+                if (!active) { return; }
+                const el =
+                    chart.tooltip._active[0].element;
+                const x  = el.x;
+                const y0 = chart.scales.y.top;
+                const y1 = chart.scales.y.bottom;
+                const c  = chart.ctx;
+                c.save();
+                c.beginPath();
+                c.setLineDash([5, 4]);
+                c.moveTo(x, y0);
+                c.lineTo(x, y1);
+                c.strokeStyle =
+                    "rgba(35,184,174,0.45)";
+                c.lineWidth   = 1.5;
+                c.stroke();
+                /* نقطة تسليط */
+                c.beginPath();
+                c.arc(x, el.y, 8, 0,
+                    Math.PI * 2);
+                c.fillStyle =
+                    "rgba(35,184,174,0.18)";
+                c.fill();
+                c.restore();
+            }
+        };
 
         const useDataLabels =
-            typeof ChartDataLabels !==
-            "undefined";
+            typeof ChartDataLabels !== "undefined";
 
+        /* ── إنشاء الرسم ── */
+        predictionChart = new Chart(canvas, {
 
-        predictionChart =
-            new Chart(canvas, {
+            type: "line",
 
-                type: "line",
+            plugins: [crosshairPlugin],
 
-                data: {
+            data: {
 
-                    labels: labels,
+                labels: labels,
 
-                    datasets: [
-                        {
+                datasets: [{
 
-                            label:
-                                "الرصيد المتوقع",
+                    label: "الرصيد المتوقع",
+                    data:  values,
 
-                            data:
-                                values,
+                    borderColor: "#23b8ae",
+                    backgroundColor: grad,
+                    borderWidth: 2.8,
+                    fill: true,
+                    tension: 0.42,
 
-                            borderColor:
-                                "#23b8ae",
+                    pointRadius:     ptRadius,
+                    pointHoverRadius: 8,
 
+                    pointBackgroundColor: ptBg,
+                    pointBorderColor:     "#ffffff",
+                    pointBorderWidth:     2,
+
+                    pointHoverBackgroundColor:
+                        "#169f98",
+                    pointHoverBorderColor:
+                        "#ffffff",
+                    pointHoverBorderWidth: 2.5,
+
+                    /* تسميات البيانات */
+                    datalabels: useDataLabels
+                        ? {
+                            display:
+                                function (ctx) {
+                                    return (
+                                        ctx.dataIndex %
+                                        labelStep === 0
+                                    );
+                                },
+                            align:   "top",
+                            anchor:  "end",
+                            color:   "#173c65",
                             backgroundColor:
-                                gradient,
-
-                            borderWidth:
-                                2.6,
-
-                            fill:
-                                true,
-
-                            tension:
-                                0.40,
-
-                            pointRadius:
-                                5,
-
-                            pointBackgroundColor:
-                                pointColors,
-
-                            pointBorderColor:
-                                "#ffffff",
-
-                            pointBorderWidth:
-                                2,
-
-                            pointStyle:
-                                pointStyles,
-
-                            pointHoverRadius:
-                                7,
-
-                            pointHoverBackgroundColor:
-                                pointColors,
-
-                            pointHoverBorderColor:
-                                "#ffffff",
-
-                            pointHoverBorderWidth:
-                                2.5,
-
-                            datalabels: useDataLabels
-                                ? {
-                                    display: true,
-                                    align: "top",
-                                    anchor: "end",
-                                    color: "#4b7a9e",
-                                    font: {
-                                        size: 10,
-                                        weight: "700",
-                                        family:
-                                            "'Bahij TheSansArabic'" +
-                                            ", Tahoma, sans-serif"
-                                    },
-                                    formatter:
-                                        function (v) {
-                                            if (v >= 1000) {
-                                                return (
-                                                    (
-                                                        v / 1000
-                                                    ).toFixed(1) + "K"
-                                                );
-                                            }
-                                            return v;
-                                        },
-                                    offset: 2,
-                                    padding: 0
-                                }
-                                : { display: false }
-
+                                "rgba(240,248,255,0.82)",
+                            borderRadius: 5,
+                            padding: {
+                                top: 3, bottom: 2,
+                                left: 5, right: 5
+                            },
+                            font: {
+                                size:   10,
+                                weight: "700",
+                                family:
+                                    "'Bahij TheSansArabic'" +
+                                    ", Tahoma, sans-serif"
+                            },
+                            formatter: function (v) {
+                                return Number(v)
+                                    .toLocaleString(
+                                        "en-US"
+                                    );
+                            },
+                            offset: 4
                         }
-                    ]
+                        : { display: false }
+
+                }]
+
+            },
+
+            options: {
+
+                responsive: true,
+                maintainAspectRatio: false,
+
+                animation: {
+                    duration: 900,
+                    easing:   "easeInOutCubic"
+                },
+
+                interaction: {
+                    mode:      "index",
+                    intersect: false
+                },
+
+                layout: {
+                    padding: {
+                        top:    useDataLabels ? 32 : 12,
+                        right:  6,
+                        bottom: 4,
+                        left:   4
+                    }
+                },
+
+                plugins: {
+
+                    legend: { display: false },
+
+                    tooltip: {
+                        backgroundColor:
+                            "rgba(10, 25, 50, 0.92)",
+                        titleColor:  "#7ec8d8",
+                        bodyColor:   "#ffffff",
+                        padding:     { x: 14, y: 10 },
+                        cornerRadius: 14,
+                        borderColor:
+                            "rgba(35,184,174,0.35)",
+                        borderWidth: 1,
+                        displayColors: false,
+                        titleFont: {
+                            size:   12,
+                            weight: "600"
+                        },
+                        bodyFont: {
+                            size:   14,
+                            weight: "700"
+                        },
+                        callbacks: {
+                            title: function (items) {
+                                return items[0].label;
+                            },
+                            label: function (item) {
+                                const v =
+                                    item.parsed.y;
+                                const formatted =
+                                    Number(v)
+                                        .toLocaleString(
+                                            "en-US"
+                                        );
+                                return (
+                                    "  " +
+                                    formatted +
+                                    " ريال"
+                                );
+                            },
+                            afterLabel:
+                                function (item) {
+                                    /* نسبة النمو من بداية الفترة */
+                                    const first =
+                                        values[0] || 1;
+                                    const pct =
+                                        ((item.parsed.y -
+                                          first) /
+                                         Math.abs(first) *
+                                         100
+                                        ).toFixed(1);
+                                    return (
+                                        pct > 0
+                                            ? "  ▲ نمو " +
+                                              pct + "%"
+                                            : ""
+                                    );
+                                }
+                        }
+                    },
+
+                    datalabels: useDataLabels
+                        ? {}
+                        : { display: false }
 
                 },
 
-                options: {
+                scales: {
 
-                    responsive:
-                        true,
-
-                    maintainAspectRatio:
-                        false,
-
-                    interaction: {
-                        mode: "index",
-                        intersect: false
-                    },
-
-                    layout: {
-                        padding: {
-                            top:
-                                useDataLabels
-                                    ? 28
-                                    : 10,
-                            right: 8,
-                            bottom: 4,
-                            left: 4
+                    x: {
+                        grid:   { display: false },
+                        border: { display: false },
+                        ticks: {
+                            color: "#7a9bb8",
+                            font:  { size: 11 },
+                            maxTicksLimit: 13,
+                            maxRotation: 0
                         }
                     },
 
-                    plugins: {
-
-                        legend: {
-                            display: false
+                    y: {
+                        position: "left",
+                        grid: {
+                            color: "rgba(122,155,184,0.09)",
+                            lineWidth: 1,
+                            drawTicks: false
                         },
-
-                        tooltip: {
-
-                            backgroundColor:
-                                "rgba(4, 20, 42, 0.90)",
-
-                            titleColor:
-                                "#c8d9ec",
-
-                            bodyColor:
-                                "#ffffff",
-
-                            padding:
-                                12,
-
-                            cornerRadius:
-                                12,
-
-                            callbacks: {
-
-                                label:
-                                    function (ctx) {
-                                        return (
-                                            "  " +
-                                            dashboardFormatNumber(
-                                                ctx.parsed.y
-                                            ) +
-                                            " ريال"
-                                        );
-                                    }
-
-                            }
-
+                        border: {
+                            display: false,
+                            dash:    [4, 4]
                         },
-
-                        datalabels: useDataLabels
-                            ? {}
-                            : { display: false }
-
-                    },
-
-                    scales: {
-
-                        x: {
-
-                            grid: {
-                                display: false
-                            },
-
-                            border: {
-                                display: false
-                            },
-
-                            ticks: {
-
-                                color:
-                                    "#7a9bb8",
-
-                                font: {
-                                    size: 11
-                                },
-
-                                maxTicksLimit:
-                                    12
-
+                        ticks: {
+                            color: "#7a9bb8",
+                            font:  { size: 11 },
+                            maxTicksLimit: 6,
+                            padding: 8,
+                            callback: function (v) {
+                                if (
+                                    Math.abs(v) >= 1000000
+                                ) {
+                                    return (
+                                        (v / 1000000)
+                                            .toFixed(1) +
+                                        "M"
+                                    );
+                                }
+                                if (
+                                    Math.abs(v) >= 1000
+                                ) {
+                                    return (
+                                        (v / 1000)
+                                            .toFixed(0) +
+                                        "K"
+                                    );
+                                }
+                                return v;
                             }
-
                         },
-
-                        y: {
-
-                            grid: {
-                                color:
-                                    "rgba(122,155,184,0.10)"
+                        title: {
+                            display: true,
+                            text:    "ريال",
+                            color:   "#7a9bb8",
+                            font: {
+                                size:   11,
+                                weight: "600"
                             },
-
-                            border: {
-                                display: false
-                            },
-
-                            ticks: {
-
-                                color:
-                                    "#7a9bb8",
-
-                                font: {
-                                    size: 11
-                                },
-
-                                callback:
-                                    function (v) {
-                                        if (v >= 1000) {
-                                            return (
-                                                (v / 1000).toFixed(0) +
-                                                "K"
-                                            );
-                                        }
-                                        return v;
-                                    }
-
-                            }
-
+                            padding: { bottom: 4 }
                         }
-
                     }
 
                 }
 
-            });
+            }
+
+        });
 
     }
 

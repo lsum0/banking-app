@@ -7045,9 +7045,13 @@ html[dir="ltr"] .pred-custom-money {
 }
 
 .pred-canvas-wrapper {
-    height: 240px;
+    height: 280px;
     width: 100%;
     position: relative;
+    /* خلفية فاتحة خلف الرسم */
+    background: var(--surface);
+    border-radius: 16px;
+    overflow: hidden;
 }
 
 .pred-chart-note {
@@ -7225,7 +7229,7 @@ html[dir="ltr"] .pred-custom-money {
     }
 
     .pred-canvas-wrapper {
-        height: 190px;
+        height: 220px;
     }
 
     .pred-chart-topbar {
