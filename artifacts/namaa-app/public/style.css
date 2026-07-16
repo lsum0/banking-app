@@ -7248,3 +7248,225 @@ html[dir="ltr"] .pred-custom-money {
     .pred-pill { font-size: 12px; padding: 6px 10px; }
 
 }
+
+
+/* =========================================
+   مختار العميل — Excel نماء
+========================================= */
+
+.pred-client-selector {
+    margin-top: 20px;
+    border-top: 1px solid var(--border);
+    padding-top: 18px;
+}
+
+.pred-cs-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pred-cs-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 0;
+}
+
+.pred-cs-count {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: rgba(35, 184, 174, 0.14);
+    color: #169f98;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* قائمة بطاقات العملاء */
+.pred-client-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+    max-height: 340px;
+    overflow-y: auto;
+    padding-inline-end: 4px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--teal) transparent;
+}
+
+.pred-client-list::-webkit-scrollbar {
+    width: 5px;
+}
+
+.pred-client-list::-webkit-scrollbar-thumb {
+    background: var(--teal);
+    border-radius: 4px;
+}
+
+/* بطاقة عميل واحد */
+.pred-client-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 14px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    text-align: right;
+    cursor: pointer;
+    transition:
+        border-color 180ms ease,
+        background-color 180ms ease,
+        box-shadow 180ms ease,
+        transform 140ms ease;
+    font-family: inherit;
+}
+
+.pred-client-card:hover {
+    border-color: var(--teal);
+    background: var(--bg);
+    box-shadow: 0 4px 14px rgba(35, 184, 174, 0.18);
+    transform: translateY(-2px);
+}
+
+.pred-client-card.selected {
+    border-color: var(--teal);
+    background: rgba(35, 184, 174, 0.07);
+    box-shadow: 0 0 0 3px rgba(35, 184, 174, 0.20);
+}
+
+html.dark-mode .pred-client-card {
+    background: rgba(23, 60, 101, 0.28);
+}
+
+html.dark-mode .pred-client-card:hover,
+html.dark-mode .pred-client-card.selected {
+    background: rgba(35, 184, 174, 0.10);
+}
+
+/* صف معرف + نمط السلوك */
+.pred-cc-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.pred-cc-id {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+}
+
+/* شارة نمط السلوك */
+.pred-cc-beh {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+    white-space: nowrap;
+    max-width: 130px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    background: rgba(122, 155, 184, 0.15);
+    color: var(--muted);
+}
+
+.pred-cc-beh.beh-excellent {
+    background: rgba(34, 197, 94, 0.14);
+    color: #16a34a;
+}
+
+.pred-cc-beh.beh-saver {
+    background: rgba(35, 184, 174, 0.14);
+    color: #169f98;
+}
+
+.pred-cc-beh.beh-debt {
+    background: rgba(239, 68, 68, 0.12);
+    color: #dc2626;
+}
+
+.pred-cc-beh.beh-impulsive {
+    background: rgba(234, 179, 8, 0.14);
+    color: #ca8a04;
+}
+
+/* اسم العميل */
+.pred-cc-name {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.2;
+    display: block;
+}
+
+/* بيانات المدينة والراتب */
+.pred-cc-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.pred-cc-meta span {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 500;
+}
+
+.pred-cc-salary {
+    font-weight: 700 !important;
+    color: var(--teal) !important;
+}
+
+/* شريط تمييز الرسم البياني الفعلي مقابل المتوقع */
+.pred-chart-legend-group {
+    position: relative;
+}
+
+.pred-excel-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 4px;
+    padding: 3px 9px;
+    border-radius: 8px;
+    background: rgba(35, 184, 174, 0.12);
+    color: #169f98;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* جوال */
+@media (max-width: 580px) {
+
+    .pred-client-list {
+        grid-template-columns: 1fr 1fr;
+        max-height: 280px;
+    }
+
+    .pred-cc-name {
+        font-size: 13px;
+    }
+
+    .pred-cc-beh {
+        max-width: 80px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .pred-client-list {
+        grid-template-columns: 1fr;
+    }
+
+}

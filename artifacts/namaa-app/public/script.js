@@ -4041,6 +4041,11 @@ document.addEventListener("DOMContentLoaded", function () {
     let predInitialized =
         false;
 
+    /* بيانات الرصيد الشهري الفعلي من Excel */
+
+    let predMonthlyActual =
+        null;
+
 
     function initPredictionScreen() {
 
@@ -4372,7 +4377,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
 
-        /* رفع Excel */
+        /* رفع Excel — نماء */
 
         const excelInput =
             document.getElementById(
@@ -4404,17 +4409,14 @@ document.addEventListener("DOMContentLoaded", function () {
                     const file =
                         excelInput.files[0];
 
-
                     if (!file) {
                         return;
                     }
-
 
                     if (uploadText) {
                         uploadText.textContent =
                             file.name;
                     }
-
 
                     if (uploadLabel) {
                         uploadLabel.classList.add(
@@ -4422,26 +4424,26 @@ document.addEventListener("DOMContentLoaded", function () {
                         );
                     }
 
-
                     if (
                         typeof XLSX ===
                         "undefined"
                     ) {
-
                         showUploadStatus(
                             uploadStatus,
                             "⚠️ مكتبة Excel غير محملة.",
                             false
                         );
-
                         return;
-
                     }
 
+                    showUploadStatus(
+                        uploadStatus,
+                        "⏳ جاري تحليل الملف...",
+                        true
+                    );
 
                     const reader =
                         new FileReader();
-
 
                     reader.onload =
                         function (event) {
@@ -4456,50 +4458,64 @@ document.addEventListener("DOMContentLoaded", function () {
                                 const workbook =
                                     XLSX.read(
                                         data,
-                                        { type: "array" }
-                                    );
-
-
-                                const sheet =
-                                    workbook.Sheets[
-                                        workbook.SheetNames[0]
-                                    ];
-
-
-                                const rows =
-                                    XLSX.utils.sheet_to_json(
-                                        sheet,
-                                        { header: 1 }
-                                    );
-
-
-                                const dataRows =
-                                    rows.filter(
-                                        function (r) {
-                                            return (
-                                                r.length >= 2 &&
-                                                r[0] !== "" &&
-                                                r[0] !== undefined
-                                            );
+                                        {
+                                            type: "array",
+                                            cellDates: false
                                         }
                                     );
 
+                                const parsed =
+                                    parseNamaaExcel(
+                                        workbook
+                                    );
 
-                                showUploadStatus(
-                                    uploadStatus,
+                                if (parsed) {
 
-                                    "✅ تم استيراد " +
-                                        dataRows.length +
-                                        " سجل من الملف بنجاح.",
+                                    showUploadStatus(
+                                        uploadStatus,
+                                        "✅ " +
+                                            parsed.clients.length +
+                                            " عميل | " +
+                                            parsed.transactions.length.toLocaleString("en-US") +
+                                            " معاملة — اختر عميلاً",
+                                        true
+                                    );
 
-                                    true
-                                );
+                                    showClientSelector(
+                                        parsed.clients,
+                                        parsed.transactions
+                                    );
+
+                                } else {
+
+                                    const sheet =
+                                        workbook.Sheets[
+                                            workbook.SheetNames[0]
+                                        ];
+
+                                    const rows =
+                                        XLSX.utils.sheet_to_json(
+                                            sheet,
+                                            { header: 1 }
+                                        );
+
+                                    showUploadStatus(
+                                        uploadStatus,
+                                        "✅ تم قراءة " +
+                                            rows.length +
+                                            " سجل.",
+                                        true
+                                    );
+
+                                }
 
                             } catch (err) {
 
+                                console.error(err);
+
                                 showUploadStatus(
                                     uploadStatus,
-                                    "❌ تعذر قراءة الملف. تأكد أنه بصيغة xlsx أو csv.",
+                                    "❌ تعذر قراءة الملف.",
                                     false
                                 );
 
@@ -4507,13 +4523,464 @@ document.addEventListener("DOMContentLoaded", function () {
 
                         };
 
-
                     reader.readAsArrayBuffer(file);
 
                 }
             );
 
         }
+
+
+    /* =========================================
+       تحليل ملف Excel نماء
+    ========================================= */
+
+    function parseNamaaExcel(workbook) {
+
+        const hasClients =
+            workbook.SheetNames.includes(
+                "بيانات العملاء"
+            );
+
+        if (!hasClients) {
+            return null;
+        }
+
+        const clientSheet =
+            workbook.Sheets["بيانات العملاء"];
+
+        const clientRows =
+            XLSX.utils.sheet_to_json(
+                clientSheet,
+                { header: 1 }
+            );
+
+        /* صف 0: عنوان، صف 1: رؤوس، صف 2+: بيانات */
+        const clients =
+            clientRows.slice(2).filter(
+                function (r) {
+                    return (
+                        r[0] &&
+                        String(r[0]).startsWith("C")
+                    );
+                }
+            );
+
+        let transactions = [];
+
+        if (
+            workbook.SheetNames.includes(
+                "المعاملات المالية"
+            )
+        ) {
+
+            const txSheet =
+                workbook.Sheets[
+                    "المعاملات المالية"
+                ];
+
+            const txRows =
+                XLSX.utils.sheet_to_json(
+                    txSheet,
+                    { header: 1 }
+                );
+
+            transactions =
+                txRows.slice(2).filter(
+                    function (r) {
+                        return (
+                            r[1] &&
+                            String(r[1]).startsWith("C")
+                        );
+                    }
+                );
+
+        }
+
+        return {
+            clients: clients,
+            transactions: transactions
+        };
+
+    }
+
+
+    /* =========================================
+       عرض قائمة العملاء للاختيار
+    ========================================= */
+
+    function showClientSelector(
+        clients,
+        transactions
+    ) {
+
+        const selector =
+            document.getElementById(
+                "predClientSelector"
+            );
+
+        const list =
+            document.getElementById(
+                "predClientList"
+            );
+
+        const countEl =
+            document.getElementById(
+                "predCsCount"
+            );
+
+        if (!selector || !list) {
+            return;
+        }
+
+        if (countEl) {
+            countEl.textContent =
+                clients.length + " عميل";
+        }
+
+        list.innerHTML = "";
+
+        clients.forEach(function (client) {
+
+            const id      = client[0]; /* C001 */
+            const name    = client[1];
+            const age     = client[2];
+            const city    = client[4];
+            const salary  = Number(client[5]) || 0;
+            const behavior = client[14] || "";
+
+            /* لون شارة السلوك */
+            let behaviorCls = "beh-normal";
+
+            if (behavior.includes("ممتاز")) {
+                behaviorCls = "beh-excellent";
+            } else if (behavior.includes("مدخر")) {
+                behaviorCls = "beh-saver";
+            } else if (
+                behavior.includes("قرض") ||
+                behavior.includes("دين")
+            ) {
+                behaviorCls = "beh-debt";
+            } else if (
+                behavior.includes("اندفاعي") ||
+                behavior.includes("Zombie")
+            ) {
+                behaviorCls = "beh-impulsive";
+            }
+
+            const card =
+                document.createElement("button");
+
+            card.type = "button";
+            card.className = "pred-client-card";
+
+            card.innerHTML =
+                '<div class="pred-cc-top">' +
+                    '<span class="pred-cc-id">' +
+                        id +
+                    '</span>' +
+                    '<span class="pred-cc-beh ' +
+                        behaviorCls +
+                    '">' +
+                        behavior +
+                    '</span>' +
+                '</div>' +
+                '<strong class="pred-cc-name">' +
+                    name +
+                '</strong>' +
+                '<div class="pred-cc-meta">' +
+                    '<span>' +
+                        city + " · " + age + " سنة" +
+                    '</span>' +
+                    '<span class="pred-cc-salary">' +
+                        salary.toLocaleString("en-US") +
+                        " ريال/شهر" +
+                    '</span>' +
+                '</div>';
+
+            card.addEventListener(
+                "click",
+                function () {
+
+                    list
+                        .querySelectorAll(
+                            ".pred-client-card"
+                        )
+                        .forEach(function (c) {
+                            c.classList.remove(
+                                "selected"
+                            );
+                        });
+
+                    card.classList.add(
+                        "selected"
+                    );
+
+                    applyClientToScreen(
+                        client,
+                        transactions
+                    );
+
+                }
+            );
+
+            list.appendChild(card);
+
+        });
+
+        selector.hidden = false;
+
+        window.setTimeout(
+            function () {
+                selector.scrollIntoView({
+                    behavior: "smooth",
+                    block: "nearest"
+                });
+            },
+            200
+        );
+
+    }
+
+
+    /* =========================================
+       تطبيق بيانات العميل على الشاشة
+    ========================================= */
+
+    function applyClientToScreen(
+        client,
+        allTransactions
+    ) {
+
+        const id          = client[0];
+        const name        = client[1];
+        const salary      = Number(client[5])  || 0;
+        const goalText    = client[7]          || "";
+        const balance     = Number(client[8])  || 0;
+        const installment = Number(client[10]) || 0;
+        const savingsGoal = Number(client[11]) || 0;
+        const emergency   = Number(client[12]) || 0;
+        const totalDebt   = Number(client[9])  || 0;
+        const behavior    = client[14]         || "";
+
+        /* تحويل الهدف */
+        const goalMap = {
+            "شراء منزل":        "home",
+            "التقاعد المبكر":   "investment",
+            "تعليم الأبناء":    "education",
+            "بناء صندوق طوارئ": "other",
+            "الادخار العام":    "other",
+            "سداد الديون":      "other",
+            "بدء مشروع تجاري":  "investment",
+            "السفر والترفيه":   "other"
+        };
+
+        const goal =
+            goalMap[goalText] || "other";
+
+        /* معاملات العميل فقط */
+        const clientTxns =
+            allTransactions.filter(
+                function (r) {
+                    return r[1] === id;
+                }
+            );
+
+        /* متوسط الإنفاق الشهري (بدون قروض وادخار) */
+        const totalNonLoan =
+            clientTxns
+                .filter(function (r) {
+                    return (
+                        r[5] === "سحب" &&
+                        r[6] !== "قروض" &&
+                        r[6] !== "ادخار"
+                    );
+                })
+                .reduce(function (s, r) {
+                    return s + (Number(r[7]) || 0);
+                }, 0);
+
+        const monthlyExpenses =
+            Math.round(totalNonLoan / 12);
+
+        /* بناء الملف الجديد */
+        const newProfile = {
+            customerIdentity:
+                id + " — " + name,
+            monthlyIncome:
+                salary,
+            monthlyExpenses:
+                monthlyExpenses,
+            monthlyCommitments:
+                installment,
+            goal:
+                goal,
+            otherGoal:
+                goalText,
+            remainingAmount:
+                Math.max(
+                    salary -
+                    monthlyExpenses -
+                    installment,
+                    0
+                ) * 24,
+            currentBalance:
+                balance,
+            emergencyFund:
+                emergency,
+            totalDebt:
+                totalDebt,
+            behaviorPattern:
+                behavior,
+            savedAt:
+                new Date().toISOString(),
+            fromExcel:
+                true
+        };
+
+        localStorage.setItem(
+            "namaa-financial-profile",
+            JSON.stringify(newProfile)
+        );
+
+        /* بناء الرسم البياني الشهري الفعلي */
+        predMonthlyActual =
+            buildMonthlyBalance(
+                id,
+                clientTxns,
+                balance
+            );
+
+        /* تحديث الشاشة */
+        updatePredictionData(newProfile);
+
+        /* التمرير للبطاقات */
+        window.setTimeout(function () {
+            const grid =
+                document.querySelector(
+                    ".pred-summary-grid"
+                );
+            if (grid) {
+                grid.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+            }
+        }, 300);
+
+    }
+
+
+    /* =========================================
+       بناء الرصيد الشهري الفعلي من المعاملات
+    ========================================= */
+
+    function buildMonthlyBalance(
+        clientId,
+        transactions,
+        yearEndBalance
+    ) {
+
+        const monthly =
+            new Array(12).fill(null).map(
+                function () {
+                    return {
+                        deposits: 0,
+                        withdrawals: 0
+                    };
+                }
+            );
+
+        transactions.forEach(function (r) {
+
+            const month =
+                excelDateToMonth(r[2]);
+
+            if (month < 0 || month > 11) {
+                return;
+            }
+
+            const amount = Number(r[7]) || 0;
+
+            if (r[5] === "إيداع") {
+                monthly[month].deposits +=
+                    amount;
+            } else if (r[5] === "سحب") {
+                monthly[month].withdrawals +=
+                    amount;
+            }
+
+        });
+
+        const monthlyNet =
+            monthly.map(function (m) {
+                return m.deposits - m.withdrawals;
+            });
+
+        const totalNet =
+            monthlyNet.reduce(
+                function (s, v) { return s + v; },
+                0
+            );
+
+        /* نعمل للخلف لإيجاد رصيد بداية السنة */
+        const startBalance =
+            yearEndBalance - totalNet;
+
+        const balances = [];
+        let running = startBalance;
+
+        for (let i = 0; i < 12; i++) {
+            running += monthlyNet[i];
+            balances.push(Math.round(running));
+        }
+
+        return balances;
+
+    }
+
+
+    /* =========================================
+       تحويل تاريخ Excel لرقم الشهر (0-11)
+    ========================================= */
+
+    function excelDateToMonth(dateVal) {
+
+        if (!dateVal) {
+            return -1;
+        }
+
+        /* رقم سريالي Excel */
+        if (typeof dateVal === "number") {
+            const jsDate =
+                new Date(
+                    (dateVal - 25569) *
+                    86400 *
+                    1000
+                );
+            return jsDate.getUTCMonth();
+        }
+
+        /* نص مثل "2024-01-03" */
+        if (typeof dateVal === "string") {
+            const parts =
+                dateVal.split("-");
+            if (parts.length >= 2) {
+                const m =
+                    parseInt(parts[1], 10) - 1;
+                if (m >= 0 && m <= 11) {
+                    return m;
+                }
+            }
+            const d = new Date(dateVal);
+            if (!isNaN(d)) {
+                return d.getMonth();
+            }
+        }
+
+        return -1;
+
+    }
 
 
         /* عرض البيانات الأولية */
@@ -4923,26 +5390,67 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const labels = [];
         const values = [];
-        let accumulated = 0;
+        const pointStyles = [];   /* لتمييز الفعلي عن المتوقع */
+        const pointColors = [];
 
-        for (
-            let i = 0;
-            i < months;
-            i++
+        if (
+            predMonthlyActual &&
+            predMonthlyActual.length === 12
         ) {
 
-            labels.push(
-                allMonths[i % 12]
-            );
+            /*
+             * نستخدم الأرصدة الشهرية الفعلية من Excel،
+             * ثم نكمل بالتسقيط للأمام إن طُلب أكثر من 12 شهرًا
+             */
 
-            accumulated =
-                accumulated *
-                (1 + monthlyRate) +
-                monthlySaving;
+            for (let i = 0; i < 12; i++) {
+                labels.push(allMonths[i]);
+                values.push(predMonthlyActual[i]);
+                pointColors.push("#23b8ae");
+                pointStyles.push("circle");
+            }
 
-            values.push(
-                Math.round(accumulated)
-            );
+            /* تسقيط ما بعد 12 شهر */
+            if (months > 12) {
+                let runningVal =
+                    predMonthlyActual[11];
+
+                for (
+                    let i = 12;
+                    i < months;
+                    i++
+                ) {
+                    labels.push(allMonths[i % 12]);
+                    runningVal =
+                        runningVal *
+                        (1 + monthlyRate) +
+                        monthlySaving;
+                    values.push(Math.round(runningVal));
+                    pointColors.push("#93c5fd");  /* لون مختلف للمتوقع */
+                    pointStyles.push("rectRot");
+                }
+            }
+
+        } else {
+
+            /* التسقيط المعتاد بدون بيانات Excel */
+
+            let accumulated = 0;
+
+            for (
+                let i = 0;
+                i < months;
+                i++
+            ) {
+                labels.push(allMonths[i % 12]);
+                accumulated =
+                    accumulated *
+                    (1 + monthlyRate) +
+                    monthlySaving;
+                values.push(Math.round(accumulated));
+                pointColors.push("#23b8ae");
+                pointStyles.push("circle");
+            }
 
         }
 
@@ -5014,7 +5522,7 @@ document.addEventListener("DOMContentLoaded", function () {
                                 5,
 
                             pointBackgroundColor:
-                                "#23b8ae",
+                                pointColors,
 
                             pointBorderColor:
                                 "#ffffff",
@@ -5022,11 +5530,14 @@ document.addEventListener("DOMContentLoaded", function () {
                             pointBorderWidth:
                                 2,
 
+                            pointStyle:
+                                pointStyles,
+
                             pointHoverRadius:
                                 7,
 
                             pointHoverBackgroundColor:
-                                "#169f98",
+                                pointColors,
 
                             pointHoverBorderColor:
                                 "#ffffff",
