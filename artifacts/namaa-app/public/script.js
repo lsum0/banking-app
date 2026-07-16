@@ -1197,46 +1197,68 @@ document.addEventListener("DOMContentLoaded", function () {
 
     otpInputs.forEach(function (input, index) {
 
-        input.addEventListener("input", function () {
-
-            const val = input.value.replace(/\D/g, "");
-            input.value = val ? val[val.length - 1] : "";
-            input.classList.toggle("filled", !!input.value);
-
-            updateOtpProgress();
-
-            /* انتقال تلقائي عند ملء آخر خانة */
-            if (input.value && index === otpInputs.length - 1) {
-                const allFilled = otpInputs.every(function (i) {
-                    return !!i.value;
-                });
-                if (allFilled) {
-                    input.blur();
-                    triggerOtpSuccess();
-                    return;
-                }
-            }
-
-            if (input.value && index < otpInputs.length - 1) {
-                otpInputs[index + 1].focus();
-            }
-
-        });
-
+        /* ── كتابة رقم ── */
         input.addEventListener("keydown", function (e) {
 
-            if (e.key === "Backspace" && !input.value && index > 0) {
-                otpInputs[index - 1].focus();
-                otpInputs[index - 1].value = "";
-                otpInputs[index - 1].classList.remove("filled");
+            /* أرقام 0-9 من الكيبورد العادي والـ numpad */
+            if (/^[0-9]$/.test(e.key)) {
+
+                e.preventDefault();
+
+                input.value = e.key;
+                input.classList.add("filled");
                 updateOtpProgress();
+
+                if (index < otpInputs.length - 1) {
+
+                    /* انتقال فوري للخانة التالية */
+                    otpInputs[index + 1].focus();
+
+                } else {
+
+                    /* الخانة الأخيرة — تحقق إذا الكل ممتلئ */
+                    const allFilled = otpInputs.every(function (i) {
+                        return !!i.value;
+                    });
+
+                    if (allFilled) {
+                        input.blur();
+                        triggerOtpSuccess();
+                    }
+
+                }
+
+            }
+
+            /* ── حذف رقم ── */
+            if (e.key === "Backspace") {
+
+                e.preventDefault();
+
+                if (input.value) {
+
+                    input.value = "";
+                    input.classList.remove("filled", "success");
+                    updateOtpProgress();
+
+                } else if (index > 0) {
+
+                    otpInputs[index - 1].focus();
+                    otpInputs[index - 1].value = "";
+                    otpInputs[index - 1].classList.remove("filled", "success");
+                    updateOtpProgress();
+
+                }
+
             }
 
         });
 
+        /* ── لصق الرمز كاملاً ── */
         input.addEventListener("paste", function (e) {
 
             e.preventDefault();
+
             const pasted = (e.clipboardData || window.clipboardData)
                 .getData("text")
                 .replace(/\D/g, "")
@@ -1251,14 +1273,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
             updateOtpProgress();
 
-            if (pasted.length === 4) {
+            if (pasted.length >= 4) {
                 otpInputs[3].blur();
                 triggerOtpSuccess();
             } else {
-                const next = Math.min(pasted.length, otpInputs.length - 1);
-                otpInputs[next].focus();
+                otpInputs[Math.min(pasted.length, 3)].focus();
             }
 
+        });
+
+        /* ── منع كتابة أي شيء غير رقمي ── */
+        input.addEventListener("input", function () {
+            input.value = input.value.replace(/\D/g, "").slice(0, 1);
         });
 
     });
