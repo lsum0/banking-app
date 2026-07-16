@@ -33,6 +33,10 @@
 ></script>
 
 <script
+    src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"
+></script>
+
+<script
     src="./script.js"
     defer
 ></script>
@@ -1863,44 +1867,46 @@
 
         <header class="prediction-hero">
 
+            <div class="prediction-hero-art" aria-hidden="true">
+
+                <!-- رسم العملات والكتاب (isometric style) -->
+                <svg viewBox="0 0 200 170" xmlns="http://www.w3.org/2000/svg">
+                    <!-- الكتاب / الورقة -->
+                    <rect x="20" y="85" width="110" height="75" rx="8" fill="#e0eaf6"/>
+                    <rect x="20" y="75" width="110" height="18" rx="8" fill="#c8d9ec"/>
+                    <rect x="28" y="98" width="94" height="6" rx="3" fill="#23b8ae" opacity="0.55"/>
+                    <rect x="28" y="110" width="72" height="5" rx="2.5" fill="#23b8ae" opacity="0.38"/>
+                    <rect x="28" y="121" width="54" height="5" rx="2.5" fill="#23b8ae" opacity="0.26"/>
+                    <rect x="28" y="132" width="40" height="4" rx="2" fill="#23b8ae" opacity="0.18"/>
+                    <!-- عملة كبيرة -->
+                    <circle cx="145" cy="62" r="38" fill="#fde68a"/>
+                    <circle cx="145" cy="62" r="31" fill="#fcd34d"/>
+                    <circle cx="145" cy="62" r="24" fill="#fbbf24"/>
+                    <circle cx="145" cy="62" r="18" fill="#f59e0b" opacity="0.75"/>
+                    <text x="137" y="68" font-size="20" font-weight="900" fill="#92400e" font-family="Georgia,serif">$</text>
+                    <!-- عملة صغيرة -->
+                    <circle cx="106" cy="92" r="22" fill="#fde68a"/>
+                    <circle cx="106" cy="92" r="17" fill="#fcd34d"/>
+                    <circle cx="106" cy="92" r="13" fill="#fbbf24"/>
+                    <circle cx="106" cy="92" r="9"  fill="#f59e0b" opacity="0.75"/>
+                    <!-- ظل -->
+                    <ellipse cx="120" cy="162" rx="55" ry="10" fill="#173c65" opacity="0.08"/>
+                </svg>
+
+            </div>
+
             <div class="prediction-hero-copy">
 
                 <h1>التنبؤ المالي</h1>
 
-                <p>توقعات مالية ذكية تحوّل بياناتك إلى قرارات واثقة</p>
-
-            </div>
-
-            <div class="prediction-hero-art" aria-hidden="true">
-
-                <svg viewBox="0 0 140 120" xmlns="http://www.w3.org/2000/svg">
-                    <!-- كتاب/ورقة -->
-                    <rect x="28" y="55" width="60" height="46" rx="6" fill="#dbeafe" opacity="0.9"/>
-                    <rect x="33" y="62" width="50" height="5" rx="2.5" fill="#23b8ae" opacity="0.65"/>
-                    <rect x="33" y="72" width="38" height="4" rx="2" fill="#23b8ae" opacity="0.40"/>
-                    <rect x="33" y="81" width="28" height="4" rx="2" fill="#23b8ae" opacity="0.28"/>
-                    <rect x="33" y="90" width="20" height="4" rx="2" fill="#23b8ae" opacity="0.18"/>
-                    <!-- عملات -->
-                    <ellipse cx="80" cy="108" rx="26" ry="7" fill="#fbbf24" opacity="0.18"/>
-                    <circle cx="95" cy="42" r="22" fill="#fcd34d"/>
-                    <circle cx="95" cy="42" r="17" fill="#fbbf24"/>
-                    <circle cx="95" cy="42" r="13" fill="#f59e0b" opacity="0.7"/>
-                    <text x="90" y="47" font-size="13" font-weight="800" fill="#92400e" font-family="sans-serif">$</text>
-                    <circle cx="68" cy="54" r="14" fill="#fcd34d"/>
-                    <circle cx="68" cy="54" r="10" fill="#fbbf24"/>
-                    <circle cx="68" cy="54" r="7" fill="#f59e0b" opacity="0.7"/>
-                    <!-- خط الرسم البياني -->
-                    <polyline points="20,95 35,78 52,83 70,62 88,55 105,40 118,30"
-                        fill="none" stroke="#23b8ae" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <circle cx="118" cy="30" r="4" fill="#23b8ae"/>
-                </svg>
+                <p>توقعات مالية ذكية تحوّل بياناتك إلى<br>قرارات واثقة</p>
 
             </div>
 
         </header>
 
 
-        <!-- تبويبات الفترة -->
+        <!-- تبويبات الفترة — RTL: 6أشهر يمين، 36شهر يسار -->
 
         <div
             class="pred-tabs"
@@ -1914,7 +1920,7 @@
                 role="tab"
                 aria-selected="false"
                 type="button"
-            >6 أشهر</button>
+            >6 شهر</button>
 
             <button
                 class="pred-tab"
@@ -1943,58 +1949,25 @@
         </div>
 
 
-        <!-- بطاقات الملخص الأربع -->
+        <!-- البطاقات الأربع — RTL: التصنيف (يمين) → الرصيد (يسار/داكن) -->
 
         <div class="pred-summary-grid">
 
-            <!-- الرصيد المتوقع -->
+            <!-- ① التصنيف المالي — أقصى اليمين -->
 
-            <article class="pred-card pred-card-balance">
+            <article class="pred-card pred-card-rating">
 
-                <p
-                    class="pred-card-label"
-                    id="predBalanceLabel"
-                >الرصيد المتوقع في 24 شهر</p>
-
-                <div class="pred-card-value">
-                    <strong id="predExpectedBalance">0</strong>
-                </div>
+                <p class="pred-card-label">التصنيف المالي</p>
 
                 <div
-                    class="pred-card-tag pred-tag-up"
-                    id="predBalanceTag"
-                >
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M5 19L19 5"/>
-                        <path d="M11 5h8v8"/>
-                    </svg>
-                    <span id="predBalanceTagText">0%</span>
-                </div>
+                    class="pred-rating-value"
+                    id="predRatingBadge"
+                >—</div>
 
             </article>
 
 
-            <!-- متوسط الادخار -->
-
-            <article class="pred-card pred-card-saving">
-
-                <p class="pred-card-label">متوسط الادخار الشهري</p>
-
-                <div class="pred-card-value">
-                    <strong id="predAvgSaving">0</strong>
-                </div>
-
-                <div class="pred-saving-arrow">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M5 19L19 5"/>
-                        <path d="M11 5h8v8"/>
-                    </svg>
-                </div>
-
-            </article>
-
-
-            <!-- تحقيق الهدف -->
+            <!-- ② تحقيق الهدف -->
 
             <article class="pred-card pred-card-goal">
 
@@ -2007,133 +1980,128 @@
                         viewBox="0 0 36 36"
                         aria-hidden="true"
                     >
-                        <circle
-                            class="pred-ring-bg"
-                            cx="18"
-                            cy="18"
-                            r="15.9"
-                        />
+                        <circle class="pred-ring-bg"   cx="18" cy="18" r="15.9"/>
                         <circle
                             class="pred-ring-fill"
                             id="predGoalRing"
-                            cx="18"
-                            cy="18"
-                            r="15.9"
+                            cx="18" cy="18" r="15.9"
                             stroke-dasharray="0 100"
                         />
                     </svg>
 
-                    <span
-                        class="pred-ring-text"
-                        id="predGoalPercent"
-                    >0%</span>
+                    <span class="pred-ring-text" id="predGoalPercent">0%</span>
 
                 </div>
 
-                <p
-                    class="pred-goal-months"
-                    id="predGoalMonths"
-                >خلال — شهر</p>
+                <p class="pred-goal-sub" id="predGoalMonths">خلال — شهر</p>
 
             </article>
 
 
-            <!-- التصنيف المالي -->
+            <!-- ③ متوسط الادخار -->
 
-            <article class="pred-card pred-card-rating">
+            <article class="pred-card pred-card-saving">
 
-                <p class="pred-card-label">التصنيف المالي</p>
+                <p class="pred-card-label">متوسط الإدخار</p>
+
+                <strong class="pred-saving-value" id="predAvgSaving">0</strong>
+
+                <!-- mini trend line -->
+                <svg class="pred-mini-chart" viewBox="0 0 80 34" aria-hidden="true" preserveAspectRatio="none">
+                    <polyline
+                        points="0,30 12,22 22,24 35,14 48,16 62,8 80,4"
+                        fill="none"
+                        stroke="#23b8ae"
+                        stroke-width="2.4"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                </svg>
+
+            </article>
+
+
+            <!-- ④ الرصيد المتوقع — أقصى اليسار، خلفية داكنة -->
+
+            <article class="pred-card pred-card-balance">
+
+                <p class="pred-card-label" id="predBalanceLabel">
+                    الرصيد المتوقع في 24 شهر
+                </p>
+
+                <strong class="pred-balance-num" id="predExpectedBalance">0</strong>
 
                 <div
-                    class="pred-rating-badge"
-                    id="predRatingBadge"
-                >—</div>
+                    class="pred-balance-tag pred-tag-up"
+                    id="predBalanceTag"
+                >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19L19 5"/>
+                        <path d="M11 5h8v8"/>
+                    </svg>
+                    <span id="predBalanceTagText">0%</span>
+                </div>
 
             </article>
 
         </div>
 
 
-        <!-- بطاقة الرسم البياني والحاسبة -->
+        <!-- بطاقة التنبؤ الكبيرة -->
 
         <section class="pred-chart-card">
 
-            <header class="pred-chart-header">
+            <!-- عنوان البطاقة -->
 
-                <h2>
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M4 18V6"/>
-                        <path d="M10 18V3"/>
-                        <path d="M16 18v-7"/>
-                        <path d="M22 18V9"/>
-                    </svg>
-                    التنبؤ المالي :
-                </h2>
+            <h2 class="pred-chart-title">
 
-                <label class="pred-return-select-wrapper">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                </svg>
 
-                    <select
-                        id="predReturnSelect"
-                        aria-label="افتراض العائد الاستثماري"
-                    >
-                        <option value="0.05">عرض الربحية المتوقع</option>
-                        <option value="0.07">7% عائد سنوي</option>
-                        <option value="0.10">10% عائد سنوي</option>
-                        <option value="0.12">12% عائد سنوي</option>
-                    </select>
+                التنبؤ المالي :
 
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M7 10l5 5 5-5"/>
-                    </svg>
-
-                </label>
-
-            </header>
+            </h2>
 
 
-            <!-- اختيار سنوات ومبلغ الاستثمار -->
+            <!-- محددات الاستثمار — صفين بجوار بعضهم -->
 
             <div class="pred-invest-row">
 
-                <div class="pred-invest-group">
+                <!-- صندوق سنوات الاستثمار -->
 
-                    <p class="pred-invest-label">إختر سنوات الإستثمار :</p>
+                <div class="pred-invest-box">
 
-                    <div
-                        class="pred-pill-group"
-                        id="predYearPills"
-                    >
-                        <button class="pred-pill active" data-years="1" type="button">سنة</button>
-                        <button class="pred-pill" data-years="5" type="button">5 سنوات</button>
-                        <button class="pred-pill" data-years="10" type="button">10 سنوات</button>
+                    <p class="pred-box-title">إختر سنوات الإستثمار :</p>
+
+                    <div class="pred-pill-group" id="predYearPills">
+                        <button class="pred-pill active" data-years="1"  type="button">+ سنة</button>
+                        <button class="pred-pill"        data-years="5"  type="button">+ 5 سنوات</button>
+                        <button class="pred-pill"        data-years="10" type="button">+ 10 سنوات</button>
                     </div>
 
-                    <p class="pred-invest-hint">بعد أن من السنوات</p>
+                    <p class="pred-box-hint">بعد أن من السنوات</p>
 
                 </div>
 
 
-                <div class="pred-invest-group">
+                <!-- صندوق المبلغ المراد استثماره -->
 
-                    <p class="pred-invest-label">إختر المبلغ المراد إستثماره :</p>
+                <div class="pred-invest-box">
 
-                    <div
-                        class="pred-pill-group"
-                        id="predAmountPills"
-                    >
-                        <button class="pred-pill active" data-amount="500" type="button">500 +</button>
-                        <button class="pred-pill" data-amount="1500" type="button">1,500 +</button>
-                        <button class="pred-pill" data-amount="2000" type="button">2,000 +</button>
+                    <p class="pred-box-title">إختر المبلغ المراد إستثماره :</p>
+
+                    <div class="pred-pill-group" id="predAmountPills">
+                        <button class="pred-pill active" data-amount="500"  type="button">+ 500</button>
+                        <button class="pred-pill"        data-amount="1500" type="button">+ 1,500</button>
+                        <button class="pred-pill"        data-amount="2000" type="button">+ 2,000</button>
                     </div>
 
-                    <div class="pred-custom-amount">
+                    <div class="pred-custom-wrap">
 
-                        <label
-                            for="predCustomAmount"
-                            class="pred-invest-hint"
-                        >مبلغ آخر :</label>
+                        <p class="pred-box-hint">مبلغ آخر :</p>
 
-                        <div class="money-box">
+                        <div class="money-box pred-custom-money">
                             <input
                                 type="number"
                                 id="predCustomAmount"
@@ -2150,13 +2118,49 @@
             </div>
 
 
-            <!-- الرسم البياني -->
+            <!-- منطقة الرسم البياني -->
 
-            <div class="pred-chart-inner">
+            <div class="pred-chart-area">
 
-                <p class="pred-chart-ylabel">الرصيد المتوقع</p>
+                <!-- شريط أعلى الرسم -->
 
-                <div class="pred-chart-canvas-wrapper">
+                <div class="pred-chart-topbar">
+
+                    <div class="pred-chart-legend-group">
+
+                        <p class="pred-chart-y-title">الرصيد المتوقع</p>
+
+                        <span class="pred-legend-item">
+                            <span class="pred-legend-dot"></span>
+                            الرصيد المتوقع
+                        </span>
+
+                    </div>
+
+                    <label class="pred-return-select-wrapper">
+
+                        <select
+                            id="predReturnSelect"
+                            aria-label="افتراض العائد الاستثماري"
+                        >
+                            <option value="0.05">عرض الربحية المتوقع</option>
+                            <option value="0.07">7% عائد سنوي</option>
+                            <option value="0.10">10% عائد سنوي</option>
+                            <option value="0.12">12% عائد سنوي</option>
+                        </select>
+
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M7 10l5 5 5-5"/>
+                        </svg>
+
+                    </label>
+
+                </div>
+
+
+                <!-- الكانفاس -->
+
+                <div class="pred-canvas-wrapper">
 
                     <canvas
                         id="predictionLineChart"
@@ -2166,17 +2170,19 @@
 
                 </div>
 
-                <p
-                    class="pred-chart-note"
-                    id="predChartNote"
-                >القيمة المتوقعة بعد سنة واحدة : — ريال</p>
+
+                <!-- ملاحظة القيمة المتوقعة -->
+
+                <p class="pred-chart-note" id="predChartNote">
+                    القيمة المتوقعة بعد سنة واحدة : — ريال
+                </p>
 
             </div>
 
         </section>
 
 
-        <!-- زر استعراض الخطط -->
+        <!-- زر استعراض الخطط الاستثمارية -->
 
         <button
             class="primary-button pred-cta-button"
@@ -2191,31 +2197,42 @@
 
         <section class="pred-upload-section">
 
-            <h2>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <rect x="3" y="3" width="18" height="18" rx="3"/>
-                    <path d="M9 9l6 6M15 9l-6 6"/>
-                </svg>
-                استيراد بيانات Excel
-            </h2>
+            <div class="pred-upload-inner">
 
-            <p>ارفع كشف حسابك لتحليل بياناتك الفعلية</p>
+                <div class="pred-upload-info">
 
-            <label
-                class="pred-upload-label"
-                for="predExcelInput"
-                id="predUploadLabel"
-            >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                        <line x1="16" y1="13" x2="8" y2="13"/>
+                        <line x1="16" y1="17" x2="8" y2="17"/>
+                        <polyline points="10 9 9 9 8 9"/>
+                    </svg>
 
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                    <polyline points="17 8 12 3 7 8"/>
-                    <line x1="12" y1="3" x2="12" y2="15"/>
-                </svg>
+                    <div>
+                        <h3>استيراد بيانات Excel</h3>
+                        <p>ارفع كشف حسابك لتحليل بياناتك الفعلية</p>
+                    </div>
 
-                <span id="predUploadText">اختر ملف Excel أو CSV</span>
+                </div>
 
-            </label>
+                <label
+                    class="pred-upload-btn"
+                    for="predExcelInput"
+                    id="predUploadLabel"
+                >
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="17 8 12 3 7 8"/>
+                        <line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+
+                    <span id="predUploadText">رفع الملف</span>
+
+                </label>
+
+            </div>
 
             <input
                 type="file"
@@ -2243,23 +2260,10 @@
         preserveAspectRatio="none"
         aria-hidden="true"
     >
-
-        <path
-            d="M-100 175 C120 45 260 290 500 275 C730 260 830 72 1050 110 C1240 143 1370 285 1540 190"
-        ></path>
-
-        <path
-            d="M-100 188 C120 58 260 303 500 288 C730 273 830 85 1050 123 C1240 156 1370 298 1540 203"
-        ></path>
-
-        <path
-            d="M-100 201 C120 71 260 316 500 301 C730 286 830 98 1050 136 C1240 169 1370 311 1540 216"
-        ></path>
-
-        <path
-            d="M-100 214 C120 84 260 329 500 314 C730 299 830 111 1050 149 C1240 182 1370 324 1540 229"
-        ></path>
-
+        <path d="M-100 175 C120 45 260 290 500 275 C730 260 830 72 1050 110 C1240 143 1370 285 1540 190"></path>
+        <path d="M-100 188 C120 58 260 303 500 288 C730 273 830 85 1050 123 C1240 156 1370 298 1540 203"></path>
+        <path d="M-100 201 C120 71 260 316 500 301 C730 286 830 98 1050 136 C1240 169 1370 311 1540 216"></path>
+        <path d="M-100 214 C120 84 260 329 500 314 C730 299 830 111 1050 149 C1240 182 1370 324 1540 229"></path>
     </svg>
 
 </section>

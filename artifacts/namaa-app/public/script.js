@@ -4849,6 +4849,23 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
 
+        /* تسجيل plugin datalabels إن وجد */
+
+        if (
+            typeof ChartDataLabels !==
+            "undefined" &&
+            !Chart.registry.plugins.get(
+                "datalabels"
+            )
+        ) {
+
+            Chart.register(
+                ChartDataLabels
+            );
+
+        }
+
+
         const income =
             dashboardToNumber(
                 profile.monthlyIncome
@@ -4946,6 +4963,11 @@ document.addEventListener("DOMContentLoaded", function () {
         );
 
 
+        const useDataLabels =
+            typeof ChartDataLabels !==
+            "undefined";
+
+
         predictionChart =
             new Chart(canvas, {
 
@@ -4971,16 +4993,16 @@ document.addEventListener("DOMContentLoaded", function () {
                                 gradient,
 
                             borderWidth:
-                                2.4,
+                                2.6,
 
                             fill:
                                 true,
 
                             tension:
-                                0.42,
+                                0.40,
 
                             pointRadius:
-                                3,
+                                5,
 
                             pointBackgroundColor:
                                 "#23b8ae",
@@ -4989,19 +5011,48 @@ document.addEventListener("DOMContentLoaded", function () {
                                 "#ffffff",
 
                             pointBorderWidth:
-                                1.5,
+                                2,
 
                             pointHoverRadius:
-                                6,
+                                7,
 
                             pointHoverBackgroundColor:
-                                "#ffffff",
+                                "#169f98",
 
                             pointHoverBorderColor:
-                                "#23b8ae",
+                                "#ffffff",
 
                             pointHoverBorderWidth:
-                                2.5
+                                2.5,
+
+                            datalabels: useDataLabels
+                                ? {
+                                    display: true,
+                                    align: "top",
+                                    anchor: "end",
+                                    color: "#4b7a9e",
+                                    font: {
+                                        size: 10,
+                                        weight: "700",
+                                        family:
+                                            "'Bahij TheSansArabic'" +
+                                            ", Tahoma, sans-serif"
+                                    },
+                                    formatter:
+                                        function (v) {
+                                            if (v >= 1000) {
+                                                return (
+                                                    (
+                                                        v / 1000
+                                                    ).toFixed(1) + "K"
+                                                );
+                                            }
+                                            return v;
+                                        },
+                                    offset: 2,
+                                    padding: 0
+                                }
+                                : { display: false }
 
                         }
                     ]
@@ -5021,6 +5072,18 @@ document.addEventListener("DOMContentLoaded", function () {
                         intersect: false
                     },
 
+                    layout: {
+                        padding: {
+                            top:
+                                useDataLabels
+                                    ? 28
+                                    : 10,
+                            right: 8,
+                            bottom: 4,
+                            left: 4
+                        }
+                    },
+
                     plugins: {
 
                         legend: {
@@ -5030,7 +5093,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         tooltip: {
 
                             backgroundColor:
-                                "rgba(4, 20, 42, 0.88)",
+                                "rgba(4, 20, 42, 0.90)",
 
                             titleColor:
                                 "#c8d9ec",
@@ -5042,24 +5105,28 @@ document.addEventListener("DOMContentLoaded", function () {
                                 12,
 
                             cornerRadius:
-                                10,
+                                12,
 
                             callbacks: {
 
                                 label:
                                     function (ctx) {
                                         return (
-                                            " " +
+                                            "  " +
                                             dashboardFormatNumber(
                                                 ctx.parsed.y
                                             ) +
-                                            " SAR"
+                                            " ريال"
                                         );
                                     }
 
                             }
 
-                        }
+                        },
+
+                        datalabels: useDataLabels
+                            ? {}
+                            : { display: false }
 
                     },
 
@@ -5095,7 +5162,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                             grid: {
                                 color:
-                                    "rgba(122,155,184,0.12)"
+                                    "rgba(122,155,184,0.10)"
                             },
 
                             border: {
