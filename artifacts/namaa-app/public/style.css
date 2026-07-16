@@ -3,7 +3,8 @@
 
     src:
         local("Bahij TheSansArabic"),
-        local("BahijTheSansArabic");
+        local("BahijTheSansArabic"),
+        local("BahijTheSansArabic-Plain");
 
     font-display: swap;
 }
@@ -113,6 +114,7 @@ body {
 
     font-family:
         "Bahij",
+        "IBM Plex Sans Arabic",
         Tahoma,
         Arial,
         sans-serif;
