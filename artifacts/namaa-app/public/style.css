@@ -6688,26 +6688,34 @@ html.dark-mode .pred-tabs {
     margin: 0;
 }
 
-/* ── ① التصنيف المالي (أقصى اليمين في RTL = أول DOM) ── */
+/* ── ① التصنيف المالي — خلفية داكنة مثل بطاقة الرصيد ── */
 .pred-card-rating {
+    background: var(--navy);
+    border-color: transparent;
+    color: #ffffff;
     align-items: center;
     text-align: center;
     justify-content: center;
     gap: 10px;
 }
 
+.pred-card-rating .pred-card-label {
+    color: rgba(200, 217, 236, 0.80);
+}
+
 .pred-rating-value {
     font-size: 32px;
     font-weight: 900;
-    color: var(--navy);
+    color: #ffffff;
     line-height: 1;
 }
 
-.pred-rating-value.rating-excellent { color: #16a34a; }
-.pred-rating-value.rating-very-good { color: #169f98; }
-.pred-rating-value.rating-good      { color: #2563eb; }
-.pred-rating-value.rating-fair      { color: #ca8a04; }
-.pred-rating-value.rating-poor      { color: #dc2626; }
+/* ألوان خفية كـ glow بدل تغيير اللون الأبيض */
+.pred-rating-value.rating-excellent { text-shadow: 0 0 18px rgba(34,197,94,0.55); }
+.pred-rating-value.rating-very-good { text-shadow: 0 0 18px rgba(35,184,174,0.55); }
+.pred-rating-value.rating-good      { text-shadow: 0 0 18px rgba(96,165,250,0.45); }
+.pred-rating-value.rating-fair      { text-shadow: 0 0 16px rgba(234,179,8,0.45); }
+.pred-rating-value.rating-poor      { text-shadow: 0 0 16px rgba(248,113,113,0.45); }
 
 /* ── ② تحقيق الهدف ── */
 .pred-card-goal {
