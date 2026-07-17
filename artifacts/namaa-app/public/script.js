@@ -1218,7 +1218,11 @@ document.addEventListener("DOMContentLoaded", function () {
             clearInterval(otpCountdownTimer);
             resetOtpInputs();
 
-            /* الانتقال للداشبورد */
+            /* الانتقال للداشبورد — الشاشتان في DOMContentLoaded منفصلَين */
+            var dbScreen = document.getElementById("dashboardScreen");
+
+            if (!dbScreen) { return; }
+
             verifyScreen.classList.add("leaving");
 
             window.setTimeout(function () {
@@ -1226,18 +1230,20 @@ document.addEventListener("DOMContentLoaded", function () {
                 verifyScreen.classList.remove("active", "loaded", "leaving");
                 verifyScreen.setAttribute("aria-hidden", "true");
 
-                dashboardScreen.classList.add("active");
-                dashboardScreen.setAttribute("aria-hidden", "false");
-                dashboardScreen.scrollTop = 0;
+                dbScreen.classList.add("active");
+                dbScreen.setAttribute("aria-hidden", "false");
+                dbScreen.scrollTop = 0;
 
                 requestAnimationFrame(function () {
                     requestAnimationFrame(function () {
-                        dashboardScreen.classList.add("loaded");
-                        initDashboardV2();
+                        dbScreen.classList.add("loaded");
+                        document.dispatchEvent(
+                            new CustomEvent("namaa:dashboardOpen")
+                        );
                     });
                 });
 
-            }, 500);
+            }, 550);
 
         }, 820);
 
@@ -4011,6 +4017,15 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
     }
+
+
+    /* =========================================
+       مستمع حدث الانتقال من OTP للداشبورد
+    ========================================= */
+
+    document.addEventListener("namaa:dashboardOpen", function () {
+        initDashboardV2();
+    });
 
 
     /* =========================================
