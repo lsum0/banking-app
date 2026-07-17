@@ -1218,11 +1218,26 @@ document.addEventListener("DOMContentLoaded", function () {
             clearInterval(otpCountdownTimer);
             resetOtpInputs();
 
-            openScreen(
-                verifyScreen,
-                loginScreen,
-                loginPassword
-            );
+            /* الانتقال للداشبورد */
+            verifyScreen.classList.add("leaving");
+
+            window.setTimeout(function () {
+
+                verifyScreen.classList.remove("active", "loaded", "leaving");
+                verifyScreen.setAttribute("aria-hidden", "true");
+
+                dashboardScreen.classList.add("active");
+                dashboardScreen.setAttribute("aria-hidden", "false");
+                dashboardScreen.scrollTop = 0;
+
+                requestAnimationFrame(function () {
+                    requestAnimationFrame(function () {
+                        dashboardScreen.classList.add("loaded");
+                        initDashboardV2();
+                    });
+                });
+
+            }, 500);
 
         }, 820);
 
