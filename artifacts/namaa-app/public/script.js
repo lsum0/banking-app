@@ -1237,9 +1237,9 @@ document.addEventListener("DOMContentLoaded", function () {
                 requestAnimationFrame(function () {
                     requestAnimationFrame(function () {
                         dbScreen.classList.add("loaded");
-                        document.dispatchEvent(
-                            new CustomEvent("namaa:dashboardOpen")
-                        );
+                        if (typeof window.initDashboardV2 === "function") {
+                            window.initDashboardV2();
+                        }
                     });
                 });
 
@@ -3989,7 +3989,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    function initDashboardV2() {
+    window.initDashboardV2 = function initDashboardV2() {
 
         animateHealthCircle();
         animateHealthBars();
